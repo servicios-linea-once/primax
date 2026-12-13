@@ -1,0 +1,5579 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "workspace:primaxui",
+      "name": "PrimaxUI"
+    },
+    "properties": [
+      {
+        "name": "primaxui:scope",
+        "value": "Workspace resolved and locked dependencies, including development and conditional packages"
+      },
+      {
+        "name": "primaxui:evidence",
+        "value": "Lockfile inventory and pnpm list tree. Edges share package/version across peer contexts. License declarations may be unverified."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40asamuzakjp/css-color@3.2.0",
+      "name": "@asamuzakjp/css-color",
+      "version": "3.2.0",
+      "purl": "pkg:npm/%40asamuzakjp/css-color@3.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40babel/helper-string-parser@7.29.17",
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.17",
+      "purl": "pkg:npm/%40babel/helper-string-parser@7.29.17",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40babel/helper-validator-identifier@7.29.17",
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.17",
+      "purl": "pkg:npm/%40babel/helper-validator-identifier@7.29.17",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40babel/parser@7.29.18",
+      "name": "@babel/parser",
+      "version": "7.29.18",
+      "purl": "pkg:npm/%40babel/parser@7.29.18",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40babel/types@7.29.18",
+      "name": "@babel/types",
+      "version": "7.29.18",
+      "purl": "pkg:npm/%40babel/types@7.29.18",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40csstools/color-helpers@5.1.0",
+      "name": "@csstools/color-helpers",
+      "version": "5.1.0",
+      "purl": "pkg:npm/%40csstools/color-helpers@5.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40csstools/css-calc@2.1.4",
+      "name": "@csstools/css-calc",
+      "version": "2.1.4",
+      "purl": "pkg:npm/%40csstools/css-calc@2.1.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40csstools/css-color-parser@3.1.0",
+      "name": "@csstools/css-color-parser",
+      "version": "3.1.0",
+      "purl": "pkg:npm/%40csstools/css-color-parser@3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40csstools/css-parser-algorithms@3.0.5",
+      "name": "@csstools/css-parser-algorithms",
+      "version": "3.0.5",
+      "purl": "pkg:npm/%40csstools/css-parser-algorithms@3.0.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40csstools/css-tokenizer@3.0.4",
+      "name": "@csstools/css-tokenizer",
+      "version": "3.0.4",
+      "purl": "pkg:npm/%40csstools/css-tokenizer@3.0.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/android-arm@0.28.2",
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/android-arm@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/android-arm64@0.28.2",
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/android-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/android-x64@0.28.2",
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/android-x64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/darwin-arm64@0.28.2",
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/darwin-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/darwin-x64@0.28.2",
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/darwin-x64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2",
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/freebsd-x64@0.28.2",
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/freebsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-arm@0.28.2",
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-arm@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-ia32@0.28.2",
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-ia32@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-loong64@0.28.2",
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-loong64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-mips64el@0.28.2",
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-mips64el@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-ppc64@0.28.2",
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-ppc64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-riscv64@0.28.2",
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-riscv64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-s390x@0.28.2",
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-s390x@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/linux-x64@0.28.2",
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-x64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2",
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/netbsd-x64@0.28.2",
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/netbsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2",
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/openbsd-x64@0.28.2",
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/openbsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2",
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/sunos-x64@0.28.2",
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/sunos-x64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/win32-arm64@0.28.2",
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/win32-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/win32-ia32@0.28.2",
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/win32-ia32@0.28.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40esbuild/win32-x64@0.28.2",
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/win32-x64@0.28.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "purl": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40jridgewell/remapping@2.3.5",
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "purl": "pkg:npm/%40jridgewell/remapping@2.3.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "purl": "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "purl": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "purl": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40one-ini/wasm@0.2.1",
+      "name": "@one-ini/wasm",
+      "version": "0.2.1",
+      "purl": "pkg:npm/%40one-ini/wasm@0.2.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.1.2",
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.2",
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-android-arm-eabi@4.70.2",
+      "name": "@rollup/rollup-android-arm-eabi",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-android-arm-eabi@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-android-arm64@4.70.2",
+      "name": "@rollup/rollup-android-arm64",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-android-arm64@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-android-x64@4.70.2",
+      "name": "@rollup/rollup-android-x64",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-android-x64@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-darwin-arm64@4.70.2",
+      "name": "@rollup/rollup-darwin-arm64",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-darwin-arm64@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-darwin-x64@4.70.2",
+      "name": "@rollup/rollup-darwin-x64",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-darwin-x64@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-freebsd-arm64@4.70.2",
+      "name": "@rollup/rollup-freebsd-arm64",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-freebsd-arm64@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-freebsd-x64@4.70.2",
+      "name": "@rollup/rollup-freebsd-x64",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-freebsd-x64@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.70.2",
+      "name": "@rollup/rollup-linux-arm-gnueabihf",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.70.2",
+      "name": "@rollup/rollup-linux-arm-musleabihf",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.70.2",
+      "name": "@rollup/rollup-linux-arm64-gnu",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.70.2",
+      "name": "@rollup/rollup-linux-arm64-musl",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.70.2",
+      "name": "@rollup/rollup-linux-loong64-gnu",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.70.2",
+      "name": "@rollup/rollup-linux-loong64-musl",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.70.2",
+      "name": "@rollup/rollup-linux-ppc64-gnu",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.70.2",
+      "name": "@rollup/rollup-linux-ppc64-musl",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.70.2",
+      "name": "@rollup/rollup-linux-riscv64-gnu",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.70.2",
+      "name": "@rollup/rollup-linux-riscv64-musl",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.70.2",
+      "name": "@rollup/rollup-linux-s390x-gnu",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.70.2",
+      "name": "@rollup/rollup-linux-x64-gnu",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-x64-musl@4.70.2",
+      "name": "@rollup/rollup-linux-x64-musl",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-linux-x64-musl@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-openbsd-x64@4.70.2",
+      "name": "@rollup/rollup-openbsd-x64",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-openbsd-x64@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-openharmony-arm64@4.70.2",
+      "name": "@rollup/rollup-openharmony-arm64",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-openharmony-arm64@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.70.2",
+      "name": "@rollup/rollup-win32-arm64-msvc",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.70.2",
+      "name": "@rollup/rollup-win32-ia32-msvc",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.70.2",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.70.2",
+      "name": "@rollup/rollup-win32-x64-gnu",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.70.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.70.2",
+      "name": "@rollup/rollup-win32-x64-msvc",
+      "version": "4.70.2",
+      "purl": "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.70.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/node@4.3.5",
+      "name": "@tailwindcss/node",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/node@4.3.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-android-arm64@4.3.5",
+      "name": "@tailwindcss/oxide-android-arm64",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-android-arm64@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-darwin-arm64@4.3.5",
+      "name": "@tailwindcss/oxide-darwin-arm64",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-darwin-arm64@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-darwin-x64@4.3.5",
+      "name": "@tailwindcss/oxide-darwin-x64",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-darwin-x64@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-freebsd-x64@4.3.5",
+      "name": "@tailwindcss/oxide-freebsd-x64",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-freebsd-x64@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
+      "name": "@tailwindcss/oxide-linux-arm-gnueabihf",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-arm64-gnu@4.3.5",
+      "name": "@tailwindcss/oxide-linux-arm64-gnu",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm64-gnu@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-arm64-musl@4.3.5",
+      "name": "@tailwindcss/oxide-linux-arm64-musl",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm64-musl@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-x64-gnu@4.3.5",
+      "name": "@tailwindcss/oxide-linux-x64-gnu",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-x64-gnu@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-x64-musl@4.3.5",
+      "name": "@tailwindcss/oxide-linux-x64-musl",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-x64-musl@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-wasm32-wasi@4.3.5",
+      "name": "@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-wasm32-wasi@4.3.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-win32-arm64-msvc@4.3.5",
+      "name": "@tailwindcss/oxide-win32-arm64-msvc",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-win32-arm64-msvc@4.3.5",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-win32-x64-msvc@4.3.5",
+      "name": "@tailwindcss/oxide-win32-x64-msvc",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide-win32-x64-msvc@4.3.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide@4.3.5",
+      "name": "@tailwindcss/oxide",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/oxide@4.3.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40tailwindcss/vite@4.3.5",
+      "name": "@tailwindcss/vite",
+      "version": "4.3.5",
+      "purl": "pkg:npm/%40tailwindcss/vite@4.3.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/chai@5.2.3",
+      "name": "@types/chai",
+      "version": "5.2.3",
+      "purl": "pkg:npm/%40types/chai@5.2.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/deep-eql@4.0.2",
+      "name": "@types/deep-eql",
+      "version": "4.0.2",
+      "purl": "pkg:npm/%40types/deep-eql@4.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/estree@1.0.11",
+      "name": "@types/estree",
+      "version": "1.0.11",
+      "purl": "pkg:npm/%40types/estree@1.0.11",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vitejs/plugin-vue@6.1.1",
+      "name": "@vitejs/plugin-vue",
+      "version": "6.1.1",
+      "purl": "pkg:npm/%40vitejs/plugin-vue@6.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vitest/expect@3.2.7",
+      "name": "@vitest/expect",
+      "version": "3.2.7",
+      "purl": "pkg:npm/%40vitest/expect@3.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vitest/mocker@3.2.7",
+      "name": "@vitest/mocker",
+      "version": "3.2.7",
+      "purl": "pkg:npm/%40vitest/mocker@3.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vitest/pretty-format@3.2.7",
+      "name": "@vitest/pretty-format",
+      "version": "3.2.7",
+      "purl": "pkg:npm/%40vitest/pretty-format@3.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vitest/runner@3.2.7",
+      "name": "@vitest/runner",
+      "version": "3.2.7",
+      "purl": "pkg:npm/%40vitest/runner@3.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vitest/snapshot@3.2.7",
+      "name": "@vitest/snapshot",
+      "version": "3.2.7",
+      "purl": "pkg:npm/%40vitest/snapshot@3.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vitest/spy@3.2.7",
+      "name": "@vitest/spy",
+      "version": "3.2.7",
+      "purl": "pkg:npm/%40vitest/spy@3.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vitest/utils@3.2.7",
+      "name": "@vitest/utils",
+      "version": "3.2.7",
+      "purl": "pkg:npm/%40vitest/utils@3.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40volar/language-core@2.4.33",
+      "name": "@volar/language-core",
+      "version": "2.4.33",
+      "purl": "pkg:npm/%40volar/language-core@2.4.33",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40volar/language-service@2.4.33",
+      "name": "@volar/language-service",
+      "version": "2.4.33",
+      "purl": "pkg:npm/%40volar/language-service@2.4.33",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40volar/source-map@2.4.33",
+      "name": "@volar/source-map",
+      "version": "2.4.33",
+      "purl": "pkg:npm/%40volar/source-map@2.4.33",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40volar/typescript@2.4.33",
+      "name": "@volar/typescript",
+      "version": "2.4.33",
+      "purl": "pkg:npm/%40volar/typescript@2.4.33",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/compiler-core@3.5.47",
+      "name": "@vue/compiler-core",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/compiler-core@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/compiler-dom@3.5.47",
+      "name": "@vue/compiler-dom",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/compiler-dom@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/compiler-sfc@3.5.47",
+      "name": "@vue/compiler-sfc",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/compiler-sfc@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/compiler-ssr@3.5.47",
+      "name": "@vue/compiler-ssr",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/compiler-ssr@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/language-core@3.4.1",
+      "name": "@vue/language-core",
+      "version": "3.4.1",
+      "purl": "pkg:npm/%40vue/language-core@3.4.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/reactivity@3.5.47",
+      "name": "@vue/reactivity",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/reactivity@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/runtime-core@3.5.47",
+      "name": "@vue/runtime-core",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/runtime-core@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/runtime-dom@3.5.47",
+      "name": "@vue/runtime-dom",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/runtime-dom@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/server-renderer@3.5.47",
+      "name": "@vue/server-renderer",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/server-renderer@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/shared@3.5.47",
+      "name": "@vue/shared",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/shared@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vue/test-utils@2.6.0",
+      "name": "@vue/test-utils",
+      "version": "2.6.0",
+      "purl": "pkg:npm/%40vue/test-utils@2.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/abbrev@5.0.0",
+      "name": "abbrev",
+      "version": "5.0.0",
+      "purl": "pkg:npm/abbrev@5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/agent-base@7.1.4",
+      "name": "agent-base",
+      "version": "7.1.4",
+      "purl": "pkg:npm/agent-base@7.1.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/alien-signals@3.2.1",
+      "name": "alien-signals",
+      "version": "3.2.1",
+      "purl": "pkg:npm/alien-signals@3.2.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/assertion-error@2.0.1",
+      "name": "assertion-error",
+      "version": "2.0.1",
+      "purl": "pkg:npm/assertion-error@2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/balanced-match@4.0.4",
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "purl": "pkg:npm/balanced-match@4.0.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/brace-expansion@5.1.4",
+      "name": "brace-expansion",
+      "version": "5.1.4",
+      "purl": "pkg:npm/brace-expansion@5.1.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/cac@6.7.14",
+      "name": "cac",
+      "version": "6.7.14",
+      "purl": "pkg:npm/cac@6.7.14",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/chai@5.3.3",
+      "name": "chai",
+      "version": "5.3.3",
+      "purl": "pkg:npm/chai@5.3.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/check-error@2.1.3",
+      "name": "check-error",
+      "version": "2.1.3",
+      "purl": "pkg:npm/check-error@2.1.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/commander@14.0.3",
+      "name": "commander",
+      "version": "14.0.3",
+      "purl": "pkg:npm/commander@14.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/config-chain@1.1.13",
+      "name": "config-chain",
+      "version": "1.1.13",
+      "purl": "pkg:npm/config-chain@1.1.13",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/cssstyle@4.6.0",
+      "name": "cssstyle",
+      "version": "4.6.0",
+      "purl": "pkg:npm/cssstyle@4.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/csstype@3.2.4",
+      "name": "csstype",
+      "version": "3.2.4",
+      "purl": "pkg:npm/csstype@3.2.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/data-urls@5.0.0",
+      "name": "data-urls",
+      "version": "5.0.0",
+      "purl": "pkg:npm/data-urls@5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/debug@4.4.3",
+      "name": "debug",
+      "version": "4.4.3",
+      "purl": "pkg:npm/debug@4.4.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/decimal.js@10.6.0",
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "purl": "pkg:npm/decimal.js@10.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/deep-eql@5.0.2",
+      "name": "deep-eql",
+      "version": "5.0.2",
+      "purl": "pkg:npm/deep-eql@5.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/detect-libc@2.1.2",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "purl": "pkg:npm/detect-libc@2.1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/editorconfig@3.0.2",
+      "name": "editorconfig",
+      "version": "3.0.2",
+      "purl": "pkg:npm/editorconfig@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/enhanced-resolve@5.27.2",
+      "name": "enhanced-resolve",
+      "version": "5.27.2",
+      "purl": "pkg:npm/enhanced-resolve@5.27.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/entities@6.0.1",
+      "name": "entities",
+      "version": "6.0.1",
+      "purl": "pkg:npm/entities@6.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/entities@7.0.1",
+      "name": "entities",
+      "version": "7.0.1",
+      "purl": "pkg:npm/entities@7.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/es-module-lexer@1.7.0",
+      "name": "es-module-lexer",
+      "version": "1.7.0",
+      "purl": "pkg:npm/es-module-lexer@1.7.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/esbuild@0.28.2",
+      "name": "esbuild",
+      "version": "0.28.2",
+      "purl": "pkg:npm/esbuild@0.28.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/estree-walker@2.0.2",
+      "name": "estree-walker",
+      "version": "2.0.2",
+      "purl": "pkg:npm/estree-walker@2.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/estree-walker@3.0.3",
+      "name": "estree-walker",
+      "version": "3.0.3",
+      "purl": "pkg:npm/estree-walker@3.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/expect-type@1.4.0",
+      "name": "expect-type",
+      "version": "1.4.0",
+      "purl": "pkg:npm/expect-type@1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/fdir@6.5.0",
+      "name": "fdir",
+      "version": "6.5.0",
+      "purl": "pkg:npm/fdir@6.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/fsevents@2.3.3",
+      "name": "fsevents",
+      "version": "2.3.3",
+      "purl": "pkg:npm/fsevents@2.3.3",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/glob@13.0.7",
+      "name": "glob",
+      "version": "13.0.7",
+      "purl": "pkg:npm/glob@13.0.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/graceful-fs@4.2.12",
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "purl": "pkg:npm/graceful-fs@4.2.12",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/html-encoding-sniffer@4.0.0",
+      "name": "html-encoding-sniffer",
+      "version": "4.0.0",
+      "purl": "pkg:npm/html-encoding-sniffer@4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/http-proxy-agent@7.0.2",
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "purl": "pkg:npm/http-proxy-agent@7.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/https-proxy-agent@7.0.6",
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "purl": "pkg:npm/https-proxy-agent@7.0.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/iconv-lite@0.6.3",
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "purl": "pkg:npm/iconv-lite@0.6.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ini@1.3.8",
+      "name": "ini",
+      "version": "1.3.8",
+      "purl": "pkg:npm/ini@1.3.8",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/is-potential-custom-element-name@1.0.1",
+      "name": "is-potential-custom-element-name",
+      "version": "1.0.1",
+      "purl": "pkg:npm/is-potential-custom-element-name@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jiti@2.7.0",
+      "name": "jiti",
+      "version": "2.7.0",
+      "purl": "pkg:npm/jiti@2.7.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/js-beautify@2.0.3",
+      "name": "js-beautify",
+      "version": "2.0.3",
+      "purl": "pkg:npm/js-beautify@2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/js-cookie@3.0.8",
+      "name": "js-cookie",
+      "version": "3.0.8",
+      "purl": "pkg:npm/js-cookie@3.0.8",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/js-tokens@9.0.1",
+      "name": "js-tokens",
+      "version": "9.0.1",
+      "purl": "pkg:npm/js-tokens@9.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jsdom@26.1.0",
+      "name": "jsdom",
+      "version": "26.1.0",
+      "purl": "pkg:npm/jsdom@26.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-android-arm64@1.33.0",
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-android-arm64@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss@1.33.0",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss@1.33.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/loupe@3.2.1",
+      "name": "loupe",
+      "version": "3.2.1",
+      "purl": "pkg:npm/loupe@3.2.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lru-cache@10.4.3",
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "purl": "pkg:npm/lru-cache@10.4.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lru-cache@11.6.0",
+      "name": "lru-cache",
+      "version": "11.6.0",
+      "purl": "pkg:npm/lru-cache@11.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/magic-string@0.30.21",
+      "name": "magic-string",
+      "version": "0.30.21",
+      "purl": "pkg:npm/magic-string@0.30.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/magic-string@1.4.5",
+      "name": "magic-string",
+      "version": "1.4.5",
+      "purl": "pkg:npm/magic-string@1.4.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/minimatch@10.2.6",
+      "name": "minimatch",
+      "version": "10.2.6",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/minipass@7.1.3",
+      "name": "minipass",
+      "version": "7.1.3",
+      "purl": "pkg:npm/minipass@7.1.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ms@2.1.3",
+      "name": "ms",
+      "version": "2.1.3",
+      "purl": "pkg:npm/ms@2.1.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/muggle-string@0.4.1",
+      "name": "muggle-string",
+      "version": "0.4.1",
+      "purl": "pkg:npm/muggle-string@0.4.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/nanoid@3.3.20",
+      "name": "nanoid",
+      "version": "3.3.20",
+      "purl": "pkg:npm/nanoid@3.3.20",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/nopt@10.0.1",
+      "name": "nopt",
+      "version": "10.0.1",
+      "purl": "pkg:npm/nopt@10.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/nwsapi@2.2.28",
+      "name": "nwsapi",
+      "version": "2.2.28",
+      "purl": "pkg:npm/nwsapi@2.2.28",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/parse5@7.3.0",
+      "name": "parse5",
+      "version": "7.3.0",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/path-browserify@1.0.1",
+      "name": "path-browserify",
+      "version": "1.0.1",
+      "purl": "pkg:npm/path-browserify@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/path-scurry@2.0.2",
+      "name": "path-scurry",
+      "version": "2.0.2",
+      "purl": "pkg:npm/path-scurry@2.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/pathe@2.0.3",
+      "name": "pathe",
+      "version": "2.0.3",
+      "purl": "pkg:npm/pathe@2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/pathval@2.0.1",
+      "name": "pathval",
+      "version": "2.0.1",
+      "purl": "pkg:npm/pathval@2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/picocolors@1.1.1",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "purl": "pkg:npm/picocolors@1.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/picomatch@4.0.7",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "purl": "pkg:npm/picomatch@4.0.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/playwright-core@1.60.0",
+      "name": "playwright-core",
+      "version": "1.60.0",
+      "purl": "pkg:npm/playwright-core@1.60.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/postcss@8.5.34",
+      "name": "postcss",
+      "version": "8.5.34",
+      "purl": "pkg:npm/postcss@8.5.34",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/proto-list@1.2.4",
+      "name": "proto-list",
+      "version": "1.2.4",
+      "purl": "pkg:npm/proto-list@1.2.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/punycode@2.3.1",
+      "name": "punycode",
+      "version": "2.3.1",
+      "purl": "pkg:npm/punycode@2.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/rollup@4.70.2",
+      "name": "rollup",
+      "version": "4.70.2",
+      "purl": "pkg:npm/rollup@4.70.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/rrweb-cssom@0.8.0",
+      "name": "rrweb-cssom",
+      "version": "0.8.0",
+      "purl": "pkg:npm/rrweb-cssom@0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/safer-buffer@2.1.2",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "purl": "pkg:npm/safer-buffer@2.1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/saxes@6.0.0",
+      "name": "saxes",
+      "version": "6.0.0",
+      "purl": "pkg:npm/saxes@6.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/semver@7.8.6",
+      "name": "semver",
+      "version": "7.8.6",
+      "purl": "pkg:npm/semver@7.8.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/siginfo@2.0.0",
+      "name": "siginfo",
+      "version": "2.0.0",
+      "purl": "pkg:npm/siginfo@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/source-map-js@1.3.0",
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "purl": "pkg:npm/source-map-js@1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/stackback@0.0.2",
+      "name": "stackback",
+      "version": "0.0.2",
+      "purl": "pkg:npm/stackback@0.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/std-env@3.10.0",
+      "name": "std-env",
+      "version": "3.10.0",
+      "purl": "pkg:npm/std-env@3.10.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/strip-literal@3.1.0",
+      "name": "strip-literal",
+      "version": "3.1.0",
+      "purl": "pkg:npm/strip-literal@3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/symbol-tree@3.2.4",
+      "name": "symbol-tree",
+      "version": "3.2.4",
+      "purl": "pkg:npm/symbol-tree@3.2.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tailwind-variants@3.3.1",
+      "name": "tailwind-variants",
+      "version": "3.3.1",
+      "purl": "pkg:npm/tailwind-variants@3.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "incluido_en_ui"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tailwindcss@4.3.5",
+      "name": "tailwindcss",
+      "version": "4.3.5",
+      "purl": "pkg:npm/tailwindcss@4.3.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "incluido_en_ui"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tapable@2.3.6",
+      "name": "tapable",
+      "version": "2.3.6",
+      "purl": "pkg:npm/tapable@2.3.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tinybench@2.9.0",
+      "name": "tinybench",
+      "version": "2.9.0",
+      "purl": "pkg:npm/tinybench@2.9.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tinyexec@0.3.2",
+      "name": "tinyexec",
+      "version": "0.3.2",
+      "purl": "pkg:npm/tinyexec@0.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tinyglobby@0.2.17",
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "purl": "pkg:npm/tinyglobby@0.2.17",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tinypool@1.1.1",
+      "name": "tinypool",
+      "version": "1.1.1",
+      "purl": "pkg:npm/tinypool@1.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tinyrainbow@2.0.0",
+      "name": "tinyrainbow",
+      "version": "2.0.0",
+      "purl": "pkg:npm/tinyrainbow@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tinyspy@4.0.6",
+      "name": "tinyspy",
+      "version": "4.0.6",
+      "purl": "pkg:npm/tinyspy@4.0.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tldts-core@6.1.86",
+      "name": "tldts-core",
+      "version": "6.1.86",
+      "purl": "pkg:npm/tldts-core@6.1.86",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tldts@6.1.86",
+      "name": "tldts",
+      "version": "6.1.86",
+      "purl": "pkg:npm/tldts@6.1.86",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tough-cookie@5.1.2",
+      "name": "tough-cookie",
+      "version": "5.1.2",
+      "purl": "pkg:npm/tough-cookie@5.1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tr46@5.1.1",
+      "name": "tr46",
+      "version": "5.1.1",
+      "purl": "pkg:npm/tr46@5.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/typescript@5.9.3",
+      "name": "typescript",
+      "version": "5.9.3",
+      "purl": "pkg:npm/typescript@5.9.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vite-node@3.2.4",
+      "name": "vite-node",
+      "version": "3.2.4",
+      "purl": "pkg:npm/vite-node@3.2.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vite@7.3.8",
+      "name": "vite",
+      "version": "7.3.8",
+      "purl": "pkg:npm/vite@7.3.8",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vitest@3.2.7",
+      "name": "vitest",
+      "version": "3.2.7",
+      "purl": "pkg:npm/vitest@3.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vscode-jsonrpc@10.0.2",
+      "name": "vscode-jsonrpc",
+      "version": "10.0.2",
+      "purl": "pkg:npm/vscode-jsonrpc@10.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vscode-languageserver-protocol@3.18.7",
+      "name": "vscode-languageserver-protocol",
+      "version": "3.18.7",
+      "purl": "pkg:npm/vscode-languageserver-protocol@3.18.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vscode-languageserver-textdocument@1.0.16",
+      "name": "vscode-languageserver-textdocument",
+      "version": "1.0.16",
+      "purl": "pkg:npm/vscode-languageserver-textdocument@1.0.16",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vscode-languageserver-types@3.18.6",
+      "name": "vscode-languageserver-types",
+      "version": "3.18.6",
+      "purl": "pkg:npm/vscode-languageserver-types@3.18.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vscode-uri@3.2.0",
+      "name": "vscode-uri",
+      "version": "3.2.0",
+      "purl": "pkg:npm/vscode-uri@3.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vue-component-type-helpers@3.4.1",
+      "name": "vue-component-type-helpers",
+      "version": "3.4.1",
+      "purl": "pkg:npm/vue-component-type-helpers@3.4.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vue-tsc@3.4.1",
+      "name": "vue-tsc",
+      "version": "3.4.1",
+      "purl": "pkg:npm/vue-tsc@3.4.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "desarrollo_directo"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vue@3.5.47",
+      "name": "vue",
+      "version": "3.5.47",
+      "purl": "pkg:npm/vue@3.5.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "aportado_por_consumidor"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/w3c-xmlserializer@5.0.0",
+      "name": "w3c-xmlserializer",
+      "version": "5.0.0",
+      "purl": "pkg:npm/w3c-xmlserializer@5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/webidl-conversions@7.0.0",
+      "name": "webidl-conversions",
+      "version": "7.0.0",
+      "purl": "pkg:npm/webidl-conversions@7.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/whatwg-encoding@3.1.1",
+      "name": "whatwg-encoding",
+      "version": "3.1.1",
+      "purl": "pkg:npm/whatwg-encoding@3.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/whatwg-mimetype@4.0.0",
+      "name": "whatwg-mimetype",
+      "version": "4.0.0",
+      "purl": "pkg:npm/whatwg-mimetype@4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/whatwg-url@14.2.0",
+      "name": "whatwg-url",
+      "version": "14.2.0",
+      "purl": "pkg:npm/whatwg-url@14.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/why-is-node-running@2.3.0",
+      "name": "why-is-node-running",
+      "version": "2.3.0",
+      "purl": "pkg:npm/why-is-node-running@2.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ws@8.23.2",
+      "name": "ws",
+      "version": "8.23.2",
+      "purl": "pkg:npm/ws@8.23.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/xml-name-validator@5.0.0",
+      "name": "xml-name-validator",
+      "version": "5.0.0",
+      "purl": "pkg:npm/xml-name-validator@5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/xmlchars@2.2.0",
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "purl": "pkg:npm/xmlchars@2.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "primaxui:usage-review",
+          "value": "clasificacion_pendiente"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "workspace:@primaxui/motion",
+      "name": "@primaxui/motion",
+      "version": "0.0.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "workspace:@primaxui/motion-presets",
+      "name": "@primaxui/motion-presets",
+      "version": "0.0.0"
+    },
+    {
+      "type": "application",
+      "bom-ref": "workspace:@primaxui/playground",
+      "name": "@primaxui/playground"
+    },
+    {
+      "type": "library",
+      "bom-ref": "workspace:@primaxui/ui",
+      "name": "@primaxui/ui",
+      "version": "0.0.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/%40asamuzakjp/css-color@3.2.0",
+      "dependsOn": [
+        "pkg:npm/%40csstools/css-calc@2.1.4",
+        "pkg:npm/%40csstools/css-color-parser@3.1.0",
+        "pkg:npm/%40csstools/css-parser-algorithms@3.0.5",
+        "pkg:npm/%40csstools/css-tokenizer@3.0.4",
+        "pkg:npm/lru-cache@10.4.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40babel/helper-string-parser@7.29.17",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40babel/helper-validator-identifier@7.29.17",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40babel/parser@7.29.18",
+      "dependsOn": [
+        "pkg:npm/%40babel/types@7.29.18"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40babel/types@7.29.18",
+      "dependsOn": [
+        "pkg:npm/%40babel/helper-string-parser@7.29.17",
+        "pkg:npm/%40babel/helper-validator-identifier@7.29.17"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40csstools/color-helpers@5.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40csstools/css-calc@2.1.4",
+      "dependsOn": [
+        "pkg:npm/%40csstools/css-parser-algorithms@3.0.5",
+        "pkg:npm/%40csstools/css-tokenizer@3.0.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40csstools/css-color-parser@3.1.0",
+      "dependsOn": [
+        "pkg:npm/%40csstools/color-helpers@5.1.0",
+        "pkg:npm/%40csstools/css-calc@2.1.4",
+        "pkg:npm/%40csstools/css-parser-algorithms@3.0.5",
+        "pkg:npm/%40csstools/css-tokenizer@3.0.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40csstools/css-parser-algorithms@3.0.5",
+      "dependsOn": [
+        "pkg:npm/%40csstools/css-tokenizer@3.0.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40csstools/css-tokenizer@3.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/android-arm@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/android-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/android-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/darwin-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/darwin-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/freebsd-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-arm@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-ia32@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-loong64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-mips64el@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-ppc64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-riscv64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-s390x@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/linux-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/netbsd-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/openbsd-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/sunos-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/win32-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/win32-ia32@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40esbuild/win32-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+      "dependsOn": [
+        "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+        "pkg:npm/%40jridgewell/trace-mapping@0.3.31"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40jridgewell/remapping@2.3.5",
+      "dependsOn": [
+        "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+        "pkg:npm/%40jridgewell/trace-mapping@0.3.31"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+      "dependsOn": [
+        "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
+        "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40one-ini/wasm@0.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rolldown/pluginutils@1.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-android-arm-eabi@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-android-arm64@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-android-x64@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-darwin-arm64@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-darwin-x64@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-freebsd-arm64@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-freebsd-x64@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-x64-musl@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-openbsd-x64@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-openharmony-arm64@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.70.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/node@4.3.5",
+      "dependsOn": [
+        "pkg:npm/%40jridgewell/remapping@2.3.5",
+        "pkg:npm/enhanced-resolve@5.27.2",
+        "pkg:npm/jiti@2.7.0",
+        "pkg:npm/lightningcss@1.33.0",
+        "pkg:npm/magic-string@1.4.5",
+        "pkg:npm/source-map-js@1.3.0",
+        "pkg:npm/tailwindcss@4.3.5"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-android-arm64@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-darwin-arm64@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-darwin-x64@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-freebsd-x64@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-linux-arm64-gnu@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-linux-arm64-musl@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-linux-x64-gnu@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-linux-x64-musl@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-wasm32-wasi@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-win32-arm64-msvc@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide-win32-x64-msvc@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/oxide@4.3.5",
+      "dependsOn": [
+        "pkg:npm/%40tailwindcss/oxide-android-arm64@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-darwin-arm64@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-darwin-x64@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-freebsd-x64@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-linux-arm64-gnu@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-linux-arm64-musl@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-linux-x64-gnu@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-linux-x64-musl@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-win32-arm64-msvc@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide-win32-x64-msvc@4.3.5"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40tailwindcss/vite@4.3.5",
+      "dependsOn": [
+        "pkg:npm/%40tailwindcss/node@4.3.5",
+        "pkg:npm/%40tailwindcss/oxide@4.3.5",
+        "pkg:npm/tailwindcss@4.3.5",
+        "pkg:npm/vite@7.3.8"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40types/chai@5.2.3",
+      "dependsOn": [
+        "pkg:npm/%40types/deep-eql@4.0.2",
+        "pkg:npm/assertion-error@2.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40types/deep-eql@4.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40types/estree@1.0.11",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40vitejs/plugin-vue@6.1.1",
+      "dependsOn": [
+        "pkg:npm/%40rolldown/pluginutils@1.1.2",
+        "pkg:npm/vite@7.3.8",
+        "pkg:npm/vue@3.5.47"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vitest/expect@3.2.7",
+      "dependsOn": [
+        "pkg:npm/%40types/chai@5.2.3",
+        "pkg:npm/%40vitest/spy@3.2.7",
+        "pkg:npm/%40vitest/utils@3.2.7",
+        "pkg:npm/chai@5.3.3",
+        "pkg:npm/tinyrainbow@2.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vitest/mocker@3.2.7",
+      "dependsOn": [
+        "pkg:npm/%40vitest/spy@3.2.7",
+        "pkg:npm/estree-walker@3.0.3",
+        "pkg:npm/magic-string@0.30.21",
+        "pkg:npm/vite@7.3.8"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vitest/pretty-format@3.2.7",
+      "dependsOn": [
+        "pkg:npm/tinyrainbow@2.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vitest/runner@3.2.7",
+      "dependsOn": [
+        "pkg:npm/%40vitest/utils@3.2.7",
+        "pkg:npm/pathe@2.0.3",
+        "pkg:npm/strip-literal@3.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vitest/snapshot@3.2.7",
+      "dependsOn": [
+        "pkg:npm/%40vitest/pretty-format@3.2.7",
+        "pkg:npm/magic-string@0.30.21",
+        "pkg:npm/pathe@2.0.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vitest/spy@3.2.7",
+      "dependsOn": [
+        "pkg:npm/tinyspy@4.0.6"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vitest/utils@3.2.7",
+      "dependsOn": [
+        "pkg:npm/%40vitest/pretty-format@3.2.7",
+        "pkg:npm/loupe@3.2.1",
+        "pkg:npm/tinyrainbow@2.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40volar/language-core@2.4.33",
+      "dependsOn": [
+        "pkg:npm/%40volar/source-map@2.4.33"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40volar/language-service@2.4.33",
+      "dependsOn": [
+        "pkg:npm/%40volar/language-core@2.4.33",
+        "pkg:npm/typescript@5.9.3",
+        "pkg:npm/vscode-languageserver-protocol@3.18.7",
+        "pkg:npm/vscode-languageserver-textdocument@1.0.16",
+        "pkg:npm/vscode-uri@3.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40volar/source-map@2.4.33",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40volar/typescript@2.4.33",
+      "dependsOn": [
+        "pkg:npm/%40volar/language-core@2.4.33",
+        "pkg:npm/%40volar/language-service@2.4.33",
+        "pkg:npm/path-browserify@1.0.1",
+        "pkg:npm/typescript@5.9.3",
+        "pkg:npm/vscode-uri@3.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/compiler-core@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40babel/parser@7.29.18",
+        "pkg:npm/%40vue/shared@3.5.47",
+        "pkg:npm/entities@7.0.1",
+        "pkg:npm/estree-walker@2.0.2",
+        "pkg:npm/source-map-js@1.3.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/compiler-dom@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40vue/compiler-core@3.5.47",
+        "pkg:npm/%40vue/shared@3.5.47"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/compiler-sfc@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40babel/parser@7.29.18",
+        "pkg:npm/%40vue/compiler-core@3.5.47",
+        "pkg:npm/%40vue/compiler-dom@3.5.47",
+        "pkg:npm/%40vue/compiler-ssr@3.5.47",
+        "pkg:npm/%40vue/shared@3.5.47",
+        "pkg:npm/estree-walker@2.0.2",
+        "pkg:npm/magic-string@0.30.21",
+        "pkg:npm/postcss@8.5.34",
+        "pkg:npm/source-map-js@1.3.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/compiler-ssr@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40vue/compiler-dom@3.5.47",
+        "pkg:npm/%40vue/shared@3.5.47"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/language-core@3.4.1",
+      "dependsOn": [
+        "pkg:npm/%40volar/language-core@2.4.33",
+        "pkg:npm/%40vue/compiler-dom@3.5.47",
+        "pkg:npm/%40vue/shared@3.5.47",
+        "pkg:npm/alien-signals@3.2.1",
+        "pkg:npm/muggle-string@0.4.1",
+        "pkg:npm/path-browserify@1.0.1",
+        "pkg:npm/picomatch@4.0.7"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/reactivity@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40vue/shared@3.5.47"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/runtime-core@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40vue/reactivity@3.5.47",
+        "pkg:npm/%40vue/shared@3.5.47"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/runtime-dom@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40vue/reactivity@3.5.47",
+        "pkg:npm/%40vue/runtime-core@3.5.47",
+        "pkg:npm/%40vue/shared@3.5.47",
+        "pkg:npm/csstype@3.2.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/server-renderer@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40vue/compiler-ssr@3.5.47",
+        "pkg:npm/%40vue/runtime-dom@3.5.47",
+        "pkg:npm/%40vue/shared@3.5.47"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40vue/shared@3.5.47",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40vue/test-utils@2.6.0",
+      "dependsOn": [
+        "pkg:npm/%40vue/compiler-dom@3.5.47",
+        "pkg:npm/%40vue/server-renderer@3.5.47",
+        "pkg:npm/js-beautify@2.0.3",
+        "pkg:npm/vue-component-type-helpers@3.4.1",
+        "pkg:npm/vue@3.5.47"
+      ]
+    },
+    {
+      "ref": "pkg:npm/abbrev@5.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/agent-base@7.1.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/alien-signals@3.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/assertion-error@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/balanced-match@4.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/brace-expansion@5.1.4",
+      "dependsOn": [
+        "pkg:npm/balanced-match@4.0.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/cac@6.7.14",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/chai@5.3.3",
+      "dependsOn": [
+        "pkg:npm/assertion-error@2.0.1",
+        "pkg:npm/check-error@2.1.3",
+        "pkg:npm/deep-eql@5.0.2",
+        "pkg:npm/loupe@3.2.1",
+        "pkg:npm/pathval@2.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/check-error@2.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/commander@14.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/config-chain@1.1.13",
+      "dependsOn": [
+        "pkg:npm/ini@1.3.8",
+        "pkg:npm/proto-list@1.2.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/cssstyle@4.6.0",
+      "dependsOn": [
+        "pkg:npm/%40asamuzakjp/css-color@3.2.0",
+        "pkg:npm/rrweb-cssom@0.8.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/csstype@3.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/data-urls@5.0.0",
+      "dependsOn": [
+        "pkg:npm/whatwg-mimetype@4.0.0",
+        "pkg:npm/whatwg-url@14.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/debug@4.4.3",
+      "dependsOn": [
+        "pkg:npm/ms@2.1.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/decimal.js@10.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/deep-eql@5.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/detect-libc@2.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/editorconfig@3.0.2",
+      "dependsOn": [
+        "pkg:npm/%40one-ini/wasm@0.2.1",
+        "pkg:npm/commander@14.0.3",
+        "pkg:npm/minimatch@10.2.6",
+        "pkg:npm/semver@7.8.6"
+      ]
+    },
+    {
+      "ref": "pkg:npm/enhanced-resolve@5.27.2",
+      "dependsOn": [
+        "pkg:npm/graceful-fs@4.2.12",
+        "pkg:npm/tapable@2.3.6"
+      ]
+    },
+    {
+      "ref": "pkg:npm/entities@6.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/entities@7.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/es-module-lexer@1.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/esbuild@0.28.2",
+      "dependsOn": [
+        "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
+        "pkg:npm/%40esbuild/android-arm64@0.28.2",
+        "pkg:npm/%40esbuild/android-arm@0.28.2",
+        "pkg:npm/%40esbuild/android-x64@0.28.2",
+        "pkg:npm/%40esbuild/darwin-arm64@0.28.2",
+        "pkg:npm/%40esbuild/darwin-x64@0.28.2",
+        "pkg:npm/%40esbuild/freebsd-arm64@0.28.2",
+        "pkg:npm/%40esbuild/freebsd-x64@0.28.2",
+        "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+        "pkg:npm/%40esbuild/linux-arm@0.28.2",
+        "pkg:npm/%40esbuild/linux-ia32@0.28.2",
+        "pkg:npm/%40esbuild/linux-loong64@0.28.2",
+        "pkg:npm/%40esbuild/linux-mips64el@0.28.2",
+        "pkg:npm/%40esbuild/linux-ppc64@0.28.2",
+        "pkg:npm/%40esbuild/linux-riscv64@0.28.2",
+        "pkg:npm/%40esbuild/linux-s390x@0.28.2",
+        "pkg:npm/%40esbuild/linux-x64@0.28.2",
+        "pkg:npm/%40esbuild/netbsd-arm64@0.28.2",
+        "pkg:npm/%40esbuild/netbsd-x64@0.28.2",
+        "pkg:npm/%40esbuild/openbsd-arm64@0.28.2",
+        "pkg:npm/%40esbuild/openbsd-x64@0.28.2",
+        "pkg:npm/%40esbuild/openharmony-arm64@0.28.2",
+        "pkg:npm/%40esbuild/sunos-x64@0.28.2",
+        "pkg:npm/%40esbuild/win32-arm64@0.28.2",
+        "pkg:npm/%40esbuild/win32-ia32@0.28.2",
+        "pkg:npm/%40esbuild/win32-x64@0.28.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/estree-walker@2.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/estree-walker@3.0.3",
+      "dependsOn": [
+        "pkg:npm/%40types/estree@1.0.11"
+      ]
+    },
+    {
+      "ref": "pkg:npm/expect-type@1.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/fdir@6.5.0",
+      "dependsOn": [
+        "pkg:npm/picomatch@4.0.7"
+      ]
+    },
+    {
+      "ref": "pkg:npm/fsevents@2.3.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/glob@13.0.7",
+      "dependsOn": [
+        "pkg:npm/minimatch@10.2.6",
+        "pkg:npm/minipass@7.1.3",
+        "pkg:npm/path-scurry@2.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/graceful-fs@4.2.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/html-encoding-sniffer@4.0.0",
+      "dependsOn": [
+        "pkg:npm/whatwg-encoding@3.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/http-proxy-agent@7.0.2",
+      "dependsOn": [
+        "pkg:npm/agent-base@7.1.4",
+        "pkg:npm/debug@4.4.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/https-proxy-agent@7.0.6",
+      "dependsOn": [
+        "pkg:npm/agent-base@7.1.4",
+        "pkg:npm/debug@4.4.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/iconv-lite@0.6.3",
+      "dependsOn": [
+        "pkg:npm/safer-buffer@2.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/ini@1.3.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/is-potential-custom-element-name@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/jiti@2.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/js-beautify@2.0.3",
+      "dependsOn": [
+        "pkg:npm/config-chain@1.1.13",
+        "pkg:npm/editorconfig@3.0.2",
+        "pkg:npm/glob@13.0.7",
+        "pkg:npm/js-cookie@3.0.8",
+        "pkg:npm/nopt@10.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/js-cookie@3.0.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/js-tokens@9.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/jsdom@26.1.0",
+      "dependsOn": [
+        "pkg:npm/cssstyle@4.6.0",
+        "pkg:npm/data-urls@5.0.0",
+        "pkg:npm/decimal.js@10.6.0",
+        "pkg:npm/html-encoding-sniffer@4.0.0",
+        "pkg:npm/http-proxy-agent@7.0.2",
+        "pkg:npm/https-proxy-agent@7.0.6",
+        "pkg:npm/is-potential-custom-element-name@1.0.1",
+        "pkg:npm/nwsapi@2.2.28",
+        "pkg:npm/parse5@7.3.0",
+        "pkg:npm/rrweb-cssom@0.8.0",
+        "pkg:npm/saxes@6.0.0",
+        "pkg:npm/symbol-tree@3.2.4",
+        "pkg:npm/tough-cookie@5.1.2",
+        "pkg:npm/w3c-xmlserializer@5.0.0",
+        "pkg:npm/webidl-conversions@7.0.0",
+        "pkg:npm/whatwg-encoding@3.1.1",
+        "pkg:npm/whatwg-mimetype@4.0.0",
+        "pkg:npm/whatwg-url@14.2.0",
+        "pkg:npm/ws@8.23.2",
+        "pkg:npm/xml-name-validator@5.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/lightningcss-android-arm64@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lightningcss@1.33.0",
+      "dependsOn": [
+        "pkg:npm/detect-libc@2.1.2",
+        "pkg:npm/lightningcss-android-arm64@1.33.0",
+        "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+        "pkg:npm/lightningcss-darwin-x64@1.33.0",
+        "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+        "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+        "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+        "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+        "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+        "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+        "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+        "pkg:npm/lightningcss-win32-x64-msvc@1.33.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/loupe@3.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lru-cache@10.4.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lru-cache@11.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/magic-string@0.30.21",
+      "dependsOn": [
+        "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/magic-string@1.4.5",
+      "dependsOn": [
+        "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/minimatch@10.2.6",
+      "dependsOn": [
+        "pkg:npm/brace-expansion@5.1.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/minipass@7.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/ms@2.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/muggle-string@0.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/nanoid@3.3.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/nopt@10.0.1",
+      "dependsOn": [
+        "pkg:npm/abbrev@5.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/nwsapi@2.2.28",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/parse5@7.3.0",
+      "dependsOn": [
+        "pkg:npm/entities@6.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/path-browserify@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/path-scurry@2.0.2",
+      "dependsOn": [
+        "pkg:npm/lru-cache@11.6.0",
+        "pkg:npm/minipass@7.1.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/pathe@2.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/pathval@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/picocolors@1.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/picomatch@4.0.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/playwright-core@1.60.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/postcss@8.5.34",
+      "dependsOn": [
+        "pkg:npm/nanoid@3.3.20",
+        "pkg:npm/picocolors@1.1.1",
+        "pkg:npm/source-map-js@1.3.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/proto-list@1.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/punycode@2.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/rollup@4.70.2",
+      "dependsOn": [
+        "pkg:npm/%40rollup/rollup-android-arm-eabi@4.70.2",
+        "pkg:npm/%40rollup/rollup-android-arm64@4.70.2",
+        "pkg:npm/%40rollup/rollup-android-x64@4.70.2",
+        "pkg:npm/%40rollup/rollup-darwin-arm64@4.70.2",
+        "pkg:npm/%40rollup/rollup-darwin-x64@4.70.2",
+        "pkg:npm/%40rollup/rollup-freebsd-arm64@4.70.2",
+        "pkg:npm/%40rollup/rollup-freebsd-x64@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.70.2",
+        "pkg:npm/%40rollup/rollup-linux-x64-musl@4.70.2",
+        "pkg:npm/%40rollup/rollup-openbsd-x64@4.70.2",
+        "pkg:npm/%40rollup/rollup-openharmony-arm64@4.70.2",
+        "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.70.2",
+        "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.70.2",
+        "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.70.2",
+        "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.70.2",
+        "pkg:npm/%40types/estree@1.0.11",
+        "pkg:npm/fsevents@2.3.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/rrweb-cssom@0.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/safer-buffer@2.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/saxes@6.0.0",
+      "dependsOn": [
+        "pkg:npm/xmlchars@2.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/semver@7.8.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/siginfo@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/source-map-js@1.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/stackback@0.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/std-env@3.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/strip-literal@3.1.0",
+      "dependsOn": [
+        "pkg:npm/js-tokens@9.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/symbol-tree@3.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tailwind-variants@3.3.1",
+      "dependsOn": [
+        "pkg:npm/tailwindcss@4.3.5"
+      ]
+    },
+    {
+      "ref": "pkg:npm/tailwindcss@4.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tapable@2.3.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tinybench@2.9.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tinyexec@0.3.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tinyglobby@0.2.17",
+      "dependsOn": [
+        "pkg:npm/fdir@6.5.0",
+        "pkg:npm/picomatch@4.0.7"
+      ]
+    },
+    {
+      "ref": "pkg:npm/tinypool@1.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tinyrainbow@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tinyspy@4.0.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tldts-core@6.1.86",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/tldts@6.1.86",
+      "dependsOn": [
+        "pkg:npm/tldts-core@6.1.86"
+      ]
+    },
+    {
+      "ref": "pkg:npm/tough-cookie@5.1.2",
+      "dependsOn": [
+        "pkg:npm/tldts@6.1.86"
+      ]
+    },
+    {
+      "ref": "pkg:npm/tr46@5.1.1",
+      "dependsOn": [
+        "pkg:npm/punycode@2.3.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/typescript@5.9.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/vite-node@3.2.4",
+      "dependsOn": [
+        "pkg:npm/cac@6.7.14",
+        "pkg:npm/debug@4.4.3",
+        "pkg:npm/es-module-lexer@1.7.0",
+        "pkg:npm/pathe@2.0.3",
+        "pkg:npm/vite@7.3.8"
+      ]
+    },
+    {
+      "ref": "pkg:npm/vite@7.3.8",
+      "dependsOn": [
+        "pkg:npm/esbuild@0.28.2",
+        "pkg:npm/fdir@6.5.0",
+        "pkg:npm/fsevents@2.3.3",
+        "pkg:npm/jiti@2.7.0",
+        "pkg:npm/lightningcss@1.33.0",
+        "pkg:npm/picomatch@4.0.7",
+        "pkg:npm/postcss@8.5.34",
+        "pkg:npm/rollup@4.70.2",
+        "pkg:npm/tinyglobby@0.2.17"
+      ]
+    },
+    {
+      "ref": "pkg:npm/vitest@3.2.7",
+      "dependsOn": [
+        "pkg:npm/%40types/chai@5.2.3",
+        "pkg:npm/%40vitest/expect@3.2.7",
+        "pkg:npm/%40vitest/mocker@3.2.7",
+        "pkg:npm/%40vitest/pretty-format@3.2.7",
+        "pkg:npm/%40vitest/runner@3.2.7",
+        "pkg:npm/%40vitest/snapshot@3.2.7",
+        "pkg:npm/%40vitest/spy@3.2.7",
+        "pkg:npm/%40vitest/utils@3.2.7",
+        "pkg:npm/chai@5.3.3",
+        "pkg:npm/debug@4.4.3",
+        "pkg:npm/expect-type@1.4.0",
+        "pkg:npm/jsdom@26.1.0",
+        "pkg:npm/magic-string@0.30.21",
+        "pkg:npm/pathe@2.0.3",
+        "pkg:npm/picomatch@4.0.7",
+        "pkg:npm/std-env@3.10.0",
+        "pkg:npm/tinybench@2.9.0",
+        "pkg:npm/tinyexec@0.3.2",
+        "pkg:npm/tinyglobby@0.2.17",
+        "pkg:npm/tinypool@1.1.1",
+        "pkg:npm/tinyrainbow@2.0.0",
+        "pkg:npm/vite-node@3.2.4",
+        "pkg:npm/vite@7.3.8",
+        "pkg:npm/why-is-node-running@2.3.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/vscode-jsonrpc@10.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/vscode-languageserver-protocol@3.18.7",
+      "dependsOn": [
+        "pkg:npm/vscode-jsonrpc@10.0.2",
+        "pkg:npm/vscode-languageserver-types@3.18.6"
+      ]
+    },
+    {
+      "ref": "pkg:npm/vscode-languageserver-textdocument@1.0.16",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/vscode-languageserver-types@3.18.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/vscode-uri@3.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/vue-component-type-helpers@3.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/vue-tsc@3.4.1",
+      "dependsOn": [
+        "pkg:npm/%40volar/typescript@2.4.33",
+        "pkg:npm/%40vue/language-core@3.4.1",
+        "pkg:npm/typescript@5.9.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/vue@3.5.47",
+      "dependsOn": [
+        "pkg:npm/%40vue/compiler-dom@3.5.47",
+        "pkg:npm/%40vue/compiler-sfc@3.5.47",
+        "pkg:npm/%40vue/runtime-dom@3.5.47",
+        "pkg:npm/%40vue/server-renderer@3.5.47",
+        "pkg:npm/%40vue/shared@3.5.47",
+        "pkg:npm/typescript@5.9.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/w3c-xmlserializer@5.0.0",
+      "dependsOn": [
+        "pkg:npm/xml-name-validator@5.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/webidl-conversions@7.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/whatwg-encoding@3.1.1",
+      "dependsOn": [
+        "pkg:npm/iconv-lite@0.6.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/whatwg-mimetype@4.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/whatwg-url@14.2.0",
+      "dependsOn": [
+        "pkg:npm/tr46@5.1.1",
+        "pkg:npm/webidl-conversions@7.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/why-is-node-running@2.3.0",
+      "dependsOn": [
+        "pkg:npm/siginfo@2.0.0",
+        "pkg:npm/stackback@0.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/ws@8.23.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/xml-name-validator@5.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/xmlchars@2.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "workspace:@primaxui/motion",
+      "dependsOn": [
+        "pkg:npm/%40vue/server-renderer@3.5.47",
+        "pkg:npm/jsdom@26.1.0",
+        "pkg:npm/typescript@5.9.3",
+        "pkg:npm/vite@7.3.8",
+        "pkg:npm/vitest@3.2.7",
+        "pkg:npm/vue@3.5.47"
+      ]
+    },
+    {
+      "ref": "workspace:@primaxui/motion-presets",
+      "dependsOn": [
+        "pkg:npm/jsdom@26.1.0",
+        "pkg:npm/typescript@5.9.3",
+        "pkg:npm/vite@7.3.8",
+        "pkg:npm/vitest@3.2.7"
+      ]
+    },
+    {
+      "ref": "workspace:@primaxui/playground",
+      "dependsOn": [
+        "pkg:npm/%40vitejs/plugin-vue@6.1.1",
+        "pkg:npm/playwright-core@1.60.0",
+        "pkg:npm/typescript@5.9.3",
+        "pkg:npm/vite@7.3.8",
+        "pkg:npm/vue-tsc@3.4.1",
+        "pkg:npm/vue@3.5.47",
+        "workspace:@primaxui/motion",
+        "workspace:@primaxui/motion-presets",
+        "workspace:@primaxui/ui"
+      ]
+    },
+    {
+      "ref": "workspace:@primaxui/ui",
+      "dependsOn": [
+        "pkg:npm/%40tailwindcss/vite@4.3.5",
+        "pkg:npm/%40vitejs/plugin-vue@6.1.1",
+        "pkg:npm/%40vue/server-renderer@3.5.47",
+        "pkg:npm/%40vue/test-utils@2.6.0",
+        "pkg:npm/jsdom@26.1.0",
+        "pkg:npm/tailwind-variants@3.3.1",
+        "pkg:npm/tailwindcss@4.3.5",
+        "pkg:npm/typescript@5.9.3",
+        "pkg:npm/vite@7.3.8",
+        "pkg:npm/vitest@3.2.7",
+        "pkg:npm/vue-tsc@3.4.1",
+        "pkg:npm/vue@3.5.47"
+      ]
+    },
+    {
+      "ref": "workspace:primaxui",
+      "dependsOn": [
+        "workspace:@primaxui/motion",
+        "workspace:@primaxui/motion-presets",
+        "workspace:@primaxui/playground",
+        "workspace:@primaxui/ui"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+name: PrimaxUI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: primaxui-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - name: Buscar patrones comunes de secretos
+        run: pnpm check:secrets
+      - name: Buscar patrones comunes en el historial disponible
+        if: runner.os == 'Linux'
+        run: pnpm check:secrets --history
+      - name: Instalar las dependencias fijadas
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Ejecutar pruebas unitarias y de hidratación
+        run: pnpm test
+      - name: Instalar Chromium y sus dependencias en Linux
+        if: runner.os == 'Linux'
+        run: pnpm --filter @primaxui/playground exec playwright-core install --with-deps chromium
+      - name: Instalar Chromium en Windows y macOS
+        if: runner.os != 'Linux'
+        run: pnpm --filter @primaxui/playground exec playwright-core install chromium
+      - name: Compilar, verificar tipos y probar el playground
+        run: pnpm test:e2e
+      - name: Verificar el presupuesto de tamaño
+        run: pnpm check:bundle
+      - name: Consultar avisos de dependencias de gravedad alta o crítica
+        if: runner.os == 'Linux'
+        run: pnpm audit --audit-level high
+      - name: Generar inventario de software desde el lockfile
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          pnpm -r list --lockfile-only --depth Infinity --json > "$RUNNER_TEMP/primaxui-tree.json"
+          node scripts/create-sbom.mjs "$RUNNER_TEMP/primaxui-tree.json" "$RUNNER_TEMP/primaxui-sbom.cdx.json"
+      - name: Comprobar los paquetes instalados desde tarball
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          consumer="$GITHUB_WORKSPACE/apps/playground/tmp/consumer"
+          mkdir -p "$consumer/tests"
+          cp -R apps/playground/tests/types "$consumer/tests/"
+          cp apps/playground/tests/package-exports.test.mjs "$consumer/tests/"
+          cp -R apps/playground/src apps/playground/index.html apps/playground/vite.config.ts apps/playground/tsconfig.json "$consumer/"
+          node --input-type=module -e 'import fs from "node:fs"; const path = process.argv[1]; const config = JSON.parse(fs.readFileSync(path, "utf8")); config.extends = "../../../../tsconfig.base.json"; fs.writeFileSync(path, JSON.stringify(config, null, 2));' "$consumer/tsconfig.json"
+          echo '{"private":true,"type":"module"}' > "$consumer/package.json"
+          artifact=$(npm pack ./packages/ui --ignore-scripts --silent --pack-destination "$RUNNER_TEMP")
+          motion=$(npm pack ./packages/motion --ignore-scripts --silent --pack-destination "$RUNNER_TEMP")
+          presets=$(npm pack ./packages/motion-presets --ignore-scripts --silent --pack-destination "$RUNNER_TEMP")
+          npm install --prefix "$consumer" --offline --ignore-scripts --no-audit --no-fund --legacy-peer-deps "$RUNNER_TEMP/$artifact" "$RUNNER_TEMP/$motion" "$RUNNER_TEMP/$presets"
+          test -f "$consumer/node_modules/@primaxui/ui/THIRD_PARTY_NOTICES.md"
+          test -f "$consumer/node_modules/@primaxui/ui/dist/index.d.ts"
+          node --test "$consumer/tests/package-exports.test.mjs"
+          pnpm --filter @primaxui/playground exec vue-tsc --noEmit -p "$consumer"
+          pnpm --filter @primaxui/playground exec vite build "$consumer"
+          standalone="$GITHUB_WORKSPACE/apps/playground/tmp/ui-only"
+          mkdir -p "$standalone"
+          cp -R apps/playground/fixtures/ui-only/. "$standalone/"
+          echo '{"private":true,"type":"module"}' > "$standalone/package.json"
+          npm install --prefix "$standalone" --offline --ignore-scripts --no-audit --no-fund --legacy-peer-deps "$RUNNER_TEMP/$artifact"
+          pnpm --filter @primaxui/playground exec vue-tsc --noEmit -p "$standalone"
+          pnpm --filter @primaxui/playground exec vite build "$standalone" --config "$GITHUB_WORKSPACE/apps/playground/vite.config.ts"

@@ -1,0 +1,2809 @@
+{
+  "scope": "pnpm-lock.yaml, sección packages del workspace",
+  "status": "inventario local de declaraciones, pendiente de verificar el contenido y requisitos de cada licencia aplicable",
+  "packages": [
+    {
+      "name": "@asamuzakjp/css-color",
+      "version": "3.2.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@asamuzakjp+css-color@3.2.0/node_modules/@asamuzakjp/css-color/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.17",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@babel+helper-string-parser@7.29.17/node_modules/@babel/helper-string-parser/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.17",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@babel+helper-validator-identifier@7.29.17/node_modules/@babel/helper-validator-identifier/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.18",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@babel+parser@7.29.18/node_modules/@babel/parser/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@babel/types",
+      "version": "7.29.18",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@babel+types@7.29.18/node_modules/@babel/types/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@csstools/color-helpers",
+      "version": "5.1.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT-0",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/@csstools+color-helpers@5.1.0/node_modules/@csstools/color-helpers/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@csstools/css-calc",
+      "version": "2.1.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/@csstools+css-calc@2.1.4_@c_e8d5cb57048a11d39451107410ea18b6/node_modules/@csstools/css-calc/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@csstools/css-color-parser",
+      "version": "3.1.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/@csstools+css-color-parser@_ac3eaa9e6357e2e6fe2577d663b974a1/node_modules/@csstools/css-color-parser/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@csstools/css-parser-algorithms",
+      "version": "3.0.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/@csstools+css-parser-algori_f97be086dec1114cf77bb1341d3f2991/node_modules/@csstools/css-parser-algorithms/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@csstools/css-tokenizer",
+      "version": "3.0.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/@csstools+css-tokenizer@3.0.4/node_modules/@csstools/css-tokenizer/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [],
+      "manifest": "node_modules/.pnpm/@esbuild+win32-x64@0.28.2/node_modules/@esbuild/win32-x64/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@jridgewell+gen-mapping@0.3.13/node_modules/@jridgewell/gen-mapping/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@jridgewell+remapping@2.3.5/node_modules/@jridgewell/remapping/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@jridgewell+resolve-uri@3.1.3/node_modules/@jridgewell/resolve-uri/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@jridgewell+sourcemap-codec@1.6.0/node_modules/@jridgewell/sourcemap-codec/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@jridgewell+trace-mapping@0.3.31/node_modules/@jridgewell/trace-mapping/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@one-ini/wasm",
+      "version": "0.2.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@one-ini+wasm@0.2.1/node_modules/@one-ini/wasm/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@rolldown+pluginutils@1.1.2/node_modules/@rolldown/pluginutils/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@rollup/rollup-android-arm-eabi",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-android-arm64",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-android-x64",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-darwin-arm64",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-darwin-x64",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-freebsd-arm64",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-freebsd-x64",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm-gnueabihf",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm-musleabihf",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm64-gnu",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm64-musl",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-loong64-gnu",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-loong64-musl",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-ppc64-gnu",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-ppc64-musl",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-riscv64-gnu",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-riscv64-musl",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-s390x-gnu",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-x64-gnu",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-linux-x64-musl",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-openbsd-x64",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-openharmony-arm64",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-win32-arm64-msvc",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-win32-ia32-msvc",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@rollup/rollup-win32-x64-gnu",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/@rollup+rollup-win32-x64-gnu@4.70.2/node_modules/@rollup/rollup-win32-x64-gnu/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@rollup/rollup-win32-x64-msvc",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/@rollup+rollup-win32-x64-msvc@4.70.2/node_modules/@rollup/rollup-win32-x64-msvc/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@tailwindcss/node",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@tailwindcss+node@4.3.5/node_modules/@tailwindcss/node/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@tailwindcss/oxide-android-arm64",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-darwin-arm64",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-darwin-x64",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-freebsd-x64",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-arm-gnueabihf",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-arm64-gnu",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-arm64-musl",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-x64-gnu",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-x64-musl",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [],
+      "manifest": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@tailwindcss/oxide-win32-arm64-msvc",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "@tailwindcss/oxide-win32-x64-msvc",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@tailwindcss+oxide-win32-x64-msvc@4.3.5/node_modules/@tailwindcss/oxide-win32-x64-msvc/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@tailwindcss/oxide",
+      "version": "4.3.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@tailwindcss+oxide@4.3.5/node_modules/@tailwindcss/oxide/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@tailwindcss/vite",
+      "version": "4.3.5",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^4.1.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@tailwindcss+vite@4.3.5_vit_aeb421c7543c56667982fdb434f56058/node_modules/@tailwindcss/vite/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@types/chai",
+      "version": "5.2.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@types+chai@5.2.3/node_modules/@types/chai/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@types/deep-eql",
+      "version": "4.0.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@types+deep-eql@4.0.2/node_modules/@types/deep-eql/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@types/estree",
+      "version": "1.0.11",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@types+estree@1.0.11/node_modules/@types/estree/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vitejs/plugin-vue",
+      "version": "6.1.1",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/playground",
+          "kind": "devDependencies",
+          "range": "^6.0.0"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^6.0.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vitejs+plugin-vue@6.1.1_vi_44f67fd377aedd8255d8ebece12699d6/node_modules/@vitejs/plugin-vue/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vitest/expect",
+      "version": "3.2.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vitest/mocker",
+      "version": "3.2.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vitest+mocker@3.2.7_vite@7_aa87fa0cb70105f872fa87f42ad9d0bf/node_modules/@vitest/mocker/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vitest/pretty-format",
+      "version": "3.2.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vitest+pretty-format@3.2.7/node_modules/@vitest/pretty-format/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vitest/runner",
+      "version": "3.2.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vitest/snapshot",
+      "version": "3.2.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vitest+snapshot@3.2.7/node_modules/@vitest/snapshot/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vitest/spy",
+      "version": "3.2.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vitest+spy@3.2.7/node_modules/@vitest/spy/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vitest/utils",
+      "version": "3.2.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vitest+utils@3.2.7/node_modules/@vitest/utils/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@volar/language-core",
+      "version": "2.4.33",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@volar+language-core@2.4.33/node_modules/@volar/language-core/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@volar/language-service",
+      "version": "2.4.33",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@volar+language-service@2.4.33_typescript@5.9.3/node_modules/@volar/language-service/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@volar/source-map",
+      "version": "2.4.33",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@volar+source-map@2.4.33/node_modules/@volar/source-map/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@volar/typescript",
+      "version": "2.4.33",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@volar+typescript@2.4.33_typescript@5.9.3/node_modules/@volar/typescript/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/compiler-core",
+      "version": "3.5.47",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+compiler-core@3.5.47/node_modules/@vue/compiler-core/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/compiler-dom",
+      "version": "3.5.47",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+compiler-dom@3.5.47/node_modules/@vue/compiler-dom/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/compiler-sfc",
+      "version": "3.5.47",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+compiler-sfc@3.5.47/node_modules/@vue/compiler-sfc/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/compiler-ssr",
+      "version": "3.5.47",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+compiler-ssr@3.5.47/node_modules/@vue/compiler-ssr/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/language-core",
+      "version": "3.4.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+language-core@3.4.1/node_modules/@vue/language-core/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/reactivity",
+      "version": "3.5.47",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/runtime-core",
+      "version": "3.5.47",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/runtime-dom",
+      "version": "3.5.47",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/server-renderer",
+      "version": "3.5.47",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/motion",
+          "kind": "devDependencies",
+          "range": "^3.5.0"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^3.5.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+server-renderer@3.5.47/node_modules/@vue/server-renderer/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/shared",
+      "version": "3.5.47",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+shared@3.5.47/node_modules/@vue/shared/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "@vue/test-utils",
+      "version": "2.6.0",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^2.4.6"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/@vue+test-utils@2.6.0_@vue+_8d14edfa9fbd7135d5502aaa65ebe319/node_modules/@vue/test-utils/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "abbrev",
+      "version": "5.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/abbrev@5.0.0/node_modules/abbrev/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/agent-base@7.1.4/node_modules/agent-base/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "alien-signals",
+      "version": "3.2.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/alien-signals@3.2.1/node_modules/alien-signals/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "assertion-error",
+      "version": "2.0.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/assertion-error@2.0.1/node_modules/assertion-error/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.1.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/brace-expansion@5.1.4/node_modules/brace-expansion/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "cac",
+      "version": "6.7.14",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/cac@6.7.14/node_modules/cac/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "chai",
+      "version": "5.3.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/chai@5.3.3/node_modules/chai/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "check-error",
+      "version": "2.1.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/check-error@2.1.3/node_modules/check-error/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "commander",
+      "version": "14.0.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/commander@14.0.3/node_modules/commander/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "config-chain",
+      "version": "1.1.13",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": {
+        "type": "MIT",
+        "url": "https://raw.githubusercontent.com/dominictarr/config-chain/master/LICENCE"
+      },
+      "evidence": [
+        "LICENCE"
+      ],
+      "manifest": "node_modules/.pnpm/config-chain@1.1.13/node_modules/config-chain/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "cssstyle",
+      "version": "4.6.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/cssstyle@4.6.0/node_modules/cssstyle/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/csstype@3.2.4/node_modules/csstype/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "data-urls",
+      "version": "5.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/data-urls@5.0.0/node_modules/data-urls/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/debug@4.4.3/node_modules/debug/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENCE.md"
+      ],
+      "manifest": "node_modules/.pnpm/decimal.js@10.6.0/node_modules/decimal.js/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "deep-eql",
+      "version": "5.0.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/deep-eql@5.0.2/node_modules/deep-eql/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "Apache-2.0",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/detect-libc@2.1.2/node_modules/detect-libc/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "editorconfig",
+      "version": "3.0.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/editorconfig@3.0.2/node_modules/editorconfig/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "enhanced-resolve",
+      "version": "5.27.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/enhanced-resolve@5.27.2/node_modules/enhanced-resolve/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "entities",
+      "version": "6.0.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BSD-2-Clause",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/entities@6.0.1/node_modules/entities/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "entities",
+      "version": "7.0.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BSD-2-Clause",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/entities@7.0.1/node_modules/entities/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "es-module-lexer",
+      "version": "1.7.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/es-module-lexer@1.7.0/node_modules/es-module-lexer/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "estree-walker",
+      "version": "2.0.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/estree-walker@2.0.2/node_modules/estree-walker/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "estree-walker",
+      "version": "3.0.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/estree-walker@3.0.3/node_modules/estree-walker/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "expect-type",
+      "version": "1.4.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "Apache-2.0",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/expect-type@1.4.0/node_modules/expect-type/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/fdir@6.5.0_picomatch@4.0.7/node_modules/fdir/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "fsevents",
+      "version": "2.3.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "glob",
+      "version": "13.0.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BlueOak-1.0.0",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/glob@13.0.7/node_modules/glob/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BlueOak-1.0.0",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/graceful-fs@4.2.12/node_modules/graceful-fs/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "html-encoding-sniffer",
+      "version": "4.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/html-encoding-sniffer@4.0.0/node_modules/html-encoding-sniffer/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/http-proxy-agent@7.0.2/node_modules/http-proxy-agent/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/https-proxy-agent@7.0.6/node_modules/https-proxy-agent/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/iconv-lite@0.6.3/node_modules/iconv-lite/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "ini",
+      "version": "1.3.8",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/ini@1.3.8/node_modules/ini/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "is-potential-custom-element-name",
+      "version": "1.0.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE-MIT.txt"
+      ],
+      "manifest": "node_modules/.pnpm/is-potential-custom-element-name@1.0.1/node_modules/is-potential-custom-element-name/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "jiti",
+      "version": "2.7.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/jiti@2.7.0/node_modules/jiti/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "js-beautify",
+      "version": "2.0.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/js-beautify@2.0.3/node_modules/js-beautify/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "js-cookie",
+      "version": "3.0.8",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/js-cookie@3.0.8/node_modules/js-cookie/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "js-tokens",
+      "version": "9.0.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/js-tokens@9.0.1/node_modules/js-tokens/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "jsdom",
+      "version": "26.1.0",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/motion",
+          "kind": "devDependencies",
+          "range": "^26.1.0"
+        },
+        {
+          "workspace": "@primaxui/motion-presets",
+          "kind": "devDependencies",
+          "range": "^26.1.0"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^26.1.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/jsdom@26.1.0/node_modules/jsdom/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": null,
+      "evidence": [],
+      "manifest": null,
+      "installed_evidence_status": "not_observed_locally"
+    },
+    {
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MPL-2.0",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/lightningcss-win32-x64-msvc@1.33.0/node_modules/lightningcss-win32-x64-msvc/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MPL-2.0",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/lightningcss@1.33.0/node_modules/lightningcss/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "loupe",
+      "version": "3.2.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/loupe@3.2.1/node_modules/loupe/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/lru-cache@10.4.3/node_modules/lru-cache/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "lru-cache",
+      "version": "11.6.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BlueOak-1.0.0",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/lru-cache@11.6.0/node_modules/lru-cache/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "magic-string",
+      "version": "0.30.21",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/magic-string@0.30.21/node_modules/magic-string/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "magic-string",
+      "version": "1.4.5",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/magic-string@1.4.5/node_modules/magic-string/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "minimatch",
+      "version": "10.2.6",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BlueOak-1.0.0",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/minimatch@10.2.6/node_modules/minimatch/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BlueOak-1.0.0",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/minipass@7.1.3/node_modules/minipass/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "license.md"
+      ],
+      "manifest": "node_modules/.pnpm/ms@2.1.3/node_modules/ms/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "muggle-string",
+      "version": "0.4.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/muggle-string@0.4.1/node_modules/muggle-string/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/nanoid@3.3.20/node_modules/nanoid/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "nopt",
+      "version": "10.0.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/nopt@10.0.1/node_modules/nopt/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "nwsapi",
+      "version": "2.2.28",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/nwsapi@2.2.28/node_modules/nwsapi/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "parse5",
+      "version": "7.3.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/parse5@7.3.0/node_modules/parse5/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "path-browserify",
+      "version": "1.0.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/path-browserify@1.0.1/node_modules/path-browserify/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "path-scurry",
+      "version": "2.0.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BlueOak-1.0.0",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/path-scurry@2.0.2/node_modules/path-scurry/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "pathe",
+      "version": "2.0.3",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/pathe@2.0.3/node_modules/pathe/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "pathval",
+      "version": "2.0.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/pathval@2.0.1/node_modules/pathval/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/picocolors@1.1.1/node_modules/picocolors/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/picomatch@4.0.7/node_modules/picomatch/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.60.0",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/playground",
+          "kind": "devDependencies",
+          "range": "1.60.0"
+        }
+      ],
+      "license": "Apache-2.0",
+      "evidence": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "manifest": "node_modules/.pnpm/playwright-core@1.60.0/node_modules/playwright-core/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.34",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/postcss@8.5.34/node_modules/postcss/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "proto-list",
+      "version": "1.2.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/proto-list@1.2.4/node_modules/proto-list/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "punycode",
+      "version": "2.3.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE-MIT.txt"
+      ],
+      "manifest": "node_modules/.pnpm/punycode@2.3.1/node_modules/punycode/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "rollup",
+      "version": "4.70.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/rollup@4.70.2/node_modules/rollup/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "rrweb-cssom",
+      "version": "0.8.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/rrweb-cssom@0.8.0/node_modules/rrweb-cssom/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/safer-buffer@2.1.2/node_modules/safer-buffer/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "saxes",
+      "version": "6.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [],
+      "manifest": "node_modules/.pnpm/saxes@6.0.0/node_modules/saxes/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/semver@7.8.6/node_modules/semver/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "siginfo",
+      "version": "2.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "ISC",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/siginfo@2.0.0/node_modules/siginfo/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BSD-3-Clause",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "stackback",
+      "version": "0.0.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [],
+      "manifest": "node_modules/.pnpm/stackback@0.0.2/node_modules/stackback/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "std-env",
+      "version": "3.10.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENCE"
+      ],
+      "manifest": "node_modules/.pnpm/std-env@3.10.0/node_modules/std-env/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "strip-literal",
+      "version": "3.1.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/strip-literal@3.1.0/node_modules/strip-literal/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "symbol-tree",
+      "version": "3.2.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/symbol-tree@3.2.4/node_modules/symbol-tree/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tailwind-variants",
+      "version": "3.3.1",
+      "use": "incluido_en_ui",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^3.2.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tailwind-variants@3.3.1_tailwindcss@4.3.5/node_modules/tailwind-variants/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tailwindcss",
+      "version": "4.3.5",
+      "use": "incluido_en_ui",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^4.1.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tailwindcss@4.3.5/node_modules/tailwindcss/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tapable",
+      "version": "2.3.6",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tapable@2.3.6/node_modules/tapable/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tinybench",
+      "version": "2.9.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tinybench@2.9.0/node_modules/tinybench/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tinyexec",
+      "version": "0.3.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tinyexec@0.3.2/node_modules/tinyexec/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tinyglobby@0.2.17/node_modules/tinyglobby/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tinypool",
+      "version": "1.1.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tinyrainbow",
+      "version": "2.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENCE"
+      ],
+      "manifest": "node_modules/.pnpm/tinyrainbow@2.0.0/node_modules/tinyrainbow/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tinyspy",
+      "version": "4.0.6",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENCE"
+      ],
+      "manifest": "node_modules/.pnpm/tinyspy@4.0.6/node_modules/tinyspy/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tldts-core",
+      "version": "6.1.86",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tldts-core@6.1.86/node_modules/tldts-core/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tldts",
+      "version": "6.1.86",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tldts@6.1.86/node_modules/tldts/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tough-cookie",
+      "version": "5.1.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BSD-3-Clause",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/tough-cookie@5.1.2/node_modules/tough-cookie/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "tr46",
+      "version": "5.1.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/tr46@5.1.1/node_modules/tr46/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/playground",
+          "kind": "devDependencies",
+          "range": "~5.9.3"
+        },
+        {
+          "workspace": "@primaxui/motion",
+          "kind": "devDependencies",
+          "range": "~5.9.3"
+        },
+        {
+          "workspace": "@primaxui/motion-presets",
+          "kind": "devDependencies",
+          "range": "~5.9.3"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "~5.9.3"
+        }
+      ],
+      "license": "Apache-2.0",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vite-node",
+      "version": "3.2.4",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/vite-node@3.2.4_jiti@2.7.0_lightningcss@1.33.0/node_modules/vite-node/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vite",
+      "version": "7.3.8",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/playground",
+          "kind": "devDependencies",
+          "range": "^7.0.0"
+        },
+        {
+          "workspace": "@primaxui/motion",
+          "kind": "devDependencies",
+          "range": "^7.0.0"
+        },
+        {
+          "workspace": "@primaxui/motion-presets",
+          "kind": "devDependencies",
+          "range": "^7.0.0"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^7.0.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/vite@7.3.8_jiti@2.7.0_lightningcss@1.33.0/node_modules/vite/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vitest",
+      "version": "3.2.7",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/motion",
+          "kind": "devDependencies",
+          "range": "^3.2.0"
+        },
+        {
+          "workspace": "@primaxui/motion-presets",
+          "kind": "devDependencies",
+          "range": "^3.2.0"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^3.2.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/vitest@3.2.7_jiti@2.7.0_jsdom@26.1.0_lightningcss@1.33.0/node_modules/vitest/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vscode-jsonrpc",
+      "version": "10.0.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "License.txt"
+      ],
+      "manifest": "node_modules/.pnpm/vscode-jsonrpc@10.0.2/node_modules/vscode-jsonrpc/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vscode-languageserver-protocol",
+      "version": "3.18.7",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "License.txt"
+      ],
+      "manifest": "node_modules/.pnpm/vscode-languageserver-protocol@3.18.7/node_modules/vscode-languageserver-protocol/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vscode-languageserver-textdocument",
+      "version": "1.0.16",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "License.txt"
+      ],
+      "manifest": "node_modules/.pnpm/vscode-languageserver-textdocument@1.0.16/node_modules/vscode-languageserver-textdocument/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vscode-languageserver-types",
+      "version": "3.18.6",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "License.txt"
+      ],
+      "manifest": "node_modules/.pnpm/vscode-languageserver-types@3.18.6/node_modules/vscode-languageserver-types/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vscode-uri",
+      "version": "3.2.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/vscode-uri@3.2.0/node_modules/vscode-uri/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vue-component-type-helpers",
+      "version": "3.4.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/vue-component-type-helpers@3.4.1/node_modules/vue-component-type-helpers/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vue-tsc",
+      "version": "3.4.1",
+      "use": "desarrollo_directo",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/playground",
+          "kind": "devDependencies",
+          "range": "^3.0.0"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^3.0.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/vue-tsc@3.4.1_typescript@5.9.3/node_modules/vue-tsc/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "vue",
+      "version": "3.5.47",
+      "use": "aportado_por_consumidor",
+      "direct_declarations": [
+        {
+          "workspace": "@primaxui/playground",
+          "kind": "dependencies",
+          "range": "^3.5.0"
+        },
+        {
+          "workspace": "@primaxui/motion",
+          "kind": "devDependencies",
+          "range": "^3.5.0"
+        },
+        {
+          "workspace": "@primaxui/motion",
+          "kind": "peerDependencies",
+          "range": "^3.5.0"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "devDependencies",
+          "range": "^3.5.0"
+        },
+        {
+          "workspace": "@primaxui/ui",
+          "kind": "peerDependencies",
+          "range": "^3.5.0"
+        }
+      ],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/vue@3.5.47_typescript@5.9.3/node_modules/vue/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "w3c-xmlserializer",
+      "version": "5.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/w3c-xmlserializer@5.0.0/node_modules/w3c-xmlserializer/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "webidl-conversions",
+      "version": "7.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "BSD-2-Clause",
+      "evidence": [
+        "LICENSE.md"
+      ],
+      "manifest": "node_modules/.pnpm/webidl-conversions@7.0.0/node_modules/webidl-conversions/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "whatwg-encoding",
+      "version": "3.1.1",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/whatwg-encoding@3.1.1/node_modules/whatwg-encoding/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "whatwg-mimetype",
+      "version": "4.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/whatwg-mimetype@4.0.0/node_modules/whatwg-mimetype/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "whatwg-url",
+      "version": "14.2.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/whatwg-url@14.2.0/node_modules/whatwg-url/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "why-is-node-running",
+      "version": "2.3.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/why-is-node-running@2.3.0/node_modules/why-is-node-running/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "ws",
+      "version": "8.23.2",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/ws@8.23.2/node_modules/ws/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "xml-name-validator",
+      "version": "5.0.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "Apache-2.0",
+      "evidence": [
+        "LICENSE.txt"
+      ],
+      "manifest": "node_modules/.pnpm/xml-name-validator@5.0.0/node_modules/xml-name-validator/package.json",
+      "installed_evidence_status": "manifest_found"
+    },
+    {
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "use": "clasificacion_pendiente",
+      "direct_declarations": [],
+      "license": "MIT",
+      "evidence": [
+        "LICENSE"
+      ],
+      "manifest": "node_modules/.pnpm/xmlchars@2.2.0/node_modules/xmlchars/package.json",
+      "installed_evidence_status": "manifest_found"
+    }
+  ]
+}

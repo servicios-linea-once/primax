@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict'
+import { access, readFile } from 'node:fs/promises'
+import { test } from 'node:test'
+
+const publicEntrypoints = {
+  '@primaxui/ui': ['.', './style.css'],
+  '@primaxui/motion': ['.', './vue'],
+  '@primaxui/motion-presets': ['.', './fade', './scale', './profiles'],
+}
+
+for (const [name, entries] of Object.entries(publicEntrypoints)) {
+  test(`${name} exposes the declared ESM, types and asset paths`, async () => {
+    const root = new URL('../', import.meta.resolve(name))
+    const manifest = JSON.parse(await readFile(new URL('package.json', root), 'utf8'))
+    assert.equal(manifest.name, name)
+    assert.equal(manifest.type, 'module')
+    assert.deepEqual(Object.keys(manifest.exports).sort(), [...entries].sort())
+    for (const entry of entries) {
+      const specifier = entry === '.' ? name : name + entry.slice(1)
+      const targets = manifest.exports[entry]
+      if (typeof targets === 'string') {
+        assert.equal(entry, './style.css')
+        assert.equal(import.meta.resolve(specifier), new URL(targets, root).href)
+        assert.ok((await readFile(new URL(targets, root), 'utf8')).includes('--px-primary'))
+      } else {
+        assert.equal(import.meta.resolve(specifier), new URL(targets.import, root).href)
+        await access(new URL(targets.import, root))
+        await access(new URL(targets.types, root))
+      }
+    }
+    assert.throws(() => import.meta.resolve(name + '/dist/index.js'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
+  })
+}
+
+test('Vue components keep their explicit PX names in the compiled package', async () => {
+  const ui = await import('@primaxui/ui')
+  for (const name of ['PXButton', 'PXDialog', 'PXInput', 'PXTable']) {
+    assert.equal(ui[name].name, name)
+  }
+  assert.equal(typeof ui.observeReduced, 'function')
+})

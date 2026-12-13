@@ -1,0 +1,8 @@
+**/dist/**
+**/coverage/**
+**/tmp/**
+**/.turbo/**
+**/storybook-static/**
+pnpm-lock.yaml
+primaxui-planning/sbom.cdx.json
+docs/previews/**

@@ -1,0 +1,24 @@
+{
+  "name": "@primaxui/playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "test:e2e": "node --test tests/package-exports.test.mjs tests/playground.test.mjs",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@primaxui/ui": "workspace:*",
+    "vue": "^3.5.0",
+    "@primaxui/motion": "workspace:*",
+    "@primaxui/motion-presets": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "playwright-core": "1.60.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.0.0"
+  }
+}
