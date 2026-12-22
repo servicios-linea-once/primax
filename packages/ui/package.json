@@ -16,6 +16,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./headless": {
+      "types": "./dist/headless/index.d.ts",
+      "import": "./dist/headless.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

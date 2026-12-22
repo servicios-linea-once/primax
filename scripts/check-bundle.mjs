@@ -22,6 +22,12 @@ const entries = [
     14 * 1024,
   ],
   [
+    'UI headless',
+    [readFileSync(join(root, 'packages/ui/dist/headless.js'))],
+    8 * 1024,
+    3 * 1024,
+  ],
+  [
     'UI CSS',
     [readFileSync(join(root, 'packages/ui/dist/style.css'))],
     16 * 1024,

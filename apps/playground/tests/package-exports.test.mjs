@@ -3,7 +3,7 @@ import { access, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 
 const publicEntrypoints = {
-  '@primaxui/ui': ['.', './style.css', './palettes.css'],
+  '@primaxui/ui': ['.', './headless', './style.css', './palettes.css'],
   '@primaxui/motion': ['.', './vue'],
   '@primaxui/motion-presets': ['.', './fade', './scale', './profiles'],
 }
@@ -53,4 +53,14 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
     assert.equal(ui[name].name, name)
   }
   assert.equal(typeof ui.observeReduced, 'function')
+
+  const headless = await import('@primaxui/ui/headless')
+  for (const name of ['PXPrimitive', 'PXSlot', 'PXPortal', 'PXPresence']) {
+    assert.equal(headless[name].name, name)
+  }
+  const headlessCode = await readFile(
+    new URL(import.meta.resolve('@primaxui/ui/headless')),
+    'utf8',
+  )
+  assert.ok(!headlessCode.includes('.css'))
 })
