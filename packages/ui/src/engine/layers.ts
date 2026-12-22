@@ -90,7 +90,9 @@ let layerSeq = 0
 function isZIndexManager(
   value: PXZIndexManager | PXZIndexOptions | undefined,
 ): value is PXZIndexManager {
-  return Boolean(value && typeof (value as PXZIndexManager).allocate === 'function')
+  return Boolean(
+    value && typeof (value as PXZIndexManager).allocate === 'function',
+  )
 }
 
 export function createLayerManager(
@@ -136,7 +138,10 @@ export function createLayerManager(
     return false
   }
 
-  function sanitizeParent(id: string, raw: string | null | undefined): string | null {
+  function sanitizeParent(
+    id: string,
+    raw: string | null | undefined,
+  ): string | null {
     if (!raw) return null
     const parentId = raw.trim()
     if (!parentId || createsCycle(id, parentId)) return null
@@ -169,7 +174,10 @@ export function createLayerManager(
     return { ...record }
   }
 
-  function update(id: string, patch: PXLayerUpdatePatch): PXLayerRecord | undefined {
+  function update(
+    id: string,
+    patch: PXLayerUpdatePatch,
+  ): PXLayerRecord | undefined {
     const current = records.get(id)
     if (!current) return undefined
     let changed = false
@@ -328,7 +336,9 @@ export function useLayer(
     injectedManager ??
     (isServer ? null : getDefaultLayerManager())
 
-  const levelRef = computed<PXLayerLevel>(() => toValue(options.level) ?? 'base')
+  const levelRef = computed<PXLayerLevel>(
+    () => toValue(options.level) ?? 'base',
+  )
   const activeRef = computed(() =>
     options.active === undefined ? true : Boolean(toValue(options.active)),
   )
@@ -346,7 +356,9 @@ export function useLayer(
       record: computed(() => null),
       bringToFront: () => undefined,
       style: computed<Record<string, string>>(() =>
-        activeRef.value ? { zIndex: String(zBase.value) } : {},
+        activeRef.value
+          ? { zIndex: String(zBase.value) }
+          : ({} as Record<string, string>),
       ),
       stop: () => {},
     }
@@ -394,7 +406,9 @@ export function useLayer(
   const isTop = computed(() => manager.top.value?.id === id)
   const isTopModal = computed(() => manager.topModal.value?.id === id)
   const style = computed<Record<string, string>>(() =>
-    record.value ? { zIndex: String(record.value.zIndex) } : {},
+    record.value
+      ? { zIndex: String(record.value.zIndex) }
+      : ({} as Record<string, string>),
   )
 
   const stop = () => {

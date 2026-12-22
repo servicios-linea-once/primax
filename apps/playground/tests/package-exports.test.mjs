@@ -10,6 +10,7 @@ const publicEntrypoints = {
     './a11y',
     './events',
     './interactions',
+    './engine',
     '.',
     './headless',
     './style.css',
@@ -125,6 +126,22 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   ]) {
     assert.equal(typeof interactions[name], 'function')
   }
+  const engine = await import('@primaxui/ui/engine')
+  for (const name of [
+    'createZIndexManager',
+    'createLayerManager',
+    'getDefaultLayerManager',
+    'providePXLayerManager',
+    'usePXLayerManager',
+    'useLayer',
+    'ariaHideOutside',
+    'resolveAccessibleName',
+    'checkA11yBasics',
+    'createA11yEngine',
+    'useA11yEngine',
+  ]) {
+    assert.equal(typeof engine[name], 'function')
+  }
   async function collectCode(fileUrl, seen = new Set()) {
     if (seen.has(fileUrl.href)) return ''
     seen.add(fileUrl.href)
@@ -158,6 +175,9 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   const interactionsCode = await collectCode(
     new URL(import.meta.resolve('@primaxui/ui/interactions')),
   )
+  const engineCode = await collectCode(
+    new URL(import.meta.resolve('@primaxui/ui/engine')),
+  )
   assert.ok(!headlessCode.includes('.css'))
   assert.ok(!focusCode.includes('.css'))
   assert.ok(!layersCode.includes('.css'))
@@ -165,6 +185,7 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   assert.ok(!a11yCode.includes('.css'))
   assert.ok(!eventsCode.includes('.css'))
   assert.ok(!interactionsCode.includes('.css'))
+  assert.ok(!engineCode.includes('.css'))
   assert.ok(!/headless|focusManagement|PXFocus|PXRoving/.test(layersCode))
   assert.ok(
     !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable/.test(
@@ -184,6 +205,11 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   assert.ok(
     !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|reducedMotion|customization/.test(
       interactionsCode,
+    ),
+  )
+  assert.ok(
+    !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|useGestures|useVirtualList|reducedMotion|customization/.test(
+      engineCode,
     ),
   )
 })

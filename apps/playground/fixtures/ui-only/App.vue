@@ -21,6 +21,7 @@ import {
   useResizeObserver,
 } from '@primaxui/ui/events'
 import { useGestures, useVirtualList } from '@primaxui/ui/interactions'
+import { useA11yEngine, useLayer } from '@primaxui/ui/engine'
 
 const name = ref('')
 const open = ref(false)
@@ -39,6 +40,8 @@ const virtualList = useVirtualList(rows, {
   estimateSize: 36,
   initialViewportSize: 72,
 })
+void useLayer(null, { id: 'ui-only-layer', level: 'modal' })
+void useA11yEngine()
 void virtualList
 void dragProps
 void dropZoneProps

@@ -3,10 +3,7 @@ import { registerCleanup } from './dom'
 
 export type PXModality = 'keyboard' | 'pointer' | 'virtual'
 export type PXA11yIssueCode =
-  | 'duplicate-id'
-  | 'button-name'
-  | 'input-label'
-  | 'img-alt'
+  'duplicate-id' | 'button-name' | 'input-label' | 'img-alt'
 
 export interface PXAriaHideOptions {
   root?: Element | null
@@ -403,9 +400,7 @@ export function createA11yEngine(
   }
 }
 
-export function useA11yEngine(
-  options: PXA11yEngineOptions = {},
-): PXA11yEngine {
+export function useA11yEngine(options: PXA11yEngineOptions = {}): PXA11yEngine {
   const engine = createA11yEngine(options)
   engine.start()
   registerCleanup(() => engine.stop())

@@ -30,6 +30,12 @@ import {
   type PXPointerKind,
   type PXSwipeDirection,
 } from '@primaxui/ui/interactions'
+import {
+  createZIndexManager,
+  type PXA11yIssueCode,
+  type PXLayerLevel,
+  type PXModality,
+} from '@primaxui/ui/engine'
 import type {
   PXPortalProps,
   PXPresenceProps,
@@ -132,5 +138,20 @@ void swipeDir
 // @ts-expect-error PXSwipeDirection uses declared literal union.
 const invalidSwipeDir: PXSwipeDirection = 'diagonal'
 void invalidSwipeDir
+const layerLevel: PXLayerLevel = 'modal'
+void createZIndexManager().allocate('api-test', layerLevel)
+// @ts-expect-error PXLayerLevel uses declared literal union.
+const invalidLayerLevel: PXLayerLevel = 'dialog'
+void invalidLayerLevel
+const engineModality: PXModality = 'keyboard'
+void engineModality
+// @ts-expect-error PXModality uses declared literal union.
+const invalidModality: PXModality = 'voice'
+void invalidModality
+const a11yCode: PXA11yIssueCode = 'button-name'
+void a11yCode
+// @ts-expect-error PXA11yIssueCode uses declared literal union.
+const invalidA11yCode: PXA11yIssueCode = 'contrast'
+void invalidA11yCode
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

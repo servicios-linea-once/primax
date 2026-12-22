@@ -44,6 +44,10 @@
       "types": "./dist/interactions/index.d.ts",
       "import": "./dist/interactions.js"
     },
+    "./engine": {
+      "types": "./dist/engine/index.d.ts",
+      "import": "./dist/engine.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

@@ -6,7 +6,8 @@ import {
   type MaybeRefOrGetter,
 } from 'vue'
 
-export type PXEngineTarget = Element | ComponentPublicInstance | null | undefined
+export type PXEngineTarget =
+  Element | ComponentPublicInstance | null | undefined
 
 export function resolveDomElement(
   source: MaybeRefOrGetter<PXEngineTarget>,

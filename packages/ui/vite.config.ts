@@ -15,6 +15,7 @@ export default defineConfig({
         a11y: 'src/a11y/index.ts',
         events: 'src/events/index.ts',
         interactions: 'src/interactions/index.ts',
+        engine: 'src/engine/index.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

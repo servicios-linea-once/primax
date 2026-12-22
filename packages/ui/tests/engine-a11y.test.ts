@@ -188,9 +188,7 @@ describe('createA11yEngine / useA11yEngine', () => {
     expect(engine.announce('   ')).toBe(false)
     expect(engine.announce('  Listo  ', 'assertive')).toBe(true)
     expect(announceSpy).toHaveBeenCalledWith('Listo', 'assertive')
-    expect(
-      engine.announce('Info', 'loud' as unknown as 'polite'),
-    ).toBe(true)
+    expect(engine.announce('Info', 'loud' as unknown as 'polite')).toBe(true)
     expect(announceSpy).toHaveBeenLastCalledWith('Info', 'polite')
 
     engine.hideOutside([target])
