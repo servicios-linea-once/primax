@@ -38,6 +38,9 @@ import {
 } from '@primaxui/ui/engine'
 import {
   createPrimaxConfig,
+  validateStandardSchema,
+  type PXSchemaResult,
+  type PXStandardSchema,
   type PXDensityMode,
   type PXFormValidateOn,
   type PXThemeMode,
@@ -176,3 +179,16 @@ const invalidValidateOn: PXFormValidateOn = 'focus'
 void invalidValidateOn
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')
+
+const numberSchema = {
+  '~standard': {
+    version: 1,
+    vendor: 'primax-test',
+    validate: (input) => ({ value: Number(input) }),
+  },
+} satisfies PXStandardSchema<number>
+const numericResult: Promise<PXSchemaResult<number>> = validateStandardSchema(
+  numberSchema,
+  '42',
+)
+void numericResult

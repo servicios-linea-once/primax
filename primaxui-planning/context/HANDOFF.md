@@ -1,5 +1,9 @@
 # Handoff
 
+## Verificación de implementación · ENG.006–ENG.010
+
+- **ENG.006 completada.** Standard Schema v1 integrado por @primaxui/ui/core. Vitest: 8/8 (adaptador y formulario), incluida validación tardía tras reset. pnpm typecheck correcto. Siguiente fase: `ENG.007`.
+
 ## 22 de diciembre · Planificación de ENG.006–ENG.010
 
 - **Base verificada.** GitHub tiene `feat/core` en `9f726bd`, con `ENG.001`–`ENG.005` cerradas. `main` sigue en `0004e45`. El plan parte de la rama que contiene el núcleo y queda en `plan/eng-006-010`.

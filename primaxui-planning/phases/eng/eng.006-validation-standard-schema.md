@@ -1,6 +1,6 @@
 # ENG.006 — Validation Standard Schema
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ENG.005
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ENG.005
 
 ## Objetivo y alcance
 Definir, implementar y verificar Validation Standard Schema.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+Codex · Rama `feat/data-engines`. Standard Schema v1 integrado por @primaxui/ui/core. Vitest: 8/8 (adaptador y formulario), incluida validación tardía tras reset. pnpm typecheck correcto. Revisión del diff y pruebas de fase realizadas. Siguiente fase: `ENG.007`. El commit de cierre contiene este checkpoint.
