@@ -1,6 +1,6 @@
 # HEAD.025 — Event management
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.024
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.024
 
 ## Objetivo y alcance
 Definir, implementar y verificar Event management.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/events · commits a1a90dc, f7a20d6, 5b3456b · archivos: packages/ui/src/events/target.ts, packages/ui/src/events/eventManagement.ts, packages/ui/tests/events-management.test.ts, packages/ui/tests/events-ssr.test.ts · pruebas: 12/12 events-management + 3/3 Node SSR + suite 307/307 + pkg:check 🟢 (13 entrypoints) + check:bundle UI events 14 632/16 384 B (gzip 4 323/5 120 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en f7a20d6) · revisión automatizada resuelta en 5b3456b (guard map.get(event) === set tras clear() en createEventBus) · slm no presente en Linux remoto · siguiente: HEAD.026 (cerrada en lote) → HEAD.030+.

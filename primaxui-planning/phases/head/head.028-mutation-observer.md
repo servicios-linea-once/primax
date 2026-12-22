@@ -1,6 +1,6 @@
 # HEAD.028 — Mutation observer
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.027
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.027
 
 ## Objetivo y alcance
 Definir, implementar y verificar Mutation observer.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/events · commits e37a7c3, f7a20d6, 5b3456b · archivos: packages/ui/src/events/mutationObserver.ts, packages/ui/tests/events-mutation-observer.test.ts, packages/ui/tests/events-ssr.test.ts · pruebas: 4/4 events-mutation-observer + 3/3 Node SSR + suite 307/307 + pkg:check 🟢 (13 entrypoints) + check:bundle UI events 14 632/16 384 B (gzip 4 323/5 120 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en f7a20d6) · revisión automatizada resuelta en 5b3456b (onCleanup antes del bucle observe() y disconnect activo en scope.stop()) · slm no presente en Linux remoto · siguiente: HEAD.029 (cerrada en lote) → HEAD.030+.

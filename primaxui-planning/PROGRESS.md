@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 81 (21 CFG + 32 DS + 24 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 603. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/a11y` (`b794909`).
+Plan: 700 fases, 310 componentes. Completadas: 86 (21 CFG + 32 DS + 29 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 598. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/events` (`5b3456b`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -89,11 +89,11 @@ Plan: 700 fases, 310 componentes. Completadas: 81 (21 CFG + 32 DS + 24 HEAD + 3 
 | HEAD.022 | COMPLETADA | Antigravity | `e55b639`+`b794909` (`feat/a11y`) · [Visually hidden](phases/head/head.022-visually-hidden.md) · `deps: [HEAD.021]` cerrada. `a11y-visually-hidden.test.ts` (4/4) + `a11y-ssr.test.ts`. `PXVisuallyHidden` CSS-free con `focusable`, reset de `focused` en toggle y `resolvePt`. |
 | HEAD.023 | COMPLETADA | Antigravity | `e1e6ec6`+`b794909` (`feat/a11y`) · [Direction provider](phases/head/head.023-direction-provider.md) · `deps: [HEAD.022]` cerrada. `a11y-direction.test.ts` (4/4) + `a11y-ssr.test.ts`. `providePXDirection`, `usePXDirection` (hereda padre ante override vacío/`auto`/inválido) y `PXDirectionProvider`. |
 | HEAD.024 | COMPLETADA | Antigravity | `2bb2147`+`b794909` (`feat/a11y`) · [Namespace provider](phases/head/head.024-namespace-provider.md) · `deps: [HEAD.023]` cerrada. `a11y-namespace.test.ts` (3/3) + `a11y-ssr.test.ts`. `sanitizeNamespacePrefix`, `providePXNamespace`, `usePXNamespace` (`cls`/`id`) y `PXNamespaceProvider`. |
-| HEAD.025 | PENDIENTE | — | — |
-| HEAD.026 | PENDIENTE | — | — |
-| HEAD.027 | PENDIENTE | — | — |
-| HEAD.028 | PENDIENTE | — | — |
-| HEAD.029 | PENDIENTE | — | — |
+| HEAD.025 | COMPLETADA | Antigravity | `a1a90dc`+`5b3456b` (`feat/events`) · [Event management](phases/head/head.025-event-management.md) · `deps: [HEAD.024]` cerrada. `events-management.test.ts` (12/12) + `events-ssr.test.ts` (3/3). `composeEventHandlers`, `createEventBus` (guard `map.get(event) === set` tras `clear()`), `useEventListener`. |
+| HEAD.026 | COMPLETADA | Antigravity | `0bd5458`+`5b3456b` (`feat/events`) · [Resize observer](phases/head/head.026-resize-observer.md) · `deps: [HEAD.025]` cerrada. `events-resize-observer.test.ts` (5/5) + `events-ssr.test.ts`. Deduplicación multi-target, fallback `box` y `onCleanup` antes de `observe()`. |
+| HEAD.027 | COMPLETADA | Antigravity | `417cdca`+`5b3456b` (`feat/events`) · [Intersection observer](phases/head/head.027-intersection-observer.md) · `deps: [HEAD.026]` cerrada. `events-intersection-observer.test.ts` (6/6) + `events-ssr.test.ts`. `DOMException` `SyntaxError`, `Set` multi-target parcial, `once` por target y `onCleanup` antes de `observe()`. |
+| HEAD.028 | COMPLETADA | Antigravity | `e37a7c3`+`5b3456b` (`feat/events`) · [Mutation observer](phases/head/head.028-mutation-observer.md) · `deps: [HEAD.027]` cerrada. `events-mutation-observer.test.ts` (4/4) + `events-ssr.test.ts`. Normalización de opciones, `takeRecords()` y `onCleanup` antes de `observe()`. |
+| HEAD.029 | COMPLETADA | Antigravity | `2ece6ae`+`5b3456b` (`feat/events`) · [Drag and drop](phases/head/head.029-drag-and-drop.md) · `deps: [HEAD.028]` cerrada. `events-drag-and-drop.test.ts` (11/11) + `events-ssr.test.ts`. Pointer Events + teclado, `resetState` previo a callbacks, guard SSR `useDropZone`, disable dinámico y `Escape` global. |
 | HEAD.030 | PENDIENTE | — | — |
 | HEAD.031 | PENDIENTE | — | — |
 | HEAD.032 | PENDIENTE | — | — |
