@@ -1,6 +1,6 @@
 # HEAD.020 — Unique ID SSR
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.019
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.019
 
 ## Objetivo y alcance
 Definir, implementar y verificar Unique ID SSR.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/a11y · commits 866692a, 5e4879d, b794909 · archivos: packages/ui/src/a11y/uniqueId.ts, packages/ui/tests/a11y-unique-id.test.ts, packages/ui/tests/a11y-ssr.test.ts · pruebas: 2/2 a11y-unique-id + 2/2 Node SSR + suite 266/266 + pkg:check 🟢 (12 entrypoints) + check:bundle UI a11y 9 159/12 288 B (gzip 3 320/4 096 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en 5e4879d) · revisión automatizada resuelta en b794909 (trim en options.prefix para heredar namespace ante espacios en blanco) · slm no presente en Linux remoto · siguiente: HEAD.021 (cerrada en lote) → HEAD.025+.

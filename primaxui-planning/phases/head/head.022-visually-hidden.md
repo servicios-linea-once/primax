@@ -1,6 +1,6 @@
 # HEAD.022 — Visually hidden
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.021
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.021
 
 ## Objetivo y alcance
 Definir, implementar y verificar Visually hidden.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/a11y · commits e55b639, 5e4879d, b794909 · archivos: packages/ui/src/a11y/PXVisuallyHidden.ts, packages/ui/tests/a11y-visually-hidden.test.ts, packages/ui/tests/a11y-ssr.test.ts · pruebas: 4/4 a11y-visually-hidden + 2/2 Node SSR + suite 266/266 + pkg:check 🟢 (12 entrypoints) + check:bundle UI a11y 9 159/12 288 B (gzip 3 320/4 096 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en 5e4879d) · revisión automatizada resuelta en b794909 (reset de focused cuando focusable cambia a false) · slm no presente en Linux remoto · siguiente: HEAD.023 (cerrada en lote) → HEAD.025+.

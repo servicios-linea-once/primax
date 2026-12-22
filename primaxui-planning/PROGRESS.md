@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 76 (21 CFG + 32 DS + 19 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 608. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/state` (`7b29e20`).
+Plan: 700 fases, 310 componentes. Completadas: 81 (21 CFG + 32 DS + 24 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 603. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/a11y` (`b794909`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -84,11 +84,11 @@ Plan: 700 fases, 310 componentes. Completadas: 76 (21 CFG + 32 DS + 19 HEAD + 3 
 | HEAD.017 | COMPLETADA | Antigravity | `80742af`+`7b29e20` (`feat/state`) · [Form control](phases/head/head.017-form-control.md) · `deps: [HEAD.016]` cerrada. `state-form-control.test.ts` (3/3, incl. plantilla compilada) + `state-ssr.test.ts`. `useId()`, `describedBy` deduplicado, `PXFormControlSnapshot` + `SlotsType`. |
 | HEAD.018 | COMPLETADA | Antigravity | `7fefd39`+`7b29e20` (`feat/state`) · [Disclosure](phases/head/head.018-disclosure.md) · `deps: [HEAD.017]` cerrada. `state-disclosure.test.ts` (6/6, incl. plantilla compilada y `Escape` controlado rechazado) + `state-ssr.test.ts`. `PXDisclosureSlotProps` + `SlotsType`. |
 | HEAD.019 | COMPLETADA | Antigravity | `856fe02`+`7b29e20` (`feat/state`) · [Controllable state](phases/head/head.019-controllable-state.md) · `deps: [HEAD.018]` cerrada. `state-controllable.test.ts` (4/4) + `state-ssr.test.ts`. `Object.is` (incl. `NaN`/`0`/`-0`), factory diferida y preservación controlado → no controlado. |
-| HEAD.020 | PENDIENTE | — | — |
-| HEAD.021 | PENDIENTE | — | — |
-| HEAD.022 | PENDIENTE | — | — |
-| HEAD.023 | PENDIENTE | — | — |
-| HEAD.024 | PENDIENTE | — | — |
+| HEAD.020 | COMPLETADA | Antigravity | `866692a`+`b794909` (`feat/a11y`) · [Unique ID SSR](phases/head/head.020-unique-id-ssr.md) · `deps: [HEAD.019]` cerrada. `a11y-unique-id.test.ts` (2/2) + `a11y-ssr.test.ts` (2/2). `usePXId` SSR-safe sobre `useId()`, `createIdGenerator` determinista y `trim()` en `options.prefix`. |
+| HEAD.021 | COMPLETADA | Antigravity | `4b6649e`+`b794909` (`feat/a11y`) · [Accessible announcements](phases/head/head.021-accessible-announcements.md) · `deps: [HEAD.020]` cerrada. `a11y-announcer.test.ts` (5/5) + `a11y-ssr.test.ts`. `RegionState` independiente por `polite`/`assertive`, guard `document.body`, normalización en runtime y `PXLiveRegion`. |
+| HEAD.022 | COMPLETADA | Antigravity | `e55b639`+`b794909` (`feat/a11y`) · [Visually hidden](phases/head/head.022-visually-hidden.md) · `deps: [HEAD.021]` cerrada. `a11y-visually-hidden.test.ts` (4/4) + `a11y-ssr.test.ts`. `PXVisuallyHidden` CSS-free con `focusable`, reset de `focused` en toggle y `resolvePt`. |
+| HEAD.023 | COMPLETADA | Antigravity | `e1e6ec6`+`b794909` (`feat/a11y`) · [Direction provider](phases/head/head.023-direction-provider.md) · `deps: [HEAD.022]` cerrada. `a11y-direction.test.ts` (4/4) + `a11y-ssr.test.ts`. `providePXDirection`, `usePXDirection` (hereda padre ante override vacío/`auto`/inválido) y `PXDirectionProvider`. |
+| HEAD.024 | COMPLETADA | Antigravity | `2bb2147`+`b794909` (`feat/a11y`) · [Namespace provider](phases/head/head.024-namespace-provider.md) · `deps: [HEAD.023]` cerrada. `a11y-namespace.test.ts` (3/3) + `a11y-ssr.test.ts`. `sanitizeNamespacePrefix`, `providePXNamespace`, `usePXNamespace` (`cls`/`id`) y `PXNamespaceProvider`. |
 | HEAD.025 | PENDIENTE | — | — |
 | HEAD.026 | PENDIENTE | — | — |
 | HEAD.027 | PENDIENTE | — | — |
