@@ -7,10 +7,11 @@ export function sortRows<T>(
   rows: readonly T[],
   criteria: readonly PXSortCriterion<T>[],
 ): T[] {
-  const sorted = rows.slice()
-  if (criteria.length === 0) return sorted
+  if (criteria.length === 0) return rows.slice()
 
-  return sorted.sort((left, right) => {
+  // Array.sort puts undefined entries last without calling the comparator.
+  const entries = rows.map((row) => ({ row }))
+  entries.sort(({ row: left }, { row: right }) => {
     for (const { compare, direction } of criteria) {
       const result = compare(left, right)
       if (!Number.isFinite(result))
@@ -19,4 +20,5 @@ export function sortRows<T>(
     }
     return 0
   })
+  return entries.map(({ row }) => row)
 }

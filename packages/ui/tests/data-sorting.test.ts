@@ -44,3 +44,11 @@ it.each([NaN, Infinity, -Infinity])(
     ).toThrow(TypeError)
   },
 )
+
+it('respects the comparator for explicit undefined rows', () => {
+  const source = [1, undefined]
+  const result = sortRows(source, [
+    { compare: (a, b) => (a ?? 0) - (b ?? 0), direction: 'asc' },
+  ])
+  expect(result).toEqual([undefined, 1])
+})
