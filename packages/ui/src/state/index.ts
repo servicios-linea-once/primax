@@ -26,6 +26,7 @@ export {
   type PXFormControlAttrs,
   type PXFormControlContext,
   type PXFormControlOptions,
+  type PXFormControlSnapshot,
 } from './formControl'
 
 export {
@@ -34,5 +35,6 @@ export {
   type PXDisclosureContentProps,
   type PXDisclosureController,
   type PXDisclosureOptions,
+  type PXDisclosureSlotProps,
   type PXDisclosureTriggerProps,
 } from './disclosure'

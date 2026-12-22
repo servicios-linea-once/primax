@@ -1,4 +1,11 @@
-import { computed, defineComponent, useId, type ComputedRef } from 'vue'
+import {
+  computed,
+  defineComponent,
+  nextTick,
+  useId,
+  type ComputedRef,
+  type SlotsType,
+} from 'vue'
 import { useControllableState } from './controllableState'
 
 export interface PXDisclosureOptions {
@@ -39,6 +46,17 @@ export interface PXDisclosureController {
   toggle: () => void
   triggerProps: ComputedRef<PXDisclosureTriggerProps>
   contentProps: ComputedRef<PXDisclosureContentProps>
+}
+
+export interface PXDisclosureSlotProps {
+  isOpen: boolean
+  triggerId: string
+  contentId: string
+  open: () => void
+  close: () => void
+  toggle: () => void
+  triggerProps: PXDisclosureTriggerProps
+  contentProps: PXDisclosureContentProps
 }
 
 function isNativeActivatable(target: EventTarget | null): boolean {
@@ -99,10 +117,14 @@ export function useDisclosure(
     event.preventDefault()
     close()
     if (focusTrigger && typeof document !== 'undefined') {
-      const triggerEl = document.getElementById(triggerId.value)
-      if (triggerEl instanceof HTMLElement && triggerEl.isConnected) {
-        triggerEl.focus()
-      }
+      const targetId = triggerId.value
+      void nextTick(() => {
+        if (isOpen.value) return
+        const triggerEl = document.getElementById(targetId)
+        if (triggerEl instanceof HTMLElement && triggerEl.isConnected) {
+          triggerEl.focus()
+        }
+      })
     }
   }
 
@@ -184,6 +206,9 @@ export const PXDisclosure = defineComponent({
       default: true,
     },
   },
+  slots: Object as SlotsType<{
+    default: PXDisclosureSlotProps
+  }>,
   emits: {
     openChange: (value: boolean) => typeof value === 'boolean',
   },
@@ -198,7 +223,17 @@ export const PXDisclosure = defineComponent({
     })
 
     return () => {
-      const nodes = slots.default?.(disclosure)
+      const slotProps: PXDisclosureSlotProps = {
+        isOpen: disclosure.isOpen.value,
+        triggerId: disclosure.triggerId.value,
+        contentId: disclosure.contentId.value,
+        open: disclosure.open,
+        close: disclosure.close,
+        toggle: disclosure.toggle,
+        triggerProps: disclosure.triggerProps.value,
+        contentProps: disclosure.contentProps.value,
+      }
+      const nodes = slots.default?.(slotProps)
       return nodes?.length === 1 ? nodes[0] : nodes
     }
   },

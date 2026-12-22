@@ -7,6 +7,7 @@ import {
   type ComputedRef,
   type InjectionKey,
   type PropType,
+  type SlotsType,
 } from 'vue'
 
 export interface PXFormControlOptions {
@@ -46,6 +47,23 @@ export interface PXFormControlContext {
   labelAttrs: ComputedRef<{ id: string; for: string }>
   descriptionAttrs: ComputedRef<{ id: string } | undefined>
   errorAttrs: ComputedRef<{ id: string; role: 'alert' } | undefined>
+}
+
+export interface PXFormControlSnapshot {
+  id: string
+  labelId: string
+  descriptionId: string | undefined
+  errorId: string | undefined
+  name: string | undefined
+  required: boolean
+  disabled: boolean
+  readonly: boolean
+  invalid: boolean
+  describedBy: string | undefined
+  controlAttrs: PXFormControlAttrs
+  labelAttrs: { id: string; for: string }
+  descriptionAttrs: { id: string } | undefined
+  errorAttrs: { id: string; role: 'alert' } | undefined
 }
 
 const FORM_CONTROL_KEY: InjectionKey<PXFormControlContext> = Symbol.for(
@@ -161,8 +179,11 @@ export const PXFormControl = defineComponent({
     description: { type: String, default: undefined },
     extraDescribedBy: { type: String, default: undefined },
   },
+  slots: Object as SlotsType<{
+    default: { control: PXFormControlSnapshot }
+  }>,
   setup(props, { slots }) {
-    const control = useFormControl({
+    const c = useFormControl({
       id: () => props.id,
       name: () => props.name,
       required: () => props.required,
@@ -173,6 +194,22 @@ export const PXFormControl = defineComponent({
       extraDescribedBy: () => props.extraDescribedBy,
     })
     return () => {
+      const control: PXFormControlSnapshot = {
+        id: c.id.value,
+        labelId: c.labelId.value,
+        descriptionId: c.descriptionId.value,
+        errorId: c.errorId.value,
+        name: c.name.value,
+        required: c.required.value,
+        disabled: c.disabled.value,
+        readonly: c.readonly.value,
+        invalid: c.invalid.value,
+        describedBy: c.describedBy.value,
+        controlAttrs: c.controlAttrs.value,
+        labelAttrs: c.labelAttrs.value,
+        descriptionAttrs: c.descriptionAttrs.value,
+        errorAttrs: c.errorAttrs.value,
+      }
       const nodes = slots.default?.({ control })
       return nodes?.length === 1 ? nodes[0] : nodes
     }

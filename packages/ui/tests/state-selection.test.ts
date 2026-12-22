@@ -123,4 +123,27 @@ describe('useSelection', () => {
     model.value = ['x', 'y']
     expect(sel.isSelected('y')).toBe(true)
   })
+
+  it('trims stale items on dynamic multiple → single → multiple mode switch and keeps first on clear with disallowEmpty', async () => {
+    const mode = ref<'single' | 'multiple'>('multiple')
+    const sel = useSelection({
+      mode: () => mode.value,
+      defaultValue: ['a', 'b'],
+      disallowEmpty: () => true,
+    })
+
+    sel.clear()
+    expect(sel.selected.value).toEqual(['a'])
+
+    sel.select('b')
+    expect(sel.selected.value).toEqual(['a', 'b'])
+
+    mode.value = 'single'
+    await Promise.resolve()
+    expect(sel.selected.value).toEqual(['a'])
+
+    mode.value = 'multiple'
+    await Promise.resolve()
+    expect(sel.selected.value).toEqual(['a'])
+  })
 })

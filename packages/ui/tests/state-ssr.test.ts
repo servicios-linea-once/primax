@@ -10,8 +10,8 @@ import {
   PXFormControl,
   useControllableState,
   useSelection,
-  type PXDisclosureController,
-  type PXFormControlContext,
+  type PXDisclosureSlotProps,
+  type PXFormControlSnapshot,
 } from '../src/state'
 
 describe('@primaxui/ui/state SSR (node environment)', () => {
@@ -51,8 +51,8 @@ describe('@primaxui/ui/state SSR (node environment)', () => {
             PXFormControl,
             { id: 'ssr-field', description: 'Help', error: 'Err' },
             {
-              default: ({ control }: { control: PXFormControlContext }) =>
-                h('input', control.controlAttrs.value),
+              default: ({ control }: { control: PXFormControlSnapshot }) =>
+                h('input', control.controlAttrs),
             },
           ),
       }),
@@ -68,10 +68,10 @@ describe('@primaxui/ui/state SSR (node environment)', () => {
             PXDisclosure,
             { id: 'ssr-disc', defaultOpen: false },
             {
-              default: (api: PXDisclosureController) =>
+              default: (api: PXDisclosureSlotProps) =>
                 h('div', [
-                  h('button', api.triggerProps.value, 'Open'),
-                  h('div', api.contentProps.value, 'Body'),
+                  h('button', api.triggerProps, 'Open'),
+                  h('div', api.contentProps, 'Body'),
                 ]),
             },
           ),

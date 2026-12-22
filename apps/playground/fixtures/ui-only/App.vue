@@ -28,11 +28,9 @@ void computePositionFromRects(
         <PXFormControl id="ui-only-name">
           <PXInput v-model="name" label="Nombre" />
         </PXFormControl>
-        <PXDisclosure>
+        <PXDisclosure :open="open" @open-change="open = $event">
           <template #default="{ triggerProps }">
-            <PXButton v-bind="triggerProps" @click="open = true"
-              >Revisar</PXButton
-            >
+            <PXButton v-bind="triggerProps">Revisar</PXButton>
           </template>
         </PXDisclosure>
       </PXRovingFocusGroup>

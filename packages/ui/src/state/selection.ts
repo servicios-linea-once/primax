@@ -1,4 +1,4 @@
-import { computed, type ComputedRef } from 'vue'
+import { computed, watch, type ComputedRef } from 'vue'
 import { useControllableState } from './controllableState'
 
 export type PXSelectionMode = 'single' | 'multiple'
@@ -65,9 +65,23 @@ export function useSelection(
 
   function commit(next: string[]) {
     const normalized = dedupe(next, getMode())
-    if (arraysEqual(selected.value, normalized)) return
+    if (arraysEqual(rawState.value, normalized)) return
     rawState.value = normalized
   }
+
+  watch(
+    getMode,
+    (nextMode) => {
+      if (
+        nextMode === 'single' &&
+        options.modelValue?.() === undefined &&
+        rawState.value.length > 1
+      ) {
+        commit(rawState.value.slice(0, 1))
+      }
+    },
+    { flush: 'sync' },
+  )
 
   function isSelected(value: string): boolean {
     return selectedSet.value.has(value)

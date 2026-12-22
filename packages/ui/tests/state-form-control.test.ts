@@ -126,15 +126,43 @@ describe('useFormControl and PXFormControl', () => {
     expect(captured.errorId.value).toBeUndefined()
   })
 
-  it('exposes control via scoped slot without extra wrapper elements', () => {
-    const wrapper = mount(PXFormControl, {
+  it('exposes unwrapped control via scoped slot for h() and compiled Vue templates', () => {
+    const hWrapper = mount(PXFormControl, {
       props: { id: 'field-a' },
       slots: {
-        default: ({ control }: { control: PXFormControlContext }) =>
-          h('input', control.controlAttrs.value),
+        default: ({
+          control,
+        }: {
+          control: { controlAttrs: Record<string, unknown> }
+        }) => h('input', control.controlAttrs),
       },
     })
-    expect(wrapper.element.tagName).toBe('INPUT')
-    expect(wrapper.attributes('id')).toBe('field-a')
+    expect(hWrapper.element.tagName).toBe('INPUT')
+    expect(hWrapper.attributes('id')).toBe('field-a')
+    hWrapper.unmount()
+
+    const tplWrapper = mount({
+      components: { PXFormControl },
+      template: `
+        <PXFormControl id="tpl-field" description="Help" error="Req">
+          <template #default="{ control }">
+            <div>
+              <label v-bind="control.labelAttrs">Name</label>
+              <input v-bind="control.controlAttrs" />
+              <span v-bind="control.errorAttrs">Req</span>
+            </div>
+          </template>
+        </PXFormControl>
+      `,
+    })
+    const input = tplWrapper.find('input')
+    expect(input.attributes('__v_isref')).toBeUndefined()
+    expect(input.attributes('id')).toBe('tpl-field')
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(input.attributes('aria-describedby')).toBe(
+      'tpl-field-description tpl-field-error',
+    )
+    expect(tplWrapper.find('span').attributes('role')).toBe('alert')
+    tplWrapper.unmount()
   })
 })

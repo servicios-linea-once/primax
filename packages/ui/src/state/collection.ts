@@ -47,12 +47,31 @@ function sortEntries<TData>(
   list: InternalEntry<TData>[],
 ): PXCollectionItemData<TData>[] {
   if (list.length <= 1) return list.map((e) => e.item)
-  const sorted = [...list].sort((a, b) => {
+  const rootOrder = new Map<Node, number>()
+  let nextRootIdx = 0
+  const getRootIndex = (el: HTMLElement): number => {
+    const root = typeof el.getRootNode === 'function' ? el.getRootNode() : el
+    const existing = rootOrder.get(root)
+    if (existing !== undefined) return existing
+    const idx = nextRootIdx++
+    rootOrder.set(root, idx)
+    return idx
+  }
+  const ordered = [...list].sort((a, b) => a.order - b.order)
+  for (const entry of ordered) {
+    const el = getConnectedElement(entry.item.getElement)
+    if (el) getRootIndex(el)
+  }
+  const sorted = ordered.sort((a, b) => {
     const elA = getConnectedElement(a.item.getElement)
     const elB = getConnectedElement(b.item.getElement)
     if (elA && elB && typeof Node !== 'undefined') {
       if (elA === elB) return a.order - b.order
+      const rootA = getRootIndex(elA)
+      const rootB = getRootIndex(elB)
+      if (rootA !== rootB) return rootA - rootB
       const pos = elA.compareDocumentPosition(elB)
+      if (pos & Node.DOCUMENT_POSITION_DISCONNECTED) return a.order - b.order
       if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1
       if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1
       return a.order - b.order
@@ -172,26 +191,31 @@ export const PXCollectionItem = defineComponent({
   setup(props, { slots }) {
     const context = defaultCollectionContext.inject()
     const generatedId = useId()
-    const itemId = props.id ?? generatedId
+    const currentId = computed(() => props.id ?? generatedId)
     let element: HTMLElement | null = null
+    let isMounted = false
     let unregister: (() => void) | undefined
 
     function setRef(el: Element | { $el?: unknown } | null | undefined) {
-      if (!el) {
-        element = null
-        return
+      let next: HTMLElement | null = null
+      if (el) {
+        const candidate = '$el' in el ? el.$el : el
+        next =
+          typeof HTMLElement !== 'undefined' && candidate instanceof HTMLElement
+            ? candidate
+            : null
       }
-      const candidate = '$el' in el ? el.$el : el
-      element =
-        typeof HTMLElement !== 'undefined' && candidate instanceof HTMLElement
-          ? candidate
-          : null
+      if (next !== element) {
+        element = next
+        if (isMounted) context?.markMounted()
+      }
     }
 
     function syncRegistration() {
       if (!context) return
+      unregister?.()
       unregister = context.register({
-        id: itemId,
+        id: currentId.value,
         value: props.value,
         disabled: props.disabled,
         getElement: () => element,
@@ -202,19 +226,25 @@ export const PXCollectionItem = defineComponent({
     syncRegistration()
 
     watch(
-      () => [props.value, props.disabled, props.data],
+      () => [props.id, props.value, props.disabled, props.data],
       () => syncRegistration(),
     )
 
     onMounted(() => {
+      isMounted = true
       context?.markMounted()
     })
 
     onBeforeUnmount(() => {
+      isMounted = false
       unregister?.()
     })
 
-    const index = computed(() => context?.indexOf(props.value) ?? -1)
+    const index = computed(
+      () =>
+        context?.items.value.findIndex((item) => item.id === currentId.value) ??
+        -1,
+    )
 
     return () =>
       slots.default?.({

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick } from 'vue'
 import {
   PXDisclosure,
-  type PXDisclosureController,
+  type PXDisclosureSlotProps,
 } from '../src/state/disclosure'
 
 afterEach(() => {
@@ -14,7 +14,7 @@ afterEach(() => {
 describe('useDisclosure and PXDisclosure', () => {
   it('supports uncontrolled defaultOpen, open, close, toggle and ARIA linkage', async () => {
     const onOpenChange = vi.fn()
-    let api!: PXDisclosureController
+    let api!: PXDisclosureSlotProps
 
     const wrapper = mount(PXDisclosure, {
       props: {
@@ -23,11 +23,11 @@ describe('useDisclosure and PXDisclosure', () => {
         onOpenChange,
       },
       slots: {
-        default: (slotApi: PXDisclosureController) => {
+        default: (slotApi: PXDisclosureSlotProps) => {
           api = slotApi
           return h('div', [
-            h('button', slotApi.triggerProps.value, 'Toggle'),
-            h('div', slotApi.contentProps.value, 'Details'),
+            h('button', slotApi.triggerProps, 'Toggle'),
+            h('div', slotApi.contentProps, 'Details'),
           ])
         },
       },
@@ -45,18 +45,18 @@ describe('useDisclosure and PXDisclosure', () => {
     expect(content.attributes('hidden')).toBe('')
 
     await trigger.trigger('click')
-    expect(api.isOpen.value).toBe(true)
+    expect(api.isOpen).toBe(true)
     expect(onOpenChange).toHaveBeenLastCalledWith(true)
     expect(trigger.attributes('aria-expanded')).toBe('true')
     expect(content.attributes('hidden')).toBeUndefined()
 
     api.close()
     await nextTick()
-    expect(api.isOpen.value).toBe(false)
+    expect(api.isOpen).toBe(false)
 
     api.open()
     await nextTick()
-    expect(api.isOpen.value).toBe(true)
+    expect(api.isOpen).toBe(true)
     wrapper.unmount()
   })
 
@@ -65,8 +65,8 @@ describe('useDisclosure and PXDisclosure', () => {
     const wrapper = mount(PXDisclosure, {
       props: { open: false, disabled: true, onOpenChange },
       slots: {
-        default: (api: PXDisclosureController) =>
-          h('button', api.triggerProps.value, 'Toggle'),
+        default: (api: PXDisclosureSlotProps) =>
+          h('button', api.triggerProps, 'Toggle'),
       },
     })
 
@@ -89,8 +89,8 @@ describe('useDisclosure and PXDisclosure', () => {
     const btnWrapper = mount(PXDisclosure, {
       props: { onOpenChange: buttonOpen },
       slots: {
-        default: (api: PXDisclosureController) =>
-          h('button', api.triggerProps.value, 'Native'),
+        default: (api: PXDisclosureSlotProps) =>
+          h('button', api.triggerProps, 'Native'),
       },
     })
     await btnWrapper.find('button').trigger('keydown', { key: 'Enter' })
@@ -102,8 +102,8 @@ describe('useDisclosure and PXDisclosure', () => {
     const divWrapper = mount(PXDisclosure, {
       props: { onOpenChange: divOpen },
       slots: {
-        default: (api: PXDisclosureController) =>
-          h('div', { role: 'button', ...api.triggerProps.value }, 'Custom'),
+        default: (api: PXDisclosureSlotProps) =>
+          h('div', { role: 'button', ...api.triggerProps }, 'Custom'),
       },
     })
     await divWrapper.find('div').trigger('keydown', { key: 'Enter' })
@@ -117,10 +117,10 @@ describe('useDisclosure and PXDisclosure', () => {
     const wrapper = mount(PXDisclosure, {
       props: { id: 'esc-demo', defaultOpen: true },
       slots: {
-        default: (api: PXDisclosureController) =>
+        default: (api: PXDisclosureSlotProps) =>
           h('div', [
-            h('button', api.triggerProps.value, 'Toggle'),
-            h('div', api.contentProps.value, [
+            h('button', api.triggerProps, 'Toggle'),
+            h('div', api.contentProps, [
               h('button', { class: 'inside' }, 'Inside'),
             ]),
           ]),
@@ -131,6 +131,7 @@ describe('useDisclosure and PXDisclosure', () => {
     const inside = wrapper.find('.inside')
     ;(inside.element as HTMLElement).focus()
     await inside.trigger('keydown', { key: 'Escape' })
+    await nextTick()
     expect(wrapper.find('button').attributes('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(wrapper.find('button').element)
 
@@ -138,6 +139,63 @@ describe('useDisclosure and PXDisclosure', () => {
     await wrapper.find('button').trigger('click')
     await inside.trigger('keydown', { key: 'Escape' })
     expect(wrapper.find('button').attributes('aria-expanded')).toBe('true')
+    wrapper.unmount()
+  })
+
+  it('unwraps slot props for compiled Vue templates (v-bind without __v_isref)', async () => {
+    const wrapper = mount({
+      components: { PXDisclosure },
+      template: `
+        <PXDisclosure id="tpl-disc" :default-open="false">
+          <template #default="{ triggerProps, contentProps, isOpen }">
+            <div>
+              <button v-bind="triggerProps">Toggle {{ isOpen }}</button>
+              <div v-bind="contentProps">Panel</div>
+            </div>
+          </template>
+        </PXDisclosure>
+      `,
+    })
+
+    const button = wrapper.find('button')
+    const panel = wrapper.find('[role="region"]')
+    expect(button.attributes('__v_isref')).toBeUndefined()
+    expect(button.attributes('id')).toBe('tpl-disc-trigger')
+    expect(button.attributes('type')).toBe('button')
+    expect(button.attributes('aria-expanded')).toBe('false')
+    expect(button.attributes('aria-controls')).toBe('tpl-disc-content')
+    expect(panel.attributes('id')).toBe('tpl-disc-content')
+    expect(panel.attributes('hidden')).toBe('')
+
+    await button.trigger('click')
+    expect(button.attributes('aria-expanded')).toBe('true')
+    expect(button.text()).toBe('Toggle true')
+    expect(panel.attributes('hidden')).toBeUndefined()
+    wrapper.unmount()
+  })
+
+  it('does not move focus to trigger on Escape when controlled open prop rejects closing', async () => {
+    const onOpenChange = vi.fn()
+    const wrapper = mount(PXDisclosure, {
+      props: { id: 'ctrl-esc', open: true, onOpenChange },
+      slots: {
+        default: (api: PXDisclosureSlotProps) =>
+          h('div', [
+            h('button', api.triggerProps, 'Toggle'),
+            h('div', api.contentProps, [
+              h('button', { class: 'inside' }, 'Inside'),
+            ]),
+          ]),
+      },
+      attachTo: document.body,
+    })
+
+    const inside = wrapper.find('.inside')
+    ;(inside.element as HTMLElement).focus()
+    await inside.trigger('keydown', { key: 'Escape' })
+    await nextTick()
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+    expect(document.activeElement).toBe(inside.element)
     wrapper.unmount()
   })
 })

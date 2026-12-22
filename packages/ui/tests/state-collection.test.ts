@@ -194,4 +194,122 @@ describe('createCollectionContext and PXCollection components', () => {
     expect(buttons[1]?.attributes('disabled')).toBe('')
     wrapper.unmount()
   })
+
+  it('tracks reactive props.id changes without leaking old entries, handles post-mount setRef, and assigns distinct indices for duplicate values', async () => {
+    const App = defineComponent({
+      props: { firstId: String, showLateBtn: Boolean },
+      setup(props) {
+        return () =>
+          h(PXCollection, null, {
+            default: ({
+              items,
+            }: {
+              items: Array<{ id: string; value: string }>
+            }) => [
+              h('span', { class: 'order' }, items.map((i) => i.id).join(',')),
+              h(
+                PXCollectionItem,
+                { id: props.firstId, value: 'dup' },
+                {
+                  default: ({
+                    index,
+                    setRef,
+                  }: {
+                    index: number
+                    setRef: (el: Element | null) => void
+                  }) =>
+                    props.showLateBtn
+                      ? h(
+                          'button',
+                          {
+                            ref: (el) => setRef(el as Element | null),
+                            'data-dup': index,
+                            class: 'first',
+                          },
+                          '1',
+                        )
+                      : h('i', 'placeholder'),
+                },
+              ),
+              h(
+                PXCollectionItem,
+                { id: 'second-id', value: 'dup' },
+                {
+                  default: ({
+                    index,
+                    setRef,
+                  }: {
+                    index: number
+                    setRef: (el: Element | null) => void
+                  }) =>
+                    h(
+                      'button',
+                      {
+                        ref: (el) => setRef(el as Element | null),
+                        'data-dup': index,
+                        class: 'second',
+                      },
+                      '2',
+                    ),
+                },
+              ),
+            ],
+          })
+      },
+    })
+
+    const wrapper = mount(App, {
+      props: { firstId: 'id-1', showLateBtn: false },
+      attachTo: document.body,
+    })
+    await nextTick()
+    expect(wrapper.find('.order').text()).toBe('second-id,id-1')
+
+    await wrapper.setProps({ firstId: 'id-2' })
+    await nextTick()
+    expect(wrapper.find('.order').text()).toBe('second-id,id-2')
+
+    // Now render real DOM button before second-id after mount -> must re-sort!
+    await wrapper.setProps({ showLateBtn: true })
+    await nextTick()
+    await nextTick()
+    expect(wrapper.find('.order').text()).toBe('id-2,second-id')
+    expect(wrapper.find('.first').attributes('data-dup')).toBe('0')
+    expect(wrapper.find('.second').attributes('data-dup')).toBe('1')
+    wrapper.unmount()
+  })
+
+  it('partitions multi-root / Shadow DOM connected nodes transitively instead of relying on DISCONNECTED implementation bits', () => {
+    const host = document.createElement('div')
+    const shadow = host.attachShadow({ mode: 'open' })
+    const shadowBtn = document.createElement('button')
+    shadow.appendChild(shadowBtn)
+    const lightA = document.createElement('button')
+    const lightB = document.createElement('button')
+    document.body.append(host, lightB, lightA)
+
+    const col = createCollection()
+    col.register({
+      id: 'lA',
+      value: 'lA',
+      disabled: false,
+      getElement: () => lightA,
+    })
+    col.register({
+      id: 's1',
+      value: 's1',
+      disabled: false,
+      getElement: () => shadowBtn,
+    })
+    col.register({
+      id: 'lB',
+      value: 'lB',
+      disabled: false,
+      getElement: () => lightB,
+    })
+    col.markMounted()
+
+    // Document-root items grouped together in DOM order (lB, lA), shadow-root grouped separately (s1)
+    expect(col.items.value.map((i) => i.id)).toEqual(['lB', 'lA', 's1'])
+  })
 })
