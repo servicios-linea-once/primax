@@ -19,6 +19,7 @@ import {
 import { useMotion } from '../../internal/motion'
 import { createPresence } from '../../internal/presence'
 import { getFocusableElements } from '../../focus/focusManagement'
+import { createScrollLock } from '../../layers/scrollLock'
 import PXButton from '../button/PXButton.vue'
 
 defineOptions({ name: 'PXDialog' })
@@ -54,6 +55,7 @@ const titleId = useId()
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const panel = useTemplateRef<HTMLElement>('panel')
 const motion = useMotion('dialog')
+const scrollLock = createScrollLock()
 const presence = createPresence(() => {
   dialog.value?.removeAttribute('data-px-leaving')
   dialog.value?.removeAttribute('inert')
@@ -73,16 +75,21 @@ watchPostEffect(() => {
   if (!element || !content) return
   const open = visible.value
   const token = presence.setOpen(open)
-  if (!open && !element.open) return motion.cancel(content)
+  if (!open && !element.open) {
+    scrollLock.unlock()
+    return motion.cancel(content)
+  }
   if (open) {
     element.removeAttribute('data-px-leaving')
     element.removeAttribute('inert')
     if (!element.open) element.showModal()
+    scrollLock.lock()
     if (!element.contains(document.activeElement)) {
       getFocusableElements(element)[0]?.focus()
     }
   } else {
     // Return focus immediately. Only the non-interactive visual layer exits.
+    scrollLock.unlock()
     element.close()
     element.setAttribute('inert', '')
     element.setAttribute('data-px-leaving', '')
@@ -91,6 +98,7 @@ watchPostEffect(() => {
 })
 
 onBeforeUnmount(() => {
+  scrollLock.unlock()
   if (panel.value) motion.cancel(panel.value)
   if (dialog.value?.open) dialog.value.close()
 })
