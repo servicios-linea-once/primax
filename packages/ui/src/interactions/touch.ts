@@ -98,11 +98,13 @@ export function useTouch(
 
   const passive = options.passive !== false
   const isDisabled = computed(() => Boolean(toValue(options.disabled)))
+  let baseIds: [number, number] | null = null
   let baseDistance: number | null = null
   let baseAngle: number | null = null
 
   function updatePinch(points: readonly PXTouchPoint[]): PXPinchState | null {
     if (points.length < 2) {
+      baseIds = null
       baseDistance = null
       baseAngle = null
       pinch.value = null
@@ -111,7 +113,14 @@ export function useTouch(
     const a = points[0]!
     const b = points[1]!
     const metrics = computeTouchMetrics(a, b)
-    if (baseDistance === null || baseAngle === null) {
+    if (
+      !baseIds ||
+      baseDistance === null ||
+      baseAngle === null ||
+      baseIds[0] !== a.id ||
+      baseIds[1] !== b.id
+    ) {
+      baseIds = [a.id, b.id]
       baseDistance = metrics.distance
       baseAngle = metrics.angle
     }
@@ -129,6 +138,7 @@ export function useTouch(
     if (!isTouching.value && touches.value.length === 0) return
     const snapshot = touches.value
     touches.value = []
+    baseIds = null
     baseDistance = null
     baseAngle = null
     pinch.value = null
@@ -158,6 +168,10 @@ export function useTouch(
   }
 
   function onTouchEnd(ev: Event) {
+    if (isDisabled.value) {
+      resetAndCancel(ev as TouchEvent)
+      return
+    }
     const points = readTouches(ev)
     touches.value = points
     isTouching.value = points.length > 0
@@ -187,6 +201,7 @@ export function useTouch(
         el.removeEventListener('touchmove', onTouchMove)
         el.removeEventListener('touchend', onTouchEnd)
         el.removeEventListener('touchcancel', onTouchCancel)
+        resetAndCancel()
       })
     },
     { immediate: true, flush: 'post' },

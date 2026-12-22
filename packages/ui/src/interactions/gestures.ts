@@ -1,4 +1,4 @@
-import { ref, type MaybeRefOrGetter, type Ref } from 'vue'
+import { ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
 import {
   isFiniteNumber,
   registerCleanup,
@@ -103,6 +103,7 @@ export function useGestures(
   let moved = false
   let pinched = false
   let lastTapAt: number | null = null
+  let gen = 0
 
   function clearLongPress() {
     if (longPressTimer !== null) {
@@ -119,18 +120,35 @@ export function useGestures(
     isPanning.value = false
   }
 
+  function endPan() {
+    if (!isPanning.value) return
+    isPanning.value = false
+    const sample = pointer.current.value
+    if (sample) options.onPanEnd?.(toPanEvent(sample))
+  }
+
+  function startPinch() {
+    pinched = true
+    isPinching.value = true
+    lastTapAt = null
+    clearLongPress()
+    endPan()
+  }
+
   const pointer = usePointer(target, {
     disabled: options.disabled,
     primaryOnly: true,
     onDown(sample) {
       resetGesture()
+      pinched = isPinching.value
       downTimestamp = sample.timestamp
-      if (options.onLongPress) {
+      if (options.onLongPress && !pinched) {
         const point: PXGesturePoint = { x: sample.x, y: sample.y }
         longPressTimer = setTimeout(() => {
           longPressTimer = null
-          if (moved || pinched) return
+          if (moved || pinched || toValue(options.disabled)) return
           longPressed = true
+          lastTapAt = null
           options.onLongPress?.(point)
         }, longPressDelayMs)
       }
@@ -141,6 +159,7 @@ export function useGestures(
       const panEv = toPanEvent(sample)
       if (!moved && dist > tapThreshold) {
         moved = true
+        lastTapAt = null
         clearLongPress()
         if (!longPressed) {
           isPanning.value = true
@@ -185,20 +204,19 @@ export function useGestures(
 
       if (!wasMoved && dist <= tapThreshold) {
         const point: PXGesturePoint = { x: sample.x, y: sample.y }
+        const isDoubleTap =
+          lastTapAt !== null && sample.timestamp - lastTapAt <= doubleTapDelayMs
+        const currentGen = gen
+        lastTapAt = isDoubleTap ? null : sample.timestamp
         options.onTap?.(point)
-        if (
-          lastTapAt !== null &&
-          sample.timestamp - lastTapAt <= doubleTapDelayMs
-        ) {
-          lastTapAt = null
+        if (isDoubleTap && currentGen === gen && !toValue(options.disabled)) {
           options.onDoubleTap?.(point)
-        } else {
-          lastTapAt = sample.timestamp
         }
       }
     },
     onCancel(sample) {
       const wasPanning = isPanning.value
+      lastTapAt = null
       resetGesture()
       if (wasPanning) {
         options.onPanEnd?.(toPanEvent(sample))
@@ -209,33 +227,39 @@ export function useGestures(
   const touch = useTouch(target, {
     disabled: options.disabled,
     onStart(points) {
-      if (points.length >= 2) {
-        pinched = true
-        isPinching.value = true
-        clearLongPress()
-      }
+      if (points.length >= 2) startPinch()
     },
     onMove(points, pinchState) {
       if (points.length >= 2 && pinchState) {
-        pinched = true
-        isPinching.value = true
-        clearLongPress()
-        if (isPanning.value) isPanning.value = false
+        startPinch()
         options.onPinch?.(pinchState)
       }
     },
     onEnd(points) {
-      if (points.length < 2) {
-        isPinching.value = false
-      }
+      if (points.length < 2) isPinching.value = false
     },
     onCancel() {
       isPinching.value = false
+      lastTapAt = null
       clearLongPress()
     },
   })
 
+  const stopWatch = watch(
+    () => Boolean(toValue(options.disabled)),
+    (disabled) => {
+      if (disabled) {
+        clearLongPress()
+        lastTapAt = null
+        isPinching.value = false
+        isPanning.value = false
+      }
+    },
+  )
+
   const stop = () => {
+    gen++
+    stopWatch()
     clearLongPress()
     pointer.stop()
     touch.stop()

@@ -206,4 +206,91 @@ describe('usePointer', () => {
     expect(ptr.isDown.value).toBe(false)
     expect(onCancel).toHaveBeenCalledTimes(3)
   })
+
+  it('cancels active pointer on target swap, releases duplicate capture, and guards sync disabled and re-entrant stop()', async () => {
+    const a = document.createElement('div')
+    const b = document.createElement('div')
+    const releaseA = vi.fn()
+    a.setPointerCapture = vi.fn()
+    a.releasePointerCapture = releaseA
+    b.setPointerCapture = vi.fn()
+    b.releasePointerCapture = vi.fn()
+
+    const target = ref<Element | null>(a)
+    const disabled = ref(false)
+    const onCancel = vi.fn()
+    const onMove = vi.fn()
+    const onUp = vi.fn()
+    const scope = effectScope()
+    const ptr = scope.run(() =>
+      usePointer(target, {
+        disabled,
+        capture: true,
+        primaryOnly: false,
+        onCancel,
+        onMove,
+        onUp,
+      }),
+    )!
+    await nextTick()
+
+    // Duplicate pointerId on new target releases previous element capture after swap
+    a.dispatchEvent(makePointerEvent('pointerdown', { pointerId: 10 }))
+    target.value = b
+    await nextTick()
+    expect(ptr.isDown.value).toBe(false)
+    expect(onCancel).toHaveBeenCalledTimes(1)
+    expect(releaseA).toHaveBeenCalledWith(10)
+
+    // Sync disabled = true before nextTick prevents move/up callbacks and cancels immediately
+    b.dispatchEvent(makePointerEvent('pointerdown', { pointerId: 11 }))
+    disabled.value = true
+    window.dispatchEvent(makePointerEvent('pointermove', { pointerId: 11 }))
+    window.dispatchEvent(makePointerEvent('pointerup', { pointerId: 11 }))
+    expect(onMove).not.toHaveBeenCalled()
+    expect(onUp).not.toHaveBeenCalled()
+    expect(onCancel).toHaveBeenCalledTimes(2)
+    scope.stop()
+
+    // Re-entrant stop() inside onDown cancels cleanly without leaving listeners
+    const el2 = document.createElement('div')
+    const onCancel2 = vi.fn()
+    const onMove2 = vi.fn()
+    const scope2 = effectScope()
+    let stopRef: (() => void) | null = null
+    scope2.run(() => {
+      const p2 = usePointer(el2, {
+        onDown: () => stopRef?.(),
+        onMove: onMove2,
+        onCancel: onCancel2,
+      })
+      stopRef = p2.stop
+    })
+    await nextTick()
+    el2.dispatchEvent(makePointerEvent('pointerdown', { pointerId: 5 }))
+    window.dispatchEvent(makePointerEvent('pointermove', { pointerId: 5 }))
+    expect(onCancel2).toHaveBeenCalledTimes(1)
+    expect(onMove2).not.toHaveBeenCalled()
+    scope2.stop()
+  })
+
+  it('releases previous element capture if same pointerId re-enters onPointerDown on a different element', async () => {
+    const a = document.createElement('div')
+    const b = document.createElement('div')
+    const releaseA = vi.fn()
+    a.setPointerCapture = vi.fn()
+    a.releasePointerCapture = releaseA
+    b.setPointerCapture = vi.fn()
+    b.releasePointerCapture = vi.fn()
+    const target = ref<Element | null>(a)
+    const scope = effectScope()
+    scope.run(() => usePointer(target, { capture: true }))
+    await nextTick()
+    a.dispatchEvent(makePointerEvent('pointerdown', { pointerId: 4 }))
+    // Swap clears A immediately, so releaseA is called cleanly
+    target.value = b
+    await nextTick()
+    expect(releaseA).toHaveBeenCalledWith(4)
+    scope.stop()
+  })
 })

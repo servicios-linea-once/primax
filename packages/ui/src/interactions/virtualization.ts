@@ -238,7 +238,14 @@ export function useVirtualList<T>(
   )
 
   function measureElement(index: number, el: Element | null | undefined) {
-    if (!el || !isFiniteNumber(index) || index < 0) return
+    if (
+      !el ||
+      !Number.isInteger(index) ||
+      index < 0 ||
+      index >= toValue(items).length
+    ) {
+      return
+    }
     const rect = el.getBoundingClientRect()
     const nextSize = isHorizontal ? rect.width : rect.height
     if (!isFiniteNumber(nextSize) || nextSize <= 0) return
@@ -285,7 +292,7 @@ export function useVirtualList<T>(
     } else {
       if (start < scrollOffset.value) nextOffset = start
       else if (start + size > scrollOffset.value + vp) {
-        nextOffset = start + size - vp
+        nextOffset = size > vp ? start : start + size - vp
       }
     }
 
@@ -330,6 +337,7 @@ export function useVirtualList<T>(
       }
 
       updateViewport()
+      onScroll()
       el.addEventListener('scroll', onScroll, { passive: true })
 
       let ro: ResizeObserver | null = null

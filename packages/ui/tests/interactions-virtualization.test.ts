@@ -197,6 +197,102 @@ describe('useVirtualList', () => {
     expect(roDisconnect).toHaveBeenCalled()
   })
 
+  it('syncs scrollOffset on container mount/swap, validates measureElement indices, and covers horizontal/reactive/edge cases', async () => {
+    const items = ref(['a', 'b', 'c', 'd', 'e'])
+    const c1 = document.createElement('div')
+    Object.defineProperty(c1, 'clientHeight', {
+      value: 100,
+      configurable: true,
+    })
+    Object.defineProperty(c1, 'scrollTop', {
+      value: 120,
+      writable: true,
+      configurable: true,
+    })
+    const c2 = document.createElement('div')
+    Object.defineProperty(c2, 'clientHeight', {
+      value: 100,
+      configurable: true,
+    })
+    Object.defineProperty(c2, 'scrollTop', {
+      value: 0,
+      writable: true,
+      configurable: true,
+    })
+
+    const scope = effectScope()
+    const list = scope.run(() =>
+      useVirtualList(items, { estimateSize: 50, overscan: 0 }),
+    )!
+    list.containerRef.value = c1
+    await nextTick()
+    expect(list.scrollOffset.value).toBe(120)
+
+    list.containerRef.value = c2
+    await nextTick()
+    expect(list.scrollOffset.value).toBe(0)
+
+    // Invalid fractional or out-of-range indices are ignored by measureElement
+    const row = document.createElement('div')
+    mockSize(row, 200, 120)
+    list.measureElement(1.5, row)
+    list.measureElement(99, row)
+    expect(list.totalSize.value).toBe(250)
+
+    // Valid measurement then re-measure within < 0.5px stays stable
+    list.measureElement(0, row)
+    expect(list.totalSize.value).toBe(320)
+    mockSize(row, 200, 120.3)
+    list.measureElement(0, row)
+    expect(list.totalSize.value).toBe(320)
+
+    // scrollToIndex('auto') scrolls down only when out of view
+    list.scrollToIndex(0, 'auto')
+    expect(c2.scrollTop).toBe(0)
+    list.scrollToIndex(4, 'auto')
+    expect(c2.scrollTop).toBe(220)
+
+    // Reactive items update
+    items.value = ['a', 'b']
+    await nextTick()
+    expect(list.totalSize.value).toBe(170) // 120 + 50
+
+    // Mounted horizontal container reads clientWidth and writes scrollLeft
+    const hContainer = document.createElement('div')
+    Object.defineProperty(hContainer, 'clientWidth', {
+      value: 200,
+      configurable: true,
+    })
+    Object.defineProperty(hContainer, 'scrollLeft', {
+      value: 50,
+      writable: true,
+      configurable: true,
+    })
+    const hList = scope.run(() =>
+      useVirtualList(['x', 'y', 'z', 'w'], {
+        estimateSize: 100,
+        orientation: 'horizontal',
+      }),
+    )!
+    hList.containerRef.value = hContainer
+    await nextTick()
+    expect(hList.scrollOffset.value).toBe(50)
+    hList.scrollToIndex(3, 'end')
+    expect(hContainer.scrollLeft).toBe(200)
+
+    // Edge cases in computeVirtualRange
+    const fnRes = computeVirtualRange({
+      count: 4,
+      viewportSize: 500, // viewportSize > totalSize
+      scrollOffset: 999, // scrollOffset > totalSize
+      estimateSize: (i) =>
+        [Number.NaN, -1, 0, Number.POSITIVE_INFINITY][i] ?? 1,
+      overscan: 0,
+    })
+    expect(fnRes.totalSize).toBe(4)
+    scope.stop()
+  })
+
   it('registers ResizeObserver onCleanup before observe() loop throws', async () => {
     const disconnect = vi.fn()
     class ThrowingRO implements ResizeObserver {
@@ -208,18 +304,24 @@ describe('useVirtualList', () => {
         disconnect()
       }
     }
+    const orig = globalThis.ResizeObserver
     globalThis.ResizeObserver = ThrowingRO
-
-    const container = document.createElement('div')
     const scope = effectScope()
-    expect(() =>
-      scope.run(() => {
-        const list = useVirtualList(['a'], { estimateSize: 40 })
-        list.containerRef.value = container
-      }),
-    ).not.toThrow() // flush: 'post' runs on nextTick
-    await expect(nextTick()).rejects.toThrow('ro-boom')
-    scope.stop()
-    expect(disconnect).toHaveBeenCalledTimes(1)
+    try {
+      const container = document.createElement('div')
+      let list!: ReturnType<typeof useVirtualList<string>>
+      expect(() =>
+        scope.run(() => {
+          list = useVirtualList(['a'], { estimateSize: 40 })
+        }),
+      ).not.toThrow()
+      list.containerRef.value = container
+      await expect(nextTick()).rejects.toThrow('ro-boom')
+      scope.stop()
+      expect(disconnect).toHaveBeenCalledTimes(1)
+    } finally {
+      scope.stop()
+      globalThis.ResizeObserver = orig
+    }
   })
 })

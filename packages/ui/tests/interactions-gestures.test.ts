@@ -219,4 +219,115 @@ describe('useGestures', () => {
     expect(g.isPinching.value).toBe(false)
     scope.stop()
   })
+
+  it('emits onPanEnd when pinch interrupts an active pan and clears lastTapAt/pinched cleanly', async () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'Date', 'performance'],
+    })
+    const el = document.createElement('div')
+    const disabled = ref(false)
+    const onPanStart = vi.fn()
+    const onPanEnd = vi.fn()
+    const onTap = vi.fn()
+    const onDoubleTap = vi.fn()
+    const onLongPress = vi.fn()
+    const onPinch = vi.fn()
+    const scope = effectScope()
+
+    const g = scope.run(() =>
+      useGestures(el, {
+        disabled,
+        doubleTapDelayMs: 300,
+        longPressDelayMs: 400,
+        tapThreshold: -5,
+        swipeThreshold: Number.NaN,
+        onPanStart,
+        onPanEnd,
+        onTap,
+        onDoubleTap,
+        onLongPress,
+        onPinch,
+      }),
+    )!
+    await nextTick()
+
+    // Fallback tapThreshold (-5 -> 10): move 5px still counts as tap
+    el.dispatchEvent(pointerEv('pointerdown', 0, 0))
+    window.dispatchEvent(pointerEv('pointerup', 5, 0))
+    expect(onTap).toHaveBeenCalledTimes(1)
+    expect(onPanStart).not.toHaveBeenCalled()
+
+    // Pan clears lastTapAt so subsequent tap does NOT emit doubleTap
+    el.dispatchEvent(pointerEv('pointerdown', 0, 0))
+    window.dispatchEvent(pointerEv('pointermove', 25, 0))
+    expect(g.isPanning.value).toBe(true)
+
+    // Pinch interrupts active pan -> must emit onPanEnd once
+    el.dispatchEvent(
+      touchEv('touchmove', [
+        { identifier: 1, clientX: 0, clientY: 0 },
+        { identifier: 2, clientX: 100, clientY: 0 },
+      ]),
+    )
+    expect(g.isPanning.value).toBe(false)
+    expect(g.isPinching.value).toBe(true)
+    expect(onPanEnd).toHaveBeenCalledTimes(1)
+    window.dispatchEvent(pointerEv('pointerup', 25, 0))
+    expect(onPanEnd).toHaveBeenCalledTimes(1)
+
+    // Pointer down while isPinching === true must preserve pinched flag
+    el.dispatchEvent(pointerEv('pointerdown', 0, 0))
+    window.dispatchEvent(pointerEv('pointerup', 0, 0))
+    expect(onTap).toHaveBeenCalledTimes(1)
+
+    el.dispatchEvent(touchEv('touchend', []))
+    expect(g.isPinching.value).toBe(false)
+
+    // Tap right after pinch must NOT double-tap with tap before pan/pinch
+    el.dispatchEvent(pointerEv('pointerdown', 0, 0))
+    window.dispatchEvent(pointerEv('pointerup', 0, 0))
+    expect(onTap).toHaveBeenCalledTimes(2)
+    expect(onDoubleTap).not.toHaveBeenCalled()
+
+    // Sync disabled = true before post-flush suppresses firing longPress timer
+    el.dispatchEvent(pointerEv('pointerdown', 0, 0))
+    disabled.value = true
+    vi.advanceTimersByTime(450)
+    expect(onLongPress).not.toHaveBeenCalled()
+    scope.stop()
+  })
+
+  it('handles onTap calling stop() without overwriting lastTapAt or firing doubleTap, and supports durationMs === 0 swipe', async () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'Date', 'performance'],
+    })
+    const el = document.createElement('div')
+    const onDoubleTap = vi.fn()
+    const onSwipe = vi.fn()
+    let stopRef: (() => void) | null = null
+    const scope = effectScope()
+
+    scope.run(() => {
+      const g = useGestures(el, {
+        doubleTapDelayMs: 300,
+        swipeThreshold: 40,
+        onTap: () => stopRef?.(),
+        onDoubleTap,
+        onSwipe,
+      })
+      stopRef = g.stop
+    })
+    await nextTick()
+
+    // Fast 0ms swipe fires onSwipe
+    el.dispatchEvent(pointerEv('pointerdown', 0, 0))
+    window.dispatchEvent(pointerEv('pointerup', 60, 0))
+    expect(onSwipe).toHaveBeenCalledTimes(1)
+
+    // onTap calling stop() must NOT emit onDoubleTap or leave stale state
+    el.dispatchEvent(pointerEv('pointerdown', 0, 0))
+    window.dispatchEvent(pointerEv('pointerup', 0, 0))
+    expect(onDoubleTap).not.toHaveBeenCalled()
+    scope.stop()
+  })
 })

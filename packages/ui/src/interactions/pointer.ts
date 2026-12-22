@@ -164,26 +164,26 @@ export function usePointer(
     }
   }
 
-  function onPointerMove(ev: Event) {
-    const id = readPointerId(ev)
-    const prev = pointers.get(id)
-    if (!prev) return
-    const pe = ev as PointerEvent
+  function buildNextSample(
+    prev: PXPointerSample,
+    pe: PointerEvent,
+    buttonsFallback: number,
+  ): PXPointerSample {
     const x = readNumber(pe, 'clientX', prev.x)
     const y = readNumber(pe, 'clientY', prev.y)
     const t = nowMs()
     const dt = t - prev.timestamp
     const vx = dt > 0 ? (x - prev.x) / dt : 0
     const vy = dt > 0 ? (y - prev.y) / dt : 0
-    const sample: PXPointerSample = {
-      pointerId: id,
-      pointerType: normalizePointerType(pe.pointerType),
+    return {
+      ...prev,
+      pointerType: pe.pointerType
+        ? normalizePointerType(pe.pointerType)
+        : prev.pointerType,
       button: readNumber(pe, 'button', prev.button),
-      buttons: readNumber(pe, 'buttons', prev.buttons),
+      buttons: readNumber(pe, 'buttons', buttonsFallback),
       x,
       y,
-      startX: prev.startX,
-      startY: prev.startY,
       deltaX: x - prev.startX,
       deltaY: y - prev.startY,
       velocityX: Number.isFinite(vx) ? vx : 0,
@@ -195,33 +195,33 @@ export function usePointer(
           : prev.isPrimary,
       timestamp: t,
     }
+  }
+
+  function onPointerMove(ev: Event) {
+    if (isDisabled.value) {
+      cancelAll(ev as PointerEvent)
+      return
+    }
+    const id = readPointerId(ev)
+    const prev = pointers.get(id)
+    if (!prev) return
+    const pe = ev as PointerEvent
+    const sample = buildNextSample(prev, pe, prev.buttons)
     pointers.set(id, sample)
     syncRefs(sample)
     options.onMove?.(sample, pe)
   }
 
   function endPointer(ev: Event, cancelled: boolean) {
+    if (isDisabled.value) {
+      cancelAll(ev as PointerEvent)
+      return
+    }
     const id = readPointerId(ev)
     const prev = pointers.get(id)
     if (!prev) return
     const pe = ev as PointerEvent
-    const x = readNumber(pe, 'clientX', prev.x)
-    const y = readNumber(pe, 'clientY', prev.y)
-    const t = nowMs()
-    const dt = t - prev.timestamp
-    const vx = dt > 0 ? (x - prev.x) / dt : 0
-    const vy = dt > 0 ? (y - prev.y) / dt : 0
-    const sample: PXPointerSample = {
-      ...prev,
-      x,
-      y,
-      deltaX: x - prev.startX,
-      deltaY: y - prev.startY,
-      velocityX: Number.isFinite(vx) ? vx : 0,
-      velocityY: Number.isFinite(vy) ? vy : 0,
-      buttons: readNumber(pe, 'buttons', 0),
-      timestamp: t,
-    }
+    const sample = buildNextSample(prev, pe, 0)
     const capturedEl = captured.get(id)
     pointers.delete(id)
     captured.delete(id)
@@ -276,6 +276,11 @@ export function usePointer(
       timestamp: nowMs(),
     }
     const el = resolveDomElement(target)
+    const prevCap = captured.get(id)
+    if (prevCap && prevCap !== el) {
+      safeRelease(prevCap, id)
+      captured.delete(id)
+    }
     pointers.set(id, sample)
     if (options.capture && el) {
       captured.set(id, el)
@@ -297,6 +302,7 @@ export function usePointer(
       el.addEventListener('pointerdown', onPointerDown)
       onCleanup(() => {
         el.removeEventListener('pointerdown', onPointerDown)
+        cancelAll()
       })
     },
     { immediate: true, flush: 'post' },
