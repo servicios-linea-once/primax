@@ -46,7 +46,12 @@ describe('createVariantEngine', () => {
     )
     // Explicit false must override defaultVariants: true
     expect(
-      button({ variant: 'outline', size: 'sm', pill: false, class: 'custom px-btn' }),
+      button({
+        variant: 'outline',
+        size: 'sm',
+        pill: false,
+        class: 'custom px-btn',
+      }),
     ).toBe(
       'px-btn inline-flex border h-8 text-sm rounded-md px-2 border-dashed custom',
     )

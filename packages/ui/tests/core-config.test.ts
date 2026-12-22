@@ -102,11 +102,10 @@ describe('core helpers and config', () => {
 
   it('cx combines strings, nested arrays, and boolean maps', () => {
     expect(
-      cx(
-        'px-btn',
-        ['px-md', false, null, undefined, 0, ['', ['nested']]],
-        { active: true, disabled: false },
-      ),
+      cx('px-btn', ['px-md', false, null, undefined, 0, ['', ['nested']]], {
+        active: true,
+        disabled: false,
+      }),
     ).toBe('px-btn px-md nested active')
   })
 })

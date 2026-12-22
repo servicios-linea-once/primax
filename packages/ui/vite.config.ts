@@ -16,6 +16,7 @@ export default defineConfig({
         events: 'src/events/index.ts',
         interactions: 'src/interactions/index.ts',
         engine: 'src/engine/index.ts',
+        core: 'src/core/index.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

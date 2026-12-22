@@ -22,6 +22,7 @@ import {
 } from '@primaxui/ui/events'
 import { useGestures, useVirtualList } from '@primaxui/ui/interactions'
 import { useA11yEngine, useLayer } from '@primaxui/ui/engine'
+import { createPrimaxConfig, createTokenEngine } from '@primaxui/ui/core'
 
 const name = ref('')
 const open = ref(false)
@@ -42,6 +43,8 @@ const virtualList = useVirtualList(rows, {
 })
 void useLayer(null, { id: 'ui-only-layer', level: 'modal' })
 void useA11yEngine()
+void createPrimaxConfig()
+void createTokenEngine({ tokens: { color: { brand: '#0055ff' } } })
 void virtualList
 void dragProps
 void dropZoneProps

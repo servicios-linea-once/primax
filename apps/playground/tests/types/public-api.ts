@@ -36,6 +36,12 @@ import {
   type PXLayerLevel,
   type PXModality,
 } from '@primaxui/ui/engine'
+import {
+  createPrimaxConfig,
+  type PXDensityMode,
+  type PXFormValidateOn,
+  type PXThemeMode,
+} from '@primaxui/ui/core'
 import type {
   PXPortalProps,
   PXPresenceProps,
@@ -153,5 +159,20 @@ void a11yCode
 // @ts-expect-error PXA11yIssueCode uses declared literal union.
 const invalidA11yCode: PXA11yIssueCode = 'contrast'
 void invalidA11yCode
+const themeMode: PXThemeMode = 'system'
+void createPrimaxConfig({ theme: themeMode })
+// @ts-expect-error PXThemeMode uses declared literal union.
+const invalidThemeMode: PXThemeMode = 'solarized'
+void invalidThemeMode
+const densityMode: PXDensityMode = 'compact'
+void densityMode
+// @ts-expect-error PXDensityMode uses declared literal union.
+const invalidDensityMode: PXDensityMode = 'tiny'
+void invalidDensityMode
+const validateOn: PXFormValidateOn = 'blur'
+void validateOn
+// @ts-expect-error PXFormValidateOn uses declared literal union.
+const invalidValidateOn: PXFormValidateOn = 'focus'
+void invalidValidateOn
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

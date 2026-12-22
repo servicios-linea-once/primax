@@ -49,7 +49,12 @@ describe('createFormEngine', () => {
       expect.objectContaining({ email: 'ana@primax.test', confirm: '1234' }),
     )
 
-    form.reset({ email: 'nuevo@primax.test', password: '', confirm: '', tags: [] })
+    form.reset({
+      email: 'nuevo@primax.test',
+      password: '',
+      confirm: '',
+      tags: [],
+    })
     expect(form.values.value.email).toBe('nuevo@primax.test')
     expect(form.dirty.value).toBe(false)
     expect(form.errors.value).toEqual({})
