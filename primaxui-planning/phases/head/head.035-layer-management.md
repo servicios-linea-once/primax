@@ -1,6 +1,6 @@
 # HEAD.035 — Layer management
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.034
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.034 (EN_CURSO piloto Motion)
 
 ## Objetivo y alcance
 Definir, implementar y verificar Layer management.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/engine · commits 1a19646, 69c1d8a, 69293ea · archivos: packages/ui/src/engine/layers.ts, packages/ui/tests/engine-layers.test.ts, packages/ui/tests/engine-ssr.test.ts · pruebas: 6/6 engine-layers + 2/2 Node SSR + suite 350/350 + pkg:check 🟢 (15 entrypoints) + check:bundle UI engine 14 885/16 384 B (gzip 4 817/5 120 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en 69c1d8a) · revisión automatizada resuelta en 69293ea (re-registro tras clear()/unregister() externo y gaps de ciclos/parentId/stop) · slm no presente en Linux remoto · siguiente: HEAD.036 (mismo bloque; luego ENG.001+ / ICON.001+).

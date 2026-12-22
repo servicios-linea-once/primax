@@ -1,6 +1,6 @@
 # HEAD.037 — Accessibility engine
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.036
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.036
 
 ## Objetivo y alcance
 Definir, implementar y verificar Accessibility engine.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/engine · commits ded7aed, 69c1d8a, 69293ea · archivos: packages/ui/src/engine/a11yEngine.ts, packages/ui/tests/engine-a11y.test.ts, packages/ui/tests/engine-ssr.test.ts · pruebas: 7/7 engine-a11y + 2/2 Node SSR + suite 350/350 + pkg:check 🟢 (15 entrypoints) + check:bundle UI engine 14 885/16 384 B (gzip 4 817/5 120 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en 69c1d8a) · revisión automatizada resuelta en 69293ea (live regions anidadas, root target no-op, subárboles desconectados/ShadowRoot y readLabelText sin fuga de option/textContent) · slm no presente en Linux remoto · siguiente: ENG.001+ / ICON.001+ (HEAD.034 EN_CURSO).
