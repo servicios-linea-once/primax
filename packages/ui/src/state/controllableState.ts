@@ -1,9 +1,4 @@
-import {
-  computed,
-  shallowRef,
-  watch,
-  type WritableComputedRef,
-} from 'vue'
+import { computed, shallowRef, watch, type WritableComputedRef } from 'vue'
 
 export interface PXControllableStateOptions<T> {
   prop: () => T | undefined
@@ -22,7 +17,9 @@ export function useControllableState<T>(
 ): WritableComputedRef<T> {
   const initialProp = options.prop()
   const internal = shallowRef<T>(
-    initialProp !== undefined ? initialProp : resolveDefault(options.defaultProp),
+    initialProp !== undefined
+      ? initialProp
+      : resolveDefault(options.defaultProp),
   )
 
   watch(

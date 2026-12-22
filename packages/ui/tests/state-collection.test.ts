@@ -55,10 +55,30 @@ describe('createCollection', () => {
     document.body.append(elB, elA)
 
     const col = createCollection()
-    col.register({ id: 'u1', value: 'u1', disabled: false, getElement: () => null })
-    col.register({ id: 'a', value: 'a', disabled: false, getElement: () => elA })
-    col.register({ id: 'u2', value: 'u2', disabled: false, getElement: () => null })
-    col.register({ id: 'b', value: 'b', disabled: false, getElement: () => elB })
+    col.register({
+      id: 'u1',
+      value: 'u1',
+      disabled: false,
+      getElement: () => null,
+    })
+    col.register({
+      id: 'a',
+      value: 'a',
+      disabled: false,
+      getElement: () => elA,
+    })
+    col.register({
+      id: 'u2',
+      value: 'u2',
+      disabled: false,
+      getElement: () => null,
+    })
+    col.register({
+      id: 'b',
+      value: 'b',
+      disabled: false,
+      getElement: () => elB,
+    })
     col.markMounted()
 
     // Connected nodes first in DOM order (b, a), then unmounted in registration order (u1, u2)
@@ -119,15 +139,36 @@ describe('createCollectionContext and PXCollection components', () => {
                 PXCollectionItem,
                 { value: 'b', disabled: false },
                 {
-                  default: ({ index, setRef }: { index: number; setRef: (el: Element | null) => void }) =>
-                    h('button', { ref: (el) => setRef(el as Element | null), 'data-idx': index }, 'B'),
+                  default: ({
+                    index,
+                    setRef,
+                  }: {
+                    index: number
+                    setRef: (el: Element | null) => void
+                  }) =>
+                    h(
+                      'button',
+                      {
+                        ref: (el) => setRef(el as Element | null),
+                        'data-idx': index,
+                      },
+                      'B',
+                    ),
                 },
               ),
               h(
                 PXCollectionItem,
                 { value: 'a', disabled: true },
                 {
-                  default: ({ index, disabled, setRef }: { index: number; disabled: boolean; setRef: (el: Element | null) => void }) =>
+                  default: ({
+                    index,
+                    disabled,
+                    setRef,
+                  }: {
+                    index: number
+                    disabled: boolean
+                    setRef: (el: Element | null) => void
+                  }) =>
                     h(
                       'button',
                       {

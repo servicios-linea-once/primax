@@ -28,6 +28,10 @@
       "types": "./dist/layers/index.d.ts",
       "import": "./dist/layers.js"
     },
+    "./state": {
+      "types": "./dist/state/index.d.ts",
+      "import": "./dist/state.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

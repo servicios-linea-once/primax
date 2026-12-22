@@ -9,6 +9,12 @@ import {
   type PXOverlayProps,
   type PXPlacement,
 } from '@primaxui/ui/layers'
+import {
+  useSelection,
+  type PXDisclosureOptions,
+  type PXFormControlOptions,
+  type PXSelectionMode,
+} from '@primaxui/ui/state'
 import type {
   PXPortalProps,
   PXPresenceProps,
@@ -31,6 +37,10 @@ const layer = {
 } satisfies PXDismissableLayerProps
 const overlay = { open: true, lockScroll: false } satisfies PXOverlayProps
 const placement: PXPlacement = 'bottom-start'
+const mode: PXSelectionMode = 'multiple'
+const disclosureOpts = { defaultOpen: false } satisfies PXDisclosureOptions
+const controlOpts = { id: () => 'demo' } satisfies PXFormControlOptions
+useSelection({ mode: () => mode })
 computePositionFromRects(
   { x: 0, y: 0, width: 20, height: 20 },
   { width: 40, height: 40 },
@@ -43,6 +53,8 @@ void presence
 void scope
 void layer
 void overlay
+void disclosureOpts
+void controlOpts
 const entrance = {
   version: 1,
   id: 'dialog',
@@ -72,5 +84,8 @@ void invalidOrientation
 // @ts-expect-error PXPlacement uses declared literal union.
 const invalidPlacement: PXPlacement = 'center'
 void invalidPlacement
+// @ts-expect-error PXSelectionMode uses declared literal union.
+const invalidMode: PXSelectionMode = 'range'
+void invalidMode
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

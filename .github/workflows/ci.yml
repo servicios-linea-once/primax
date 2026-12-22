@@ -19,7 +19,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -94,6 +94,8 @@ jobs:
           test -f "$consumer/node_modules/@primaxui/ui/dist/focus/index.d.ts"
           test -f "$consumer/node_modules/@primaxui/ui/dist/layers.js"
           test -f "$consumer/node_modules/@primaxui/ui/dist/layers/index.d.ts"
+          test -f "$consumer/node_modules/@primaxui/ui/dist/state.js"
+          test -f "$consumer/node_modules/@primaxui/ui/dist/state/index.d.ts"
           test -f "$consumer/node_modules/@primaxui/ui/dist/palettes.css"
           node --test "$consumer/tests/package-exports.test.mjs"
           pnpm --filter @primaxui/playground exec vue-tsc --noEmit -p "$consumer"

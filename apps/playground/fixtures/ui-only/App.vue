@@ -8,11 +8,13 @@ import {
   PXDismissableLayer,
   PXOverlay,
 } from '@primaxui/ui/layers'
+import { PXDisclosure, PXFormControl, useSelection } from '@primaxui/ui/state'
 
 const name = ref('')
 const open = ref(false)
 const rows = [{ id: 1, name: 'Elena' }]
 const columns = [{ key: 'name', label: 'Nombre' }] as const
+void useSelection({ mode: () => 'single' })
 void computePositionFromRects(
   { x: 0, y: 0, width: 10, height: 10 },
   { width: 20, height: 20 },
@@ -23,8 +25,16 @@ void computePositionFromRects(
   <PXPrimitive as="main">
     <PXFocusScope>
       <PXRovingFocusGroup>
-        <PXInput v-model="name" label="Nombre" />
-        <PXButton @click="open = true">Revisar</PXButton>
+        <PXFormControl id="ui-only-name">
+          <PXInput v-model="name" label="Nombre" />
+        </PXFormControl>
+        <PXDisclosure>
+          <template #default="{ triggerProps }">
+            <PXButton v-bind="triggerProps" @click="open = true"
+              >Revisar</PXButton
+            >
+          </template>
+        </PXDisclosure>
       </PXRovingFocusGroup>
     </PXFocusScope>
     <PXOverlay :open="open" @dismiss="open = false" />
