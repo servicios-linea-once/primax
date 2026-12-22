@@ -9,6 +9,7 @@ export default defineConfig({
       entry: {
         index: 'src/index.ts',
         headless: 'src/headless/index.ts',
+        focus: 'src/focus/index.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

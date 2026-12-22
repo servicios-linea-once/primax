@@ -1,3 +1,8 @@
+import {
+  resolveNavigationIndex,
+  type PXFocusScopeProps,
+  type PXNavOrientation,
+} from '@primaxui/ui/focus'
 import type {
   PXPortalProps,
   PXPresenceProps,
@@ -12,9 +17,13 @@ const button = { href: '#input-title', variant: 'link' } satisfies PXButtonProps
 const primitive = { as: 'section', asChild: false } satisfies PXPrimitiveProps
 const portal = { to: 'body', defer: true } satisfies PXPortalProps
 const presence = { present: true, forceMount: false } satisfies PXPresenceProps
+const scope = { trapped: true, loop: true } satisfies PXFocusScopeProps
+const orientation: PXNavOrientation = 'horizontal'
+resolveNavigationIndex('ArrowRight', { currentIndex: 0, count: 3, orientation })
 void primitive
 void portal
 void presence
+void scope
 const entrance = {
   version: 1,
   id: 'dialog',
@@ -38,5 +47,8 @@ const invalidVariant: PXButtonProps = { ...button, variant: 'unknown' }
 // @ts-expect-error PXPresence requires boolean present prop.
 const invalidPresence: PXPresenceProps = { present: 'yes' }
 void invalidPresence
+// @ts-expect-error PXNavOrientation uses declared literal union.
+const invalidOrientation: PXNavOrientation = 'diagonal'
+void invalidOrientation
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

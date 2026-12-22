@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { PXButton, PXDialog, PXInput, PXTable } from '@primaxui/ui'
+import { PXFocusScope, PXRovingFocusGroup } from '@primaxui/ui/focus'
 import { PXPresence, PXPrimitive } from '@primaxui/ui/headless'
 
 const name = ref('')
@@ -11,8 +12,12 @@ const columns = [{ key: 'name', label: 'Nombre' }] as const
 
 <template>
   <PXPrimitive as="main">
-    <PXInput v-model="name" label="Nombre" />
-    <PXButton @click="open = true">Revisar</PXButton>
+    <PXFocusScope>
+      <PXRovingFocusGroup>
+        <PXInput v-model="name" label="Nombre" />
+        <PXButton @click="open = true">Revisar</PXButton>
+      </PXRovingFocusGroup>
+    </PXFocusScope>
     <PXPresence :present="open">
       <template #default="{ complete }">
         <PXDialog

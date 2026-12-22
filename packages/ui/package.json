@@ -20,6 +20,10 @@
       "types": "./dist/headless/index.d.ts",
       "import": "./dist/headless.js"
     },
+    "./focus": {
+      "types": "./dist/focus/index.d.ts",
+      "import": "./dist/focus.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

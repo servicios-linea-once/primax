@@ -5,7 +5,6 @@ import {
   h,
   inject,
   onBeforeUnmount,
-  onMounted,
   provide,
   ref,
   watch,
@@ -81,7 +80,8 @@ export const PXRovingFocusGroup = defineComponent({
     },
   },
   emits: {
-    'update:modelValue': (_value: string | null) => true,
+    'update:modelValue': (value: string | null) =>
+      value === null || typeof value === 'string',
   },
   setup(props, { attrs, emit, slots }) {
     const items = ref<PXRovingItemRecord[]>([])
@@ -200,12 +200,10 @@ export const PXRovingFocusItem = defineComponent({
       return null
     }
 
-    onMounted(() => {
-      group?.register({
-        value: props.value,
-        disabled: props.disabled,
-        getEl,
-      })
+    group?.register({
+      value: props.value,
+      disabled: props.disabled,
+      getEl,
     })
 
     watch(

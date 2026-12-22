@@ -42,8 +42,8 @@ export const PXFocusScope = defineComponent({
     },
   },
   emits: {
-    mountAutoFocus: (_event: CustomEvent) => true,
-    unmountAutoFocus: (_event: CustomEvent) => true,
+    mountAutoFocus: (event: CustomEvent) => event instanceof Event,
+    unmountAutoFocus: (event: CustomEvent) => event instanceof Event,
   },
   setup(props, { attrs, emit, expose, slots }) {
     const containerRef = ref<HTMLElement | null>(null)

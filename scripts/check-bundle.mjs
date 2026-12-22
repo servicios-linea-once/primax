@@ -44,6 +44,12 @@ const entries = [
     3 * 1024,
   ],
   [
+    'UI focus',
+    collectEntryChunks(join(root, 'packages/ui/dist/focus.js')),
+    14 * 1024,
+    5 * 1024,
+  ],
+  [
     'UI CSS',
     [readFileSync(join(root, 'packages/ui/dist/style.css'))],
     16 * 1024,

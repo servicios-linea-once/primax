@@ -3,7 +3,13 @@ import { access, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 
 const publicEntrypoints = {
-  '@primaxui/ui': ['.', './headless', './style.css', './palettes.css'],
+  '@primaxui/ui': [
+    './focus',
+    '.',
+    './headless',
+    './style.css',
+    './palettes.css',
+  ],
   '@primaxui/motion': ['.', './vue'],
   '@primaxui/motion-presets': ['.', './fade', './scale', './profiles'],
 }
@@ -58,6 +64,15 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   for (const name of ['PXPrimitive', 'PXSlot', 'PXPortal', 'PXPresence']) {
     assert.equal(headless[name].name, name)
   }
+  const focus = await import('@primaxui/ui/focus')
+  for (const name of [
+    'PXFocusTrap',
+    'PXFocusScope',
+    'PXRovingFocusGroup',
+    'PXRovingFocusItem',
+  ]) {
+    assert.equal(focus[name].name, name)
+  }
   async function collectCode(fileUrl, seen = new Set()) {
     if (seen.has(fileUrl.href)) return ''
     seen.add(fileUrl.href)
@@ -73,5 +88,9 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   const headlessCode = await collectCode(
     new URL(import.meta.resolve('@primaxui/ui/headless')),
   )
+  const focusCode = await collectCode(
+    new URL(import.meta.resolve('@primaxui/ui/focus')),
+  )
   assert.ok(!headlessCode.includes('.css'))
+  assert.ok(!focusCode.includes('.css'))
 })
