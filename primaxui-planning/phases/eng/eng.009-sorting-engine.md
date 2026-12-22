@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Codex · Rama `feat/data-engines`. Ordenación estable por criterios, con rechazo de comparadores no finitos. Vitest: 5/5 y vue-tsc correcto. Revisión del diff y pruebas de fase realizadas. Siguiente fase: `ENG.010`. El commit de cierre contiene este checkpoint.
+Codex · Rama `feat/data-engines`. Ordenación estable por criterios, con rechazo de comparadores no finitos. Vitest: 6/6, con regresión de filas `undefined` en `0e17e06`. vue-tsc correcto. Revisión del diff y pruebas de fase realizadas. Siguiente fase: `ENG.010`. El commit de cierre contiene este checkpoint.

@@ -92,6 +92,12 @@ const entries = [
     5 * 1024,
   ],
   [
+    'UI data',
+    collectEntryChunks(join(root, 'packages/ui/dist/data.js')),
+    2 * 1024,
+    1024,
+  ],
+  [
     'UI CSS',
     [readFileSync(join(root, 'packages/ui/dist/style.css'))],
     16 * 1024,

@@ -1,6 +1,6 @@
 # Diseño de validación y motores de datos · ENG.006–ENG.010
 
-Estado del diseño: propuesto para revisión. Base: `feat/core` en `9f726bd`. El objetivo es validar entradas y obtener vistas de una colección local que puedan consumir aplicaciones Vue y código SSR.
+Estado del diseño: implementado. Base: `feat/core` en `9f726bd`. El objetivo es validar entradas y obtener vistas de una colección local que puedan consumir aplicaciones Vue y código SSR.
 
 ## Alternativas y alcance
 
@@ -28,4 +28,4 @@ Los módulos de `packages/ui/src/data/` se publicarán en el paquete privado med
 
 ## Evidencia de cierre
 
-Cada fase requiere prueba RED y GREEN, revisión, registro de resultado y commit propio antes de comenzar la siguiente. La integración verifica filtrar → ordenar → paginar, SSR, exportaciones ESM y tipos desde un consumidor de tarball. Se mide el tamaño con el script existente y se conserva el presupuesto de core de 16 KiB raw y 5 KiB gzip. El presupuesto de la nueva entrada debe justificarse con la medición del primer build y quedar registrado al incorporar esa entrada.
+Cada fase requiere prueba RED y GREEN, revisión, registro de resultado y commit propio antes de comenzar la siguiente. La integración verifica filtrar → ordenar → paginar, SSR, exportaciones ESM y tipos desde un consumidor de tarball. Se mide el tamaño con el script existente y se conserva el presupuesto de core de 16 KiB raw y 5 KiB gzip. La entrada de datos tiene un presupuesto de 2 KiB raw y 1 KiB gzip. La medición final fue 1 408 B raw y 671 B gzip.

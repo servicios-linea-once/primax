@@ -2,10 +2,15 @@
 
 ## Verificación de implementación · ENG.006–ENG.010
 
-- **ENG.009 completada.** Ordenación estable por criterios, con rechazo de comparadores no finitos. Vitest: 5/5 y vue-tsc correcto. Siguiente fase: `ENG.010`.
+- **ENG.010 completada.** Paginación y entrada ESM @primaxui/ui/data verificadas. Vitest: 9/9 de fase, 395/395 global. Tarballs y E2E: 30/30 con Chromium del sistema. Ver el relevo para la matriz de plataformas. Siguiente fase: `ENG.011`.
+- **ENG.009 completada.** Ordenación estable por criterios, con rechazo de comparadores no finitos. Vitest: 6/6 y vue-tsc correcto. La revisión independiente detectó el caso de filas `undefined`, corregido con RED → GREEN en `0e17e06`. Siguiente fase: `ENG.010`.
 - **ENG.008 completada.** Filtros puros con combinación AND, cortocircuito y referencias de fila intactas. Vitest: 2/2 y vue-tsc correcto. Siguiente fase: `ENG.009`.
 - **ENG.007 completada.** Índice local con copia superficial y claves tipadas. Vitest: 7/7, incluidas claves duplicadas, inválidas y ausentes. vue-tsc correcto. Siguiente fase: `ENG.008`.
 - **ENG.006 completada.** Standard Schema v1 integrado por @primaxui/ui/core. Vitest: 8/8 (adaptador y formulario), incluida validación tardía tras reset. pnpm typecheck correcto. Siguiente fase: `ENG.007`.
+
+- **Verificación del bloque.** Pasaron build, typecheck, lint, formato, tokens, comprobación de paquete (publint y attw), presupuestos y ambos consumidores del paso de tarballs de CI. Vitest: 395/395. Suite de navegador y exportaciones: 30/30 con Chromium 156 del sistema. El navegador fijado por Playwright quedó bloqueado por la red (403 en cdn.playwright.dev). Windows y macOS siguen pendientes para esta rama.
+- **Presupuesto.** `@primaxui/ui/data` mide 1 408 B raw / 671 B gzip con límites de 2 048 / 1 024 B. Core mide 13 320 B raw / 4 292 B gzip y conserva su límite previo.
+- **Estado al cierre.** 103 fases completadas, 16 en curso y 581 pendientes de 700. Primera fase pendiente tras el bloque: `ENG.011`. Los commits quedan en la rama local `feat/data-engines`.
 
 ## 22 de diciembre · Planificación de ENG.006–ENG.010
 

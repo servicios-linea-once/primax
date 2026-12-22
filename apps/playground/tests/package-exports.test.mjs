@@ -12,6 +12,7 @@ const publicEntrypoints = {
     './interactions',
     './engine',
     './core',
+    './data',
     '.',
     './headless',
     './style.css',
@@ -158,9 +159,35 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
     'createVariantEngine',
     'createSlotVariants',
     'createFormEngine',
+    'standardSchemaFieldRule',
+    'validateStandardSchema',
   ]) {
     assert.equal(typeof core[name], 'function')
   }
+  const { createDataEngine, filterRows, sortRows, paginateRows } =
+    await import('@primaxui/ui/data')
+  const { rows } = createDataEngine(
+    [{ id: 2 }, { id: 0 }, { id: 1 }],
+    (row) => row.id,
+  )
+  const filtered = filterRows(rows, [(row) => row.id > 0])
+  const sorted = sortRows(filtered, [
+    { compare: (a, b) => a.id - b.id, direction: 'asc' },
+  ])
+  assert.deepEqual(paginateRows(sorted, 1, 1).rows, [{ id: 1 }])
+  assert.deepEqual(
+    await core.validateStandardSchema(
+      {
+        '~standard': {
+          version: 1,
+          vendor: 'package-test',
+          validate: (input) => ({ value: Number(input) }),
+        },
+      },
+      '42',
+    ),
+    { ok: true, value: 42 },
+  )
   async function collectCode(fileUrl, seen = new Set()) {
     if (seen.has(fileUrl.href)) return ''
     seen.add(fileUrl.href)

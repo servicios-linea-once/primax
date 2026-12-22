@@ -50,6 +50,13 @@ import type {
   PXPresenceProps,
   PXPrimitiveProps,
 } from '@primaxui/ui/headless'
+import {
+  createDataEngine,
+  filterRows,
+  sortRows,
+  paginateRows,
+  type PXPage,
+} from '@primaxui/ui/data'
 import type { PXButtonProps } from '@primaxui/ui'
 import type { MotionSpec } from '@primaxui/motion'
 import { createMotionPlugin } from '@primaxui/motion/vue'
@@ -192,3 +199,18 @@ const numericResult: Promise<PXSchemaResult<number>> = validateStandardSchema(
   '42',
 )
 void numericResult
+
+const demoRows = [{ id: 1, active: true }]
+const demoData = createDataEngine(demoRows, (row) => row.id)
+const demoFiltered = filterRows(demoData.rows, [(row) => row.active])
+const demoSorted = sortRows(demoFiltered, [
+  { compare: (a, b) => a.id - b.id, direction: 'asc' },
+])
+const demoPage: PXPage<{ id: number; active: boolean }> = paginateRows(
+  demoSorted,
+  1,
+  10,
+)
+void demoPage
+// @ts-expect-error The index preserves numeric key types.
+demoData.getRow('1')
