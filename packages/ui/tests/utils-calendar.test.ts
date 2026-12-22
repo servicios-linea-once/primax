@@ -26,7 +26,11 @@ describe('calendarEngine date helpers', () => {
     expect(daysInMonth(2026, 13)).toBe(0)
 
     expect(parseIsoDate('2026-02-29')).toBeNull()
-    expect(parseIsoDate('2024-02-29')).toEqual({ year: 2024, month: 2, day: 29 })
+    expect(parseIsoDate('2024-02-29')).toEqual({
+      year: 2024,
+      month: 2,
+      day: 29,
+    })
     expect(parseIsoDate('2026-2-5')).toBeNull()
     expect(parseIsoDate('not-a-date')).toBeNull()
     expect(formatIsoDate({ year: 2026, month: 3, day: 7 })).toBe('2026-03-07')

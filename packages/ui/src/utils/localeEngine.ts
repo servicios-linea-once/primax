@@ -56,7 +56,8 @@ export function createLocaleEngine(
   function registerMessages(rawLocale: string, dict: PXLocaleDictionary) {
     const code = rawLocale.trim()
     if (!code || isUnsafeKey(code)) return
-    const existing = catalogs.get(code) ?? (Object.create(null) as PXLocaleDictionary)
+    const existing =
+      catalogs.get(code) ?? (Object.create(null) as PXLocaleDictionary)
     const next = safeDict(dict)
     for (const key of Object.keys(next)) {
       existing[key] = next[key]!

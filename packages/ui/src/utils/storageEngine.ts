@@ -91,7 +91,7 @@ export function createStorageEngine(
 
   function readEnvelope<T>(key: string): StoredEnvelope<T> | null {
     const rawKey = fullKey(key)
-    let raw: string | null = null
+    let raw: string | null
     try {
       raw = adapter.getItem(rawKey)
     } catch {

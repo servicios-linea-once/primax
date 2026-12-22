@@ -13,6 +13,7 @@ const publicEntrypoints = {
     './engine',
     './core',
     './data',
+    './utils',
     '.',
     './headless',
     './style.css',
@@ -265,6 +266,38 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   assert.ok(
     !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|useGestures|useVirtualList|createLayerManager|ariaHideOutside|reducedMotion|customization|tailwind-variants/.test(
       coreCode,
+    ),
+  )
+  const utils = await import('@primaxui/ui/utils')
+  for (const name of [
+    'createSelectionEngine',
+    'isLeapYear',
+    'daysInMonth',
+    'isValidCalendarDate',
+    'formatIsoDate',
+    'parseIsoDate',
+    'compareCalendarDates',
+    'addDays',
+    'addMonths',
+    'isDateInBounds',
+    'buildMonthGrid',
+    'createLocaleEngine',
+    'resolvePassThrough',
+    'mergePassThrough',
+    'resolvePassThroughSlots',
+    'createMemoryStorage',
+    'getBrowserStorage',
+    'createStorageEngine',
+  ]) {
+    assert.equal(typeof utils[name], 'function')
+  }
+  const utilsCode = await collectCode(
+    new URL(import.meta.resolve('@primaxui/ui/utils')),
+  )
+  assert.ok(!utilsCode.includes('.css'))
+  assert.ok(
+    !/from ['"]vue['"]|headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|useGestures|useVirtualList|createLayerManager|ariaHideOutside|createPrimaxConfig|createDataEngine|reducedMotion|customization|tailwind-variants/.test(
+      utilsCode,
     ),
   )
 })

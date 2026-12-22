@@ -56,6 +56,10 @@
       "types": "./dist/data/index.d.ts",
       "import": "./dist/data.js"
     },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

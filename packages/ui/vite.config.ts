@@ -18,6 +18,7 @@ export default defineConfig({
         engine: 'src/engine/index.ts',
         core: 'src/core/index.ts',
         data: 'src/data/index.ts',
+        utils: 'src/utils/index.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

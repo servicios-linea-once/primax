@@ -47,7 +47,12 @@ export function daysInMonth(year: number, month: number): number {
 
 export function isValidCalendarDate(date: PXCalendarDate): boolean {
   const maxDay = daysInMonth(date.year, date.month)
-  return maxDay > 0 && Number.isInteger(date.day) && date.day >= 1 && date.day <= maxDay
+  return (
+    maxDay > 0 &&
+    Number.isInteger(date.day) &&
+    date.day >= 1 &&
+    date.day <= maxDay
+  )
 }
 
 export function formatIsoDate(date: PXCalendarDate): string {
@@ -93,7 +98,7 @@ export function addMonths(
 ): PXCalendarDate {
   const total = date.year * 12 + (date.month - 1) + amount
   const year = Math.floor(total / 12)
-  const month = (total - year * 12) + 1
+  const month = total - year * 12 + 1
   const day = Math.min(date.day, daysInMonth(year, month))
   return { year, month, day }
 }
@@ -108,7 +113,9 @@ export function isDateInBounds(
   return true
 }
 
-export function buildMonthGrid(options: PXCalendarGridOptions): PXCalendarDay[] {
+export function buildMonthGrid(
+  options: PXCalendarGridOptions,
+): PXCalendarDay[] {
   const weekStartsOn = options.weekStartsOn ?? 1
   const firstOfMonth: PXCalendarDate = {
     year: options.year,
@@ -157,9 +164,9 @@ export function buildMonthGrid(options: PXCalendarGridOptions): PXCalendarDay[] 
       isSelected: selectedSet.has(iso),
       isInRange: Boolean(
         rangeStart &&
-          rangeEnd &&
-          compareCalendarDates(date, rangeStart) >= 0 &&
-          compareCalendarDates(date, rangeEnd) <= 0,
+        rangeEnd &&
+        compareCalendarDates(date, rangeStart) >= 0 &&
+        compareCalendarDates(date, rangeEnd) <= 0,
       ),
     })
   }

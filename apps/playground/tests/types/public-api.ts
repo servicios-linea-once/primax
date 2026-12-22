@@ -57,6 +57,12 @@ import {
   paginateRows,
   type PXPage,
 } from '@primaxui/ui/data'
+import {
+  createSelectionEngine,
+  parseIsoDate,
+  type PXCalendarDate,
+  type PXEngineSelectionMode,
+} from '@primaxui/ui/utils'
 import type { PXButtonProps } from '@primaxui/ui'
 import type { MotionSpec } from '@primaxui/motion'
 import { createMotionPlugin } from '@primaxui/motion/vue'
@@ -214,3 +220,14 @@ const demoPage: PXPage<{ id: number; active: boolean }> = paginateRows(
 void demoPage
 // @ts-expect-error The index preserves numeric key types.
 demoData.getRow('1')
+
+const selMode: PXEngineSelectionMode = 'multiple'
+const selEngine = createSelectionEngine<number>({ mode: selMode })
+selEngine.select(1)
+// @ts-expect-error PXEngineSelectionMode uses declared literal union.
+const invalidSelMode: PXEngineSelectionMode = 'range'
+void invalidSelMode
+const calDate: PXCalendarDate | null = parseIsoDate('2026-12-22')
+void calDate
+// @ts-expect-error Numeric selection engine rejects string keys.
+selEngine.select('1')
