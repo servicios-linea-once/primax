@@ -1,6 +1,6 @@
 # HEAD.016 — Selection
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.015
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.015
 
 ## Objetivo y alcance
 Definir, implementar y verificar Selection.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/state · commits be355c9, db47b03, 7b29e20 · archivos: packages/ui/src/state/selection.ts, packages/ui/tests/state-selection.test.ts, packages/ui/tests/state-ssr.test.ts · pruebas: 7/7 state-selection + Node SSR + suite 246/246 + pkg:check 🟢 + tarball OK · revisión automatizada resuelta en 7b29e20 (recorte de rawState en cambio dinámico multiple → single no controlado) · slm no presente en Linux remoto · siguiente: HEAD.017 (cerrada en lote) → HEAD.020+.

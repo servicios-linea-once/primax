@@ -1,6 +1,6 @@
 # HEAD.017 — Form control
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.016
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.016
 
 ## Objetivo y alcance
 Definir, implementar y verificar Form control.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/state · commits 80742af, db47b03, 7b29e20 · archivos: packages/ui/src/state/formControl.ts, packages/ui/tests/state-form-control.test.ts, packages/ui/tests/state-ssr.test.ts · pruebas: 3/3 state-form-control (incl. plantilla compilada) + Node SSR + suite 246/246 + pkg:check 🟢 + tarball OK · revisión automatizada resuelta en 7b29e20 (snapshot desempaquetado PXFormControlSnapshot + SlotsType) · slm no presente en Linux remoto · siguiente: HEAD.018 (cerrada en lote) → HEAD.020+.

@@ -1,6 +1,6 @@
 # HEAD.015 — Collection
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.014
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.014
 
 ## Objetivo y alcance
 Definir, implementar y verificar Collection.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/state · commits 9c8486c, db47b03, 7b29e20 · archivos: packages/ui/src/state/collection.ts, packages/ui/tests/state-collection.test.ts, packages/ui/tests/state-ssr.test.ts · pruebas: 6/6 state-collection + Node SSR + suite 246/246 + pkg:check 🟢 (11 entrypoints) + tarball OK · revisión automatizada resuelta en 7b29e20 (props.id reactivo, setRef post-mount, índice por id único, partición determinista rootOrder / Shadow DOM) · slm no presente en Linux remoto · siguiente: HEAD.016 (cerrada en lote) → HEAD.020+.

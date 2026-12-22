@@ -1,6 +1,6 @@
 # HEAD.019 — Controllable state
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.018
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.018
 
 ## Objetivo y alcance
 Definir, implementar y verificar Controllable state.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/state · commits 856fe02, db47b03, 7b29e20 · archivos: packages/ui/src/state/controllableState.ts, packages/ui/tests/state-controllable.test.ts, packages/ui/tests/state-ssr.test.ts · pruebas: 4/4 state-controllable + Node SSR + suite 246/246 + pkg:check 🟢 + tarball OK · revisión automatizada sin hallazgos bloqueantes · slm no presente en Linux remoto · siguiente: HEAD.020+.
