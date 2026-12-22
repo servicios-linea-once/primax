@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createSSRApp, h, inject, nextTick } from 'vue'
+import { createApp, createSSRApp, h, inject, nextTick } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import { expect, test, vi } from 'vitest'
 import { createMotionPlugin, motionKey } from '../src/vue.js'
@@ -86,4 +86,97 @@ test('neither the OS nor the application can override the other reduction reques
   const handle = service.run(el, 'fade', true, done)
   expect(done).toHaveBeenCalledTimes(2)
   handle.cancel()
+})
+
+test('default systemPreference observes matchMedia changes and removes listener on unmount', () => {
+  const original = window.matchMedia
+  let listener: (() => void) | undefined
+  const removeEventListener = vi.fn()
+  const media = {
+    matches: false,
+    addEventListener: vi.fn((_event: string, cb: () => void) => {
+      listener = cb
+    }),
+    removeEventListener,
+  }
+  window.matchMedia = vi.fn(() => media as unknown as MediaQueryList)
+  try {
+    const done = vi.fn()
+    const host = document.createElement('div')
+    const app = createApp({ render: () => h('div') })
+    app.use(createMotionPlugin({ fade: frames, scale: frames }))
+    app.mount(host)
+    const service = app.runWithContext(() => inject(motionKey)!)
+    const el = document.createElement('div')
+    service.run(el, 'fade', true, done)
+    expect(done).not.toHaveBeenCalled()
+    media.matches = true
+    listener?.()
+    expect(done).toHaveBeenCalledOnce()
+    app.unmount()
+    expect(removeEventListener).toHaveBeenCalledWith('change', listener)
+  } finally {
+    window.matchMedia = original
+  }
+})
+
+test('default systemPreference handles environments without matchMedia', () => {
+  const original = window.matchMedia
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    value: undefined,
+  })
+  try {
+    const host = document.createElement('div')
+    const app = createApp({ render: () => h('div') })
+    app.use(createMotionPlugin({ fade: frames, scale: frames }))
+    app.mount(host)
+    const service = app.runWithContext(() => inject(motionKey)!)
+    expect(service).toBeDefined()
+    app.unmount()
+  } finally {
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: original,
+    })
+  }
+})
+
+test('dialog effect merges fade and scale keyframes and motionHooks drives enter/leave/cancel', async () => {
+  const { motionHooks } = await import('../src/vue.js')
+  const fade = (enter: boolean) =>
+    enter ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }]
+  const scale = (enter: boolean) =>
+    enter
+      ? [{ transform: 'scale(0.98)' }, { transform: 'scale(1)' }]
+      : [{ transform: 'scale(1)' }, { transform: 'scale(0.98)' }]
+  const host = document.createElement('div')
+  const app = createApp({ render: () => h('div') })
+  app.use(
+    createMotionPlugin({
+      fade,
+      scale,
+      observeReduced: () => () => {},
+    }),
+  )
+  app.mount(host)
+  const service = app.runWithContext(() => inject(motionKey)!)
+  const hooks = motionHooks(service, 'dialog')
+  const el = document.createElement('div')
+  const doneEnter = vi.fn()
+  const doneLeave = vi.fn()
+  hooks.onEnter(el, doneEnter)
+  expect(el.style.opacity).toBe('1')
+  expect(el.style.transform).toBe('scale(1)')
+  hooks.onEnterCancelled(el)
+  expect(doneEnter).toHaveBeenCalledOnce()
+  hooks.onLeave(el, doneLeave)
+  expect(el.style.opacity).toBe('0')
+  expect(el.style.transform).toBe('scale(0.98)')
+  hooks.onLeaveCancelled(el)
+  expect(doneLeave).toHaveBeenCalledOnce()
+  const doneUnmount = vi.fn()
+  service.run(el, 'scale', true, doneUnmount)
+  app.unmount()
+  expect(doneUnmount).toHaveBeenCalledOnce()
 })

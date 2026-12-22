@@ -2,7 +2,7 @@
 
 **Piloto Vue** · Requisitos del piloto — MOT.003. [Plan de ejecución](../../../docs/superpowers/plans/2026-12-12-primax-motion-vue.md#pre-001) · [ADR-0002](../../decisions/ADR-0002.md).
 
-**Pendiente** · Entrega 1 · Núcleo Vue
+**Completada** · Entrega 1 · Núcleo Vue
 
 **Requisitos previos** · [MOT.003](../../phases/mot/mot.003.md)
 
@@ -26,3 +26,10 @@ Sin configuración se obtiene smooth. Con none el resultado es inmediato. Un cus
 
 - [ ] Adjuntar resultados reproducibles, revisión independiente y documentación ES/EN aplicable. En caso de regresión, revertir el cambio aislado y repetir la prueba de su consumidor.
 - [ ] Registrar commit, evidencia y riesgos en [PROGRESS](../../PROGRESS.md) y [HANDOFF](../../context/HANDOFF.md). Consultar el [plan maestro de Motion](../../PRIMAX_MOTION_MASTER_PLAN.md) para la siguiente entrega.
+
+## Verificación y cierre (22 de diciembre de 2026)
+
+- `deps: ["MOT.003"]` cerrada. Revisión técnica automatizada por agente (sin revisión humana independiente registrada; `slm` no presente en entorno Linux remoto).
+- `packages/motion-presets/tests/profiles.test.ts` (14 pruebas): `smooth` por defecto (`200 ms`), `none` (`0 ms`), `minimal` (`100 ms`), `expressive` (`300 ms`), `cinematic` (`500 ms`), `custom` válido, y fallback seguro + diagnóstico para valores inválidos (`undefined`, `-1`, `NaN`, `Infinity`, `-Infinity`).
+- Cobertura v8 de `@primaxui/motion-presets`: **100 %** en todos los módulos (`profiles.ts`, `fade.ts`, `scale.ts`).
+

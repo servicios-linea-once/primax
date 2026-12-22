@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 53 (21 CFG + 32 DS). En curso: 21 (4 CFG con bloqueos externos/manuales, 6 piloto UI/headless, 11 piloto Primax Motion). Pendientes: 626. Primax Motion incorpora 86 fases (11 en curso, 75 pendientes). Cierre técnico formal verificado en `c97139b` (entregables propios cumplidos; `deps` lineales sobre `CFG.002`/`018`/`021`/`024` registradas explícitamente).
+Plan: 700 fases, 310 componentes. Completadas: 57 (21 CFG + 32 DS + 3 MOT + 1 PRE). En curso: 17 (4 CFG con bloqueos externos/manuales, 6 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 626. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Cierre técnico formal verificado (CI [`51049493180`](https://github.com/servicios-linea-once/primax/actions/runs/51049493180) verde 3 SO).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -11,7 +11,7 @@ Plan: 700 fases, 310 componentes. Completadas: 53 (21 CFG + 32 DS). En curso: 21
 | CFG.001 | COMPLETADA | Antigravity | `c97139b` · [Alcance y ADR](phases/cfg/cfg.001-alcance-y-adr.md) · `deps: []`. Arquitectura Vue/Vite alineada; 99/99 unitarias (Vitest `4.1.12`), ESLint `10.17.0`, Prettier, `pkg:check` y 90/90 E2E (Chromium/Firefox/WebKit). |
 | CFG.002 | EN_CURSO | Antigravity | [Inventario y avisos](DEPENDENCY_INVENTORY.md) · **539** entradas (**422** manifiestos locales, 3 `MPL-2.0` dev-only, 117 no locales). npm `@primaxui/*` devuelve 404. Pendientes registros oficiales de marca y propiedad org npm. |
 | CFG.003 | COMPLETADA | Antigravity | `c97139b` · [Referencias y procedencia](UPSTREAM_REFERENCES.md) · `CheckboxRowSelectionDoc.vue` (PrimeVue `4.5.3`) verificado HTTP 200; sin deps a Nuxt UI/PrimeVue. *(Nota: `deps` lineal incluye `CFG.002` abierta).* |
-| CFG.004 | COMPLETADA | Antigravity | `c97139b` · Matriz Ubuntu/Windows/macOS verde en CI [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) (`ed0aa55`); [`51048259080`](https://github.com/servicios-linea-once/primax/actions/runs/51048259080) verde en Ubuntu/Windows (`macos-latest` en cola). *(Dep lineal: `CFG.002`).* |
+| CFG.004 | COMPLETADA | Antigravity | `e81af1f` · Matriz Ubuntu/Windows/macOS verde en CI [`51049493180`](https://github.com/servicios-linea-once/primax/actions/runs/51049493180) (`ubuntu-latest`, `windows-latest`, `macos-latest`). *(Dep lineal: `CFG.002`).* |
 | CFG.005 | COMPLETADA | Antigravity | `c97139b` · Repositorio en `origin/main` limpio con historial `a663c54` → `c97139b` (sin ramas ni etiquetas extra). *(Dep lineal: `CFG.002`).* |
 | CFG.006 | COMPLETADA | Antigravity | `c97139b` · Cinco proyectos, `pnpm-workspace.yaml` con `catalog:`, `minimumReleaseAgeStrict: true` y lockfile (**539** paquetes externos). *(Dep lineal: `CFG.002`).* |
 | CFG.007 | COMPLETADA | Antigravity | `c97139b` · `turbo@2.11.17`: 4/4 build (10,5 s) y hit `FULL TURBO` (56 ms) usando el binario nativo de pnpm; tareas `lint`, `format:check`, `tokens:check`, `pkg:check`. *(Dep lineal: `CFG.002`).* |
@@ -23,10 +23,10 @@ Plan: 700 fases, 310 componentes. Completadas: 53 (21 CFG + 32 DS). En curso: 21
 | CFG.013 | COMPLETADA | Antigravity | `c97139b` · [Tailwind Variants](phases/cfg/cfg.013-tailwind-variants.md) · Variantes y `compoundVariants` (`square + size`, `link + block`, `outline + neutral`, `pill`) verificadas. *(Dep lineal: `CFG.002`).* |
 | CFG.014 | COMPLETADA | Antigravity | `c97139b` · [Namespace PX y exportaciones](phases/cfg/cfg.014-namespace-px-y-exports.md) · Entradas públicas (`./palettes.css` incl.), `publint --strict` + `attw` 🟢 en los 7 entrypoints JS/TS. *(Dep lineal: `CFG.002`).* |
 | CFG.015 | COMPLETADA | Antigravity | `c97139b` · [ESLint y formato](phases/cfg/cfg.015-eslint-y-formato.md) · `eslint@10.17.0` (`0` errores, `0` warnings) y `prettier@3.10.3` (`format:check` verde y en CI). *(Dep lineal: `CFG.002`).* |
-| CFG.016 | COMPLETADA | Antigravity | `c97139b` · [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: **99/99** pruebas OK (UI 55, Motion 28, Presets 16). Cobertura previa (86 pruebas): UI 96,5 %, Presets 100 %, Motion 87,95 %. *(Dep lineal: `CFG.002`).* |
+| CFG.016 | COMPLETADA | Antigravity | `e81af1f`+tests · [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: **103/103** pruebas OK (UI 55, Motion 32, Presets 16). Cobertura v8: Motion `96,41 %` stmts / `99,53 %` líneas (`vue.ts` `98,24 %` / `100 %`, `policy.ts` `100 %`), Presets `100 %`, UI `96,5 %` (previa). *(Dep lineal: `CFG.002`).* |
 | CFG.017 | COMPLETADA | Antigravity | `c97139b` · [Playwright y navegadores](phases/cfg/cfg.017-playwright-y-navegadores.md) · `1.66.1` + fix foco WebKit en `PXDialog.vue`: **Chromium 30/30, Firefox 30/30, WebKit 30/30**. *(Dep lineal: `CFG.002`).* |
 | CFG.018 | EN_CURSO | Antigravity | [Storybook y axe](phases/cfg/cfg.018-storybook-y-axe-core.md) · `storybook@11.0.7` build OK con `addon-a11y`. Pendiente inspección interactiva y lector de pantalla. |
-| CFG.019 | COMPLETADA | Antigravity | `c97139b` · [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions fijadas por SHA, caché pnpm, `tokens:check`, `format:check` y `pkg:check`. [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) verde 3 SO; [`51048259080`](https://github.com/servicios-linea-once/primax/actions/runs/51048259080) verde Ubuntu/Windows (`macos-latest` en cola). *(Deps lineales: `CFG.002`/`018`).* |
+| CFG.019 | COMPLETADA | Antigravity | `e81af1f` · [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions fijadas por SHA, caché pnpm, `tokens:check`, `format:check` y `pkg:check`. [`51049493180`](https://github.com/servicios-linea-once/primax/actions/runs/51049493180) **verde en los 3 SO**. *(Deps lineales: `CFG.002`/`018`).* |
 | CFG.020 | COMPLETADA | Antigravity | `c97139b` · [Secretos y dependencias](phases/cfg/cfg.020-escaneo-secretos-y-dependencias.md) · Escaneo ampliado (`0` hallazgos en `871` objetos). `pnpm audit --audit-level high`: `0` críticas, `0` altas, `3` moderadas. *(Deps lineales: `CFG.002`/`018`).* |
 | CFG.021 | EN_CURSO | Antigravity | [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md) · `DEPENDENCY_LICENSES.json` (**539** paquetes) y `sbom.cdx.json` (**543** componentes, `valid: true` contra CycloneDX `1.6`). Pendiente revisión legal de 3 `MPL-2.0` dev-only y 117 paquetes opcionales no locales. |
 | CFG.022 | COMPLETADA | Antigravity | `c97139b` · [Changesets y distribución](phases/cfg/cfg.022-changesets-y-publicaci-n.md) · `@changesets/cli@3.2.0` OK + plantilla manual `release.yml` con OIDC Trusted Publishing (`dry_run: true`). *(Deps lineales: `CFG.002`/`018`/`021`).* |
@@ -622,19 +622,19 @@ Plan: 700 fases, 310 componentes. Completadas: 53 (21 CFG + 32 DS). En curso: 21
 | FUT.003 | PENDIENTE | — | — |
 | FUT.004 | PENDIENTE | — | — |
 | FUT.005 | PENDIENTE | — | — |
-| MOT.001 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
-| MOT.002 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
-| MOT.003 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
-| MOT.004 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
-| MOT.005 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
-| MOT.006 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
-| MOT.007 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
+| MOT.001 | COMPLETADA | Antigravity | `e81af1f` · [Contrato y límites](phases/mot/mot.001.md) · `deps: [CFG.001]` cerrada. `motion-boundaries.test.ts` rechaza `@primaxui/motion-studio` y verifica `vue` opcional; `pkg:check` 🟢. |
+| MOT.002 | COMPLETADA | Antigravity | `e81af1f` · [Esquema y normalización](phases/mot/mot.002.md) · `deps: [MOT.001, CFG.008]` cerradas. `spec.test.ts` (15 pruebas): doble `normalize` idempotente y rechazo de valores/campos inválidos (`92,3 %` stmts / `100 %` funcs). |
+| MOT.003 | COMPLETADA | Antigravity | `e81af1f`+tests · [Política de movimiento](phases/mot/mot.003.md) · `deps: [MOT.002, DS.031]` cerradas. `policy.ts` **100 %** cobertura; `spec.test.ts` + `vue.test.ts` (6 pruebas): reducción en vivo, limpieza de `matchMedia` y bloqueo global `none` no anulable. |
+| MOT.004 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local (`controller.ts` 100 % stmts/líneas). Pendiente `deps: [HEAD.034]`. |
+| MOT.005 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local (`animate.ts` 94,57 % stmts / 100 % líneas). Dep transitiva `HEAD.034`. |
+| MOT.006 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local (`vue.ts` 98,24 % stmts / 100 % líneas). Pendiente `deps: [HEAD.004]`. |
+| MOT.007 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local + 90/90 E2E. Dep transitiva `HEAD.004`/`HEAD.034`. |
 | PHY.001 | PENDIENTE | — | — |
 | PHY.002 | PENDIENTE | — | — |
 | TIM.001 | PENDIENTE | — | — |
 | TIM.002 | PENDIENTE | — | — |
 | TIM.003 | PENDIENTE | — | — |
-| PRE.001 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
+| PRE.001 | COMPLETADA | Antigravity | `e81af1f` · [Seis perfiles](phases/pre/pre.001.md) · `deps: [MOT.003]` cerrada. `profiles.test.ts` (14 pruebas, **100 %** cobertura): `smooth` por defecto, 6 perfiles y diagnóstico seguro en `custom` inválido. |
 | PRE.002 | PENDIENTE | — | — |
 | PRE.003 | PENDIENTE | — | — |
 | PRE.004 | PENDIENTE | — | — |

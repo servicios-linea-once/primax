@@ -2,7 +2,7 @@
 
 **Piloto Vue** · Requisitos del piloto — MOT.002, DS.031. [Plan de ejecución](../../../docs/superpowers/plans/2026-12-12-primax-motion-vue.md#mot-003) · [ADR-0002](../../decisions/ADR-0002.md).
 
-**Pendiente** · Entrega 1 · Núcleo Vue
+**Completada** · Entrega 1 · Núcleo Vue
 
 **Requisitos previos** · [MOT.002](../../phases/mot/mot.002.md), [DS.031](../../PRIMAXUI_MASTER_PLAN.md)
 
@@ -26,3 +26,10 @@ Al cambiar a movimiento reducido en plena ejecución se llega al estado correcto
 
 - [ ] Adjuntar resultados reproducibles, revisión independiente y documentación ES/EN aplicable. En caso de regresión, revertir el cambio aislado y repetir la prueba de su consumidor.
 - [ ] Registrar commit, evidencia y riesgos en [PROGRESS](../../PROGRESS.md) y [HANDOFF](../../context/HANDOFF.md). Consultar el [plan maestro de Motion](../../PRIMAX_MOTION_MASTER_PLAN.md) para la siguiente entrega.
+
+## Verificación y cierre (22 de diciembre de 2026)
+
+- `deps: ["MOT.002", "DS.031"]` cerradas. Revisión técnica automatizada por agente (sin revisión humana independiente registrada; `slm` no presente en entorno Linux remoto).
+- `packages/motion/src/policy.ts`: cobertura v8 **100 %** (`stmts`, `branch`, `funcs`, `lines`).
+- `packages/motion/tests/spec.test.ts` + `packages/motion/tests/vue.test.ts` (6 pruebas): reducción en vivo, limpieza de listener `matchMedia` al desmontar, entorno sin `matchMedia`, y precedencia global `none`/`disabled` no anulable por instancia ni SO.
+

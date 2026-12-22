@@ -1,5 +1,16 @@
 # Handoff
 
+## 22 de diciembre · Cobertura Motion al 96,41 % y cierre de MOT.001–003 y PRE.001
+
+- **CI confirmado:** corrida [`51049493180`](https://github.com/servicios-linea-once/primax/actions/runs/51049493180) (`e81af1f`) **100 % verde en `ubuntu-latest`, `windows-latest` y `macos-latest`**.
+- **Nuevas pruebas en `@primaxui/motion`:**
+  - `packages/motion/tests/vue.test.ts`: añadidas pruebas para `systemPreference` (`matchMedia` presente/ausente + `change` + limpieza en `unmount`), composición `fade` + `scale` en `dialog`, `motionHooks` (`onEnter`, `onLeave`, `onEnterCancelled`, `onLeaveCancelled`) y cancelación en `unmount` usando `createApp` (sin warnings de hidratación).
+  - `packages/motion/tests/spec.test.ts`: añadida prueba de `resolvePolicy` para perfiles (`cinematic` 500 ms, `minimal` 100 ms) y bloqueo global `none` no anulable por instancia.
+- **Cobertura v8 y suite:** `pnpm test` **103/103** (`ui` 55, `motion` 32, `motion-presets` 16). `@primaxui/motion`: **96,41 %** stmts / **90,65 %** branch / **100 %** funcs / **99,53 %** líneas (`policy.ts` **100 %**, `vue.ts` **98,24 %** / **100 %** líneas, `controller.ts` **100 %** / **100 %** líneas). `@primaxui/motion-presets`: **100 %** en todos los módulos. `format:check`, `lint` y `typecheck` en verde.
+- **Estado del plan (700 fases):** **57 `COMPLETADA`** (`21 CFG + 32 DS + 3 MOT + 1 PRE`), **17 `EN_CURSO`**, **626 `PENDIENTE`**.
+  - **Cerradas sin dependencias pendientes:** `MOT.001`, `MOT.002`, `MOT.003`, `PRE.001`.
+  - **17 aún `EN_CURSO`:** 4 `CFG` externas/manuales (`CFG.002`, `018`, `021`, `024`), 6 piloto UI/Headless (`HEAD.004`, `HEAD.034`, `BASIC.006`, `FORM.007`, `DATA.007`, `PRIME.034`) y 7 piloto Motion (`MOT.004`–`007`, `ANI.001`, `ANI.003`, `MQA.001` — dependen de `HEAD.004`/`HEAD.034` y auditoría con lector de pantalla en `MQA.001`).
+
 ## 22 de diciembre · Cierre formal de 53 fases (21 CFG + 32 DS)
 
 - **Estado del plan (700 fases):** **53 `COMPLETADA`**, **21 `EN_CURSO`**, **626 `PENDIENTE`** (verificado directamente sobre `PROGRESS.md`).

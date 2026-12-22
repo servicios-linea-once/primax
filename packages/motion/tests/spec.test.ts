@@ -47,3 +47,25 @@ test('global and OS overrides win over instance settings', () => {
       .durationMs,
   ).toBe(100)
 })
+
+test('resolvePolicy applies profile durations and prevents overriding global none', () => {
+  expect(resolvePolicy([{ profile: 'cinematic' }], false)).toMatchObject({
+    profile: 'cinematic',
+    durationMs: 500,
+    disabled: false,
+  })
+  expect(
+    resolvePolicy([{ profile: 'smooth' }, { profile: 'minimal' }], false),
+  ).toMatchObject({
+    profile: 'minimal',
+    durationMs: 100,
+    disabled: false,
+  })
+  expect(
+    resolvePolicy([{ profile: 'none' }, { profile: 'expressive' }], false),
+  ).toMatchObject({
+    profile: 'expressive',
+    durationMs: 0,
+    disabled: true,
+  })
+})
