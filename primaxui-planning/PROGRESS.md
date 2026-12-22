@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 93 (21 CFG + 32 DS + 36 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 591. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/engine` (`69293ea`).
+Plan: 700 fases, 310 componentes. Completadas: 98 (21 CFG + 32 DS + 36 HEAD + 5 ENG + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 586. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/core` (`eed0f37`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -102,11 +102,11 @@ Plan: 700 fases, 310 componentes. Completadas: 93 (21 CFG + 32 DS + 36 HEAD + 3 
 | HEAD.035 | COMPLETADA | Antigravity | `1a19646`+`69293ea` (`feat/engine`) · [Layer management](phases/head/head.035-layer-management.md) · `deps: [HEAD.034 EN_CURSO]`. `engine-layers.test.ts` (6/6) + `engine-ssr.test.ts` (2/2). `createLayerManager`, `providePXLayerManager`/`usePXLayerManager`, `useLayer` (niveles semánticos, prevención de ciclos, reparentado, re-registro tras `clear()`/`unregister()` externo y guard SSR sin mutar singleton). |
 | HEAD.036 | COMPLETADA | Antigravity | `e9c773b`+`69293ea` (`feat/engine`) · [Z-index](phases/head/head.036-z-index.md) · `deps: [HEAD.035]` cerrada. `engine-z-index.test.ts` (3/3) + `engine-ssr.test.ts`. `DEFAULT_Z_INDEX_BASE`, `createZIndexManager` (8 escalas, `bringToFront`, compactación, `findCollisions` y `Object.hasOwn`). |
 | HEAD.037 | COMPLETADA | Antigravity | `ded7aed`+`69293ea` (`feat/engine`) · [Accessibility engine](phases/head/head.037-accessibility-engine.md) · `deps: [HEAD.036]` cerrada. `engine-a11y.test.ts` (7/7) + `engine-ssr.test.ts`. `ariaHideOutside` ref-counted (live regions anidadas y `root` no-op), `resolveAccessibleName` (sin fuga `<option>`), `checkA11yBasics` (`ShadowRoot`/desconectado) y `createA11yEngine`/`useA11yEngine`. |
-| ENG.001 | PENDIENTE | — | — |
-| ENG.002 | PENDIENTE | — | — |
-| ENG.003 | PENDIENTE | — | — |
-| ENG.004 | PENDIENTE | — | — |
-| ENG.005 | PENDIENTE | — | — |
+| ENG.001 | COMPLETADA | Antigravity | `573be97`+`eed0f37` (`feat/core`) · [Core](phases/eng/eng.001-core.md) · `deps: [HEAD.037]` cerrada. `core-config.test.ts` (4/4) + `core-ssr.test.ts`. `createPrimaxConfig`, `providePrimaxConfig`/`usePrimaxConfig`, `deepMerge` (clonado y bloqueo prototipo en objetos nuevos), `isPlainObject`, `isUnsafeKey`, `cx`. |
+| ENG.002 | COMPLETADA | Antigravity | `08f1d50`+`eed0f37` (`feat/core`) · [Theme engine](phases/eng/eng.002-theme-engine.md) · `deps: [ENG.001]` cerrada. `core-theme.test.ts` (2/2) + `core-ssr.test.ts`. `createThemeEngine`/`useThemeEngine` (`light`/`dark`/`system` vía `matchMedia` con limpieza en `stop()`, `contrast`, `density`, `syncClasses`, `toggleMode`). |
+| ENG.003 | COMPLETADA | Antigravity | `573be97`+`eed0f37` (`feat/core`) · [Token engine](phases/eng/eng.003-token-engine.md) · `deps: [ENG.002]` cerrada. `core-tokens.test.ts` (4/4) + `core-ssr.test.ts`. `createTokenEngine` (trim de segmentos en `hasSafePath`/`resolve`, memo/cap DAG diamante, sanitización CSS en `toCssVars`/`toCssBlock`). |
+| ENG.004 | COMPLETADA | Antigravity | `185fd78`+`eed0f37` (`feat/core`) · [Variant engine](phases/eng/eng.004-variant-engine.md) · `deps: [ENG.003]` cerrada. `core-variants.test.ts` (2/2) + `core-ssr.test.ts`. `createVariantEngine` y `createSlotVariants` (`Object.create(null)`, `Object.hasOwn`, booleanos `false` explícitos, `null` rechazado en `matchesCondition`). |
+| ENG.005 | COMPLETADA | Antigravity | `dcb9420`+`eed0f37` (`feat/core`) · [Form engine](phases/eng/eng.005-form-engine.md) · `deps: [ENG.004]` cerrada. `core-form.test.ts` (3/3) + `core-ssr.test.ts`. `createFormEngine` (clonado/igualdad `Date`, abort en `reset()` mid-`validate`/`handleSubmit`, `activeSubmits` y guard `fieldGen`). |
 | ENG.006 | PENDIENTE | — | — |
 | ENG.007 | PENDIENTE | — | — |
 | ENG.008 | PENDIENTE | — | — |

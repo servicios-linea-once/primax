@@ -1,6 +1,6 @@
 # ENG.002 — Theme engine
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ENG.001
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ENG.001
 
 ## Objetivo y alcance
 Definir, implementar y verificar Theme engine.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/core · commits 08f1d50, e6b81cc, eed0f37 · archivos: packages/ui/src/core/themeEngine.ts, packages/ui/tests/core-theme.test.ts, packages/ui/tests/core-ssr.test.ts · pruebas: 2/2 core-theme + 1/1 Node SSR + suite 366/366 + pkg:check 🟢 (16 entrypoints) + check:bundle UI core 12 608/16 384 B (gzip 4 018/5 120 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en e6b81cc) · sin hallazgos críticos/importantes en themeEngine · slm no presente en Linux remoto · siguiente: ENG.003 (mismo bloque; luego ENG.006–010).

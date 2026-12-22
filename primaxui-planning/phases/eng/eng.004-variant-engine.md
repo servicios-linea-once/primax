@@ -1,6 +1,6 @@
 # ENG.004 — Variant engine
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ENG.003
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ENG.003
 
 ## Objetivo y alcance
 Definir, implementar y verificar Variant engine.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/core · commits 185fd78, e6b81cc, eed0f37 · archivos: packages/ui/src/core/variantEngine.ts, packages/ui/tests/core-variants.test.ts, packages/ui/tests/core-ssr.test.ts · pruebas: 2/2 core-variants + 1/1 Node SSR + suite 366/366 + pkg:check 🟢 (16 entrypoints) + check:bundle UI core 12 608/16 384 B (gzip 4 018/5 120 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en e6b81cc) · revisión automatizada resuelta en eed0f37 (Object.create(null), Object.hasOwn y rechazo de expected null) · slm no presente en Linux remoto · siguiente: ENG.005 (mismo bloque; luego ENG.006–010).

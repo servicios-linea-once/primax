@@ -1,6 +1,6 @@
 # ENG.005 — Form engine
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ENG.004
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ENG.004
 
 ## Objetivo y alcance
 Definir, implementar y verificar Form engine.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/core · commits dcb9420, e6b81cc, eed0f37 · archivos: packages/ui/src/core/formEngine.ts, packages/ui/tests/core-form.test.ts, packages/ui/tests/core-ssr.test.ts · pruebas: 3/3 core-form + 1/1 Node SSR + suite 366/366 + pkg:check 🟢 (16 entrypoints) + check:bundle UI core 12 608/16 384 B (gzip 4 018/5 120 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en e6b81cc) · revisión automatizada resuelta en eed0f37 (abort reset mid-validate/handleSubmit, activeSubmits, Date clone/deepEqual y hasFieldError) · slm no presente en Linux remoto · siguiente: ENG.006–ENG.010.
