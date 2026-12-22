@@ -2,7 +2,7 @@
 
 **Piloto Vue** · Requisitos del piloto — ninguno. [Plan de ejecución](../../../docs/superpowers/plans/2026-12-12-primax-motion-vue.md#cfg-001) · [ADR-0002](../../decisions/ADR-0002.md).
 
-Estado: EN_CURSO · Origen: Diseño propio · Dependencias: Ninguna
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: Ninguna
 
 ## Objetivo y alcance
 Definir, implementar y verificar Alcance y ADR.
@@ -34,4 +34,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - Git denegó `git switch -c pilot/cfg-001` al intentar crear la referencia. La evidencia pertenece al árbol de trabajo local basado en `0080eac`. El commit y el cierre formal siguen abiertos.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · commit base verificado: c97139b · estado: COMPLETADA (revisión técnica automatizada por agente; sin revisión humana independiente registrada) · evidencia: c97139b · [Alcance y ADR](phases/cfg/cfg.001-alcance-y-adr.md) · deps: []. Arquitectura Vue/Vite alineada; 99/99 unitarias (Vitest 4.1.12), ESLint 10.17.0, Prettier, pkg:check y 90/90 E2E (Chromium/Firefox/WebKit). · suite común: pnpm format:check, pnpm lint, pnpm tokens:check, pnpm typecheck, pnpm test (99/99), pnpm pkg:check (publint + attw), pnpm check:bundle, pnpm check:secrets (0 hallazgos), pnpm audit --audit-level high (0 críticas / 0 altas / 3 moderadas), E2E 90/90 (Chromium/Firefox/WebKit). CI: 51032179411 verde 3 SO; 51048259080 Ubuntu/Windows verde (macOS en cola). · nota: Sin dependencias previas. SuperLocalMemory (slm) no está instalado en este entorno remoto. · siguiente: CFG.002.

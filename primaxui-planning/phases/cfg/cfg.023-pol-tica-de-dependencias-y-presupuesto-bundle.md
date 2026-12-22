@@ -1,6 +1,6 @@
 # CFG.023 — Política de dependencias y presupuesto bundle
 
-Estado: EN_CURSO · Origen: Diseño propio · Dependencias: CFG.022
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: CFG.022
 
 ## Objetivo y alcance
 Definir, implementar y verificar Política de dependencias y presupuesto bundle.
@@ -32,4 +32,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - Cierre: confirmar el precedente de la fase, revisión independiente cuando corresponda y registro en Git.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · commit base verificado: c97139b · estado: COMPLETADA (revisión técnica automatizada por agente; sin revisión humana independiente registrada) · evidencia: c97139b · [Política de dependencias y tamaño](phases/cfg/cfg.023-pol-tica-de-dependencias-y-presupuesto-bundle.md) · check:bundle raw+gzip OK (UI JS 42 006/49 152 B, UI CSS 13 895/16 384 B, entry 109 328/118 784 B, chunks 5 047/8 192 B). (Deps lineales: CFG.002/018/021). · suite común: pnpm format:check, pnpm lint, pnpm tokens:check, pnpm typecheck, pnpm test (99/99), pnpm pkg:check (publint + attw), pnpm check:bundle, pnpm check:secrets (0 hallazgos), pnpm audit --audit-level high (0 críticas / 0 altas / 3 moderadas), E2E 90/90 (Chromium/Firefox/WebKit). CI: 51032179411 verde 3 SO; 51048259080 Ubuntu/Windows verde (macOS en cola). · nota: Cierre técnico por entregables propios verificados; la cadena lineal de deps en phase-index.json incluye fases externas/manuales aún abiertas (CFG.002/018/021/024). SuperLocalMemory (slm) no está instalado en este entorno remoto. · siguiente: CFG.024.

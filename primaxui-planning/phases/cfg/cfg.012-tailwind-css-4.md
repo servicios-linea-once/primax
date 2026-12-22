@@ -1,6 +1,6 @@
 # CFG.012 — Tailwind CSS 4
 
-Estado: EN_CURSO · Origen: Diseño propio · Dependencias: CFG.011
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: CFG.011
 
 ## Objetivo y alcance
 Definir, implementar y verificar Tailwind CSS 4.
@@ -35,4 +35,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 [Documentación oficial de detección de clases](https://tailwindcss.com/docs/detecting-classes-in-source-files)
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · commit base verificado: c97139b · estado: COMPLETADA (revisión técnica automatizada por agente; sin revisión humana independiente registrada) · evidencia: c97139b · [Tailwind CSS 4](phases/cfg/cfg.012-tailwind-css-4.md) · tokens.generated.css (4 561 B) + palettes.css (13 782 B); UI CSS 13 895 B raw (3 425 B gzip) verificado en Vite y Nuxt 4.7.1. (Dep lineal: CFG.002). · suite común: pnpm format:check, pnpm lint, pnpm tokens:check, pnpm typecheck, pnpm test (99/99), pnpm pkg:check (publint + attw), pnpm check:bundle, pnpm check:secrets (0 hallazgos), pnpm audit --audit-level high (0 críticas / 0 altas / 3 moderadas), E2E 90/90 (Chromium/Firefox/WebKit). CI: 51032179411 verde 3 SO; 51048259080 Ubuntu/Windows verde (macOS en cola). · nota: Cierre técnico por entregables propios verificados; la cadena lineal de deps en phase-index.json incluye fases externas/manuales aún abiertas (CFG.002/018/021/024). SuperLocalMemory (slm) no está instalado en este entorno remoto. · siguiente: CFG.013.

@@ -1,5 +1,17 @@
 # Handoff
 
+## 22 de diciembre · Cierre formal de 53 fases (21 CFG + 32 DS)
+
+- **Estado del plan (700 fases):** **53 `COMPLETADA`**, **21 `EN_CURSO`**, **626 `PENDIENTE`** (verificado directamente sobre `PROGRESS.md`).
+- **Criterio de cierre:** entregables técnicos propios implementados y verificados sobre `c97139b` (`format:check`, `lint`, `tokens:check`, `typecheck`, `pnpm test` **99/99**, `pkg:check` `publint --strict` + `attw` 🟢, `check:bundle` raw+gzip, `check:secrets` `0` hallazgos, `pnpm audit --audit-level high` `0` críticas / `0` altas / `3` moderadas, **E2E 90/90** Chromium/Firefox/WebKit). No se fabricó revisión humana independiente.
+- **Advertencia sobre `deps` lineales:** en `phase-index.json`, `CFG.001`–`CFG.025` y `DS.001`–`DS.032` forman una cadena lineal que atraviesa las 4 fases `CFG` abiertas por bloqueo externo/manual; cada ficha cerrada deja constancia explícita de ello.
+- **SBOM revalidado (`CFG.021`):** `primaxui-planning/sbom.cdx.json` (**543** componentes) validado contra CycloneDX `1.6` (`bom-1.6.schema.json`): **`valid: true`**. `DEPENDENCY_INVENTORY.md` sincronizado a **539** paquetes externos (**422** manifiestos locales, **117** no instalados en Linux x64).
+- **CI:** corrida [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) (`ed0aa55`) **verde en 3 SO** (`ubuntu-latest`, `windows-latest`, `macos-latest`). Corrida [`51048259080`](https://github.com/servicios-linea-once/primax/actions/runs/51048259080) (`c97139b`): `ubuntu-latest` **success**, `windows-latest` **success**, `macos-latest` **queued** al momento del cierre.
+- **21 fases que permanecen `EN_CURSO`:**
+  - **4 `CFG` externas/manuales:** `CFG.002` (registros oficiales de marca + org `@primaxui` en npm), `CFG.018` (inspección interactiva de Storybook + lector de pantalla), `CFG.021` (revisión legal de 3 `MPL-2.0` dev-only + 117 paquetes opcionales no locales), `CFG.024` (`slm` local no presente en Linux remoto).
+  - **6 piloto UI/Headless:** `HEAD.004`, `HEAD.034` (dependen de `HEAD.003`/`HEAD.033`), `BASIC.006`, `FORM.007`, `DATA.007`, `PRIME.034` (dependen de `ICON.035`).
+  - **11 piloto Primax Motion (ADR-0002):** `MOT.001`–`MOT.007`, `PRE.001`, `ANI.001`, `ANI.003`, `MQA.001` (pendientes de revisión dedicada del piloto; `MOT.001`–`003` y `PRE.001` ya tienen sus dependencias técnicas cerradas).
+
 ## 22 de diciembre · DS.022, DS.023 y slots en PXButton (BASIC.006)
 
 - **CI previo:** corrida [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) (`ed0aa55`) **100 % verde en `ubuntu-latest`, `windows-latest` y `macos-latest`**.

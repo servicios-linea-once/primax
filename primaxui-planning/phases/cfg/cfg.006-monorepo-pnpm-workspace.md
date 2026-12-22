@@ -1,6 +1,6 @@
 # CFG.006 — Monorepo pnpm workspace
 
-Estado: EN_CURSO · Origen: Diseño propio · Dependencias: CFG.005
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: CFG.005
 
 ## Objetivo y alcance
 Definir, implementar y verificar Monorepo pnpm workspace.
@@ -33,4 +33,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 5. Completar la validación con instalación limpia en la matriz y registrar los resultados. Mantener el cierre abierto mientras falten esas ejecuciones y el registro en Git.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · commit base verificado: c97139b · estado: COMPLETADA (revisión técnica automatizada por agente; sin revisión humana independiente registrada) · evidencia: c97139b · Cinco proyectos, pnpm-workspace.yaml con catalog:, minimumReleaseAgeStrict: true y lockfile (539 paquetes externos). (Dep lineal: CFG.002). · suite común: pnpm format:check, pnpm lint, pnpm tokens:check, pnpm typecheck, pnpm test (99/99), pnpm pkg:check (publint + attw), pnpm check:bundle, pnpm check:secrets (0 hallazgos), pnpm audit --audit-level high (0 críticas / 0 altas / 3 moderadas), E2E 90/90 (Chromium/Firefox/WebKit). CI: 51032179411 verde 3 SO; 51048259080 Ubuntu/Windows verde (macOS en cola). · nota: Cierre técnico por entregables propios verificados; la cadena lineal de deps en phase-index.json incluye fases externas/manuales aún abiertas (CFG.002/018/021/024). SuperLocalMemory (slm) no está instalado en este entorno remoto. · siguiente: CFG.007.

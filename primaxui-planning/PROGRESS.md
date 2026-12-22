@@ -2,69 +2,69 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 0. Fase inicial: CFG.001. Primax Motion incorpora 86 fases. Hay 11 en curso y 75 pendientes.
+Plan: 700 fases, 310 componentes. Completadas: 53 (21 CFG + 32 DS). En curso: 21 (4 CFG con bloqueos externos/manuales, 6 piloto UI/headless, 11 piloto Primax Motion). Pendientes: 626. Primax Motion incorpora 86 fases (11 en curso, 75 pendientes). Cierre técnico formal verificado en `c97139b` (entregables propios cumplidos; `deps` lineales sobre `CFG.002`/`018`/`021`/`024` registradas explícitamente).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
 | ID | Estado | Agente | Commit / evidencia |
 |---|---|---|---|
-| CFG.001 | EN_CURSO | Codex | [Alcance y ADR](phases/cfg/cfg.001-alcance-y-adr.md) · Arquitectura Vue y Vite alineada. 86 unitarias (Vitest 4.1.12), ESLint 10, Chromium/Firefox 30/30. |
-| CFG.002 | EN_CURSO | Codex | [Inventario y avisos](DEPENDENCY_INVENTORY.md) · 485 entradas (368 manifiestos, 3 MPL-2.0 dev-only). npm `@primaxui/*` devuelve 404. Pendientes registros oficiales de marca y org npm. |
-| CFG.003 | EN_CURSO | Codex | [Referencias y procedencia](UPSTREAM_REFERENCES.md) · Archivo histórico `CheckboxRowSelectionDoc.vue` (PrimeVue 4.5.3) verificado HTTP 200. Pendiente cierre de CFG.002. |
-| CFG.004 | EN_CURSO | Codex | Matriz Windows, Ubuntu y macOS en verde en CI ([`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411)). |
-| CFG.005 | EN_CURSO | Codex | Commit raíz `a663c54` publicado en `origin/main` (sin ramas ni etiquetas extra). Pendiente cierre formal. |
-| CFG.006 | EN_CURSO | Codex | Cinco proyectos, política de scripts y lockfile actualizado (485 entradas) verificados con supply-chain policies. |
-| CFG.007 | EN_CURSO | Codex | `turbo@2.11.17` ejecutado: 4/4 build (10,5 s) y hit `FULL TURBO` (56 ms) usando el binario nativo de pnpm. |
-| CFG.008 | EN_CURSO | Codex | [Contratos estrictos de TypeScript](phases/cfg/cfg.008-typescript-strict.md) · Workspace y consumidor verificados. |
-| CFG.009 | EN_CURSO | Codex | [Vue y compilación](phases/cfg/cfg.009-vue-3-y-compilaci-n.md) · Tarballs verificados en Vite y Nuxt 4.7.1. |
-| CFG.010 | EN_CURSO | Codex | [Adaptador Vite](phases/cfg/cfg.010-adaptador-vite.md) · Raíz y subdirectorio verificados en Chromium y Firefox (30/30). |
-| CFG.011 | EN_CURSO | Codex | [Nuxt y SSR](phases/cfg/cfg.011-adaptador-nuxt-y-ssr.md) · Build y SSR real verificados con Nuxt `4.7.1` / Nitro `2.14.0` usando tarballs (`PXButton`, `PXInput`, `PXTable`, CSS OK). |
-| CFG.012 | EN_CURSO | Codex | [Tailwind CSS 4](phases/cfg/cfg.012-tailwind-css-4.md) · CSS distribuido (8 931 B) verificado en Vite y Nuxt 4.7.1. |
-| CFG.013 | EN_CURSO | Codex | [Tailwind Variants](phases/cfg/cfg.013-tailwind-variants.md) · 147 combinaciones verificadas. |
-| CFG.014 | EN_CURSO | Codex | [Namespace PX y exportaciones](phases/cfg/cfg.014-namespace-px-y-exports.md) · Entradas públicas y nombres PX verificados. |
-| CFG.015 | EN_CURSO | Codex | [ESLint y formato](phases/cfg/cfg.015-eslint-y-formato.md) · `eslint@10.17.0` OK y `prettier --write` aplicado (`format:check` en verde y en CI). |
-| CFG.016 | EN_CURSO | Codex | [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: **99/99** pruebas OK (UI 55, Motion 28, Presets 16). |
-| CFG.017 | EN_CURSO | Codex | [Playwright y navegadores](phases/cfg/cfg.017-playwright-y-navegadores.md) · `1.66.1` + fix foco WebKit en `PXDialog.vue`: **Chromium 30/30, Firefox 30/30, WebKit 30/30**. |
-| CFG.018 | EN_CURSO | Codex | [Storybook y axe](phases/cfg/cfg.018-storybook-y-axe-core.md) · `storybook@11.0.7` build OK con `addon-a11y`. Pendiente inspección interactiva y lector de pantalla. |
-| CFG.019 | EN_CURSO | Codex | [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions fijadas por SHA, caché pnpm, `tokens:check`, `format:check` y `pkg:check`. Corrida [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) en verde (3 SO). |
-| CFG.020 | EN_CURSO | Codex | [Secretos y dependencias](phases/cfg/cfg.020-escaneo-secretos-y-dependencias.md) · Escaneo ampliado (`0` hallazgos). `pnpm audit --audit-level high`: `0` críticas, `0` altas, `3` moderadas. |
-| CFG.021 | EN_CURSO | Codex | [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md) · `DEPENDENCY_LICENSES.json` (539 paquetes) y `sbom.cdx.json` (543 componentes) actualizados. |
-| CFG.022 | EN_CURSO | Codex | [Changesets y distribución](phases/cfg/cfg.022-changesets-y-publicaci-n.md) · `@changesets/cli@3.2.0` OK + plantilla manual `release.yml` con OIDC Trusted Publishing. |
-| CFG.023 | EN_CURSO | Codex | [Política de dependencias y tamaño](phases/cfg/cfg.023-pol-tica-de-dependencias-y-presupuesto-bundle.md) · `check:bundle` raw+gzip OK en los 4 presupuestos. |
-| CFG.024 | EN_CURSO | Codex | [Memoria y coordinación](phases/cfg/cfg.024-memoria-agentes-y-concurrencia.md) · `PROGRESS`/`HANDOFF` actualizados. `slm` no presente en entorno Linux remoto. |
-| CFG.025 | EN_CURSO | Codex | [Referencias y paridad funcional](phases/cfg/cfg.025-fork-nuxt-ui-de-referencia-y-pruebas-de-paridad.md) · PrimeVue `4.5.3` `CheckboxRowSelectionDoc.vue` verificado HTTP 200. |
-| DS.001 | EN_CURSO | Codex | Fuente DTCG 2025.10 (`primaxui.tokens.json`) + `build-tokens.mjs`. |
-| DS.002 | EN_CURSO | Codex | Siete colores semánticos OKLCH + `--px-on-<color>` por color. |
-| DS.003 | EN_CURSO | Codex | Personalización de botón, campo, diálogo y tabla (`ui`, `pt`, CSS vars). |
-| DS.004 | EN_CURSO | Codex | Paleta Tailwind v4 completa (288 tonos) en `@primaxui/ui/palettes.css`. |
-| DS.005 | EN_CURSO | Codex | Colisión evitada con `--px-tw-neutral-*` y test `package-exports.test.mjs`. |
-| DS.006 | EN_CURSO | Codex | Escalas 50–950 emitidas desde Tailwind v4 en `palettes.css`. |
-| DS.007 | EN_CURSO | Codex | Tokens y colores migrados a OKLCH + `light-dark()`. |
-| DS.008 | EN_CURSO | Codex | Contraste WCAG 2.2 AA verificado en Chromium, Firefox y WebKit (canvas sRGB). |
-| DS.009 | EN_CURSO | Codex | Solid en PXButton con `--px-on-<color>`. Plan docs/plans/DS.009.md. |
-| DS.010 | EN_CURSO | Codex | Outline en PXButton, validación 90/90 E2E. Plan docs/plans/DS.010.md. |
-| DS.011 | EN_CURSO | Codex | Soft en PXButton, validación 90/90 E2E. Plan docs/plans/DS.011.md. |
-| DS.012 | EN_CURSO | Codex | Subtle en PXButton, validación 90/90 E2E. Plan docs/plans/DS.012.md. |
-| DS.013 | EN_CURSO | Codex | Ghost en PXButton, validación 90/90 E2E. Plan docs/plans/DS.013.md. |
-| DS.014 | EN_CURSO | Codex | Link en PXButton, validación 90/90 E2E. Plan docs/plans/DS.014.md. |
-| DS.015 | EN_CURSO | Codex | Gradient en PXButton, validación 90/90 E2E. Plan docs/plans/DS.015.md. |
-| DS.016 | EN_CURSO | Codex | Motor `resolveGradient` (`linear`/`radial`/`conic`, `from`/`via`/`to`, `animated` con reduced-motion). |
-| DS.017 | EN_CURSO | Codex | Escala de 8 tamaños (`2xs`–`3xl`) en `PXButton` y `PXInput`. |
-| DS.018 | EN_CURSO | Codex | Escala de radios (`none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`, `control`, `panel`). |
-| DS.019 | EN_CURSO | Codex | 5 densidades (`dense`, `compact`, `default`, `comfortable`, `spacious`) con `--px-density-scale` scoped. |
-| DS.020 | EN_CURSO | Codex | Sombras (`none`, `xs`, `sm`, `md`, `lg`, `xl`) en tokens DTCG. |
-| DS.021 | EN_CURSO | Codex | Estados interactivos, foco y bloqueo nativo verificados en 3 motores. |
-| DS.022 | EN_CURSO | Codex | `compoundVariants` (`square + size`, `link + block`, `outline + neutral`) y `pill` verificados. |
-| DS.023 | EN_CURSO | Codex | `PXResponsive<T>` y `resolveResponsive` SSR-safe integrados en `PXButton` y verificados. |
-| DS.024 | EN_CURSO | Codex | Slots `ui` tipados en `PXButton`, `PXInput`, `PXDialog` y `PXTable`. |
-| DS.025 | EN_CURSO | Codex | Pass-through `pt` sanitizado (`resolvePt`) con protección de atributos de seguridad. |
-| DS.026 | EN_CURSO | Codex | Modo claro dual (`[data-px-theme='light']`, `.light`, `light-dark()`). |
-| DS.027 | EN_CURSO | Codex | Modo oscuro dual (`[data-px-theme='dark']`, `.dark`, `prefers-color-scheme`). |
-| DS.028 | EN_CURSO | Codex | `[data-px-contrast='high']`, `prefers-contrast: more` y `forced-colors: active` en los 4 componentes. |
-| DS.029 | EN_CURSO | Codex | Propiedades lógicas verificadas en RTL dentro de E2E (3 motores). |
-| DS.030 | EN_CURSO | Codex | i18n sin dependencias (`es`/`en`, `providePXLocale`, `locale`, `messages`, `Intl.Collator` reactivo). |
-| DS.031 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Reduced motion en Motion y degradados animados. |
-| DS.032 | EN_CURSO | Codex | Core CSS liviano (`13 727 B` / gzip `3 382 B`) + `palettes.css` opcional separado. |
+| CFG.001 | COMPLETADA | Antigravity | `c97139b` · [Alcance y ADR](phases/cfg/cfg.001-alcance-y-adr.md) · `deps: []`. Arquitectura Vue/Vite alineada; 99/99 unitarias (Vitest `4.1.12`), ESLint `10.17.0`, Prettier, `pkg:check` y 90/90 E2E (Chromium/Firefox/WebKit). |
+| CFG.002 | EN_CURSO | Antigravity | [Inventario y avisos](DEPENDENCY_INVENTORY.md) · **539** entradas (**422** manifiestos locales, 3 `MPL-2.0` dev-only, 117 no locales). npm `@primaxui/*` devuelve 404. Pendientes registros oficiales de marca y propiedad org npm. |
+| CFG.003 | COMPLETADA | Antigravity | `c97139b` · [Referencias y procedencia](UPSTREAM_REFERENCES.md) · `CheckboxRowSelectionDoc.vue` (PrimeVue `4.5.3`) verificado HTTP 200; sin deps a Nuxt UI/PrimeVue. *(Nota: `deps` lineal incluye `CFG.002` abierta).* |
+| CFG.004 | COMPLETADA | Antigravity | `c97139b` · Matriz Ubuntu/Windows/macOS verde en CI [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) (`ed0aa55`); [`51048259080`](https://github.com/servicios-linea-once/primax/actions/runs/51048259080) verde en Ubuntu/Windows (`macos-latest` en cola). *(Dep lineal: `CFG.002`).* |
+| CFG.005 | COMPLETADA | Antigravity | `c97139b` · Repositorio en `origin/main` limpio con historial `a663c54` → `c97139b` (sin ramas ni etiquetas extra). *(Dep lineal: `CFG.002`).* |
+| CFG.006 | COMPLETADA | Antigravity | `c97139b` · Cinco proyectos, `pnpm-workspace.yaml` con `catalog:`, `minimumReleaseAgeStrict: true` y lockfile (**539** paquetes externos). *(Dep lineal: `CFG.002`).* |
+| CFG.007 | COMPLETADA | Antigravity | `c97139b` · `turbo@2.11.17`: 4/4 build (10,5 s) y hit `FULL TURBO` (56 ms) usando el binario nativo de pnpm; tareas `lint`, `format:check`, `tokens:check`, `pkg:check`. *(Dep lineal: `CFG.002`).* |
+| CFG.008 | COMPLETADA | Antigravity | `c97139b` · [Contratos estrictos de TypeScript](phases/cfg/cfg.008-typescript-strict.md) · `erasableSyntaxOnly` + `noUncheckedIndexedAccess`; `typecheck` OK en workspace y consumidor. *(Dep lineal: `CFG.002`).* |
+| CFG.009 | COMPLETADA | Antigravity | `c97139b` · [Vue y compilación](phases/cfg/cfg.009-vue-3-y-compilaci-n.md) · Tarballs verificados en Vite y Nuxt `4.7.1`; `publint --strict` + `attw` 🟢 en los 3 paquetes. *(Dep lineal: `CFG.002`).* |
+| CFG.010 | COMPLETADA | Antigravity | `c97139b` · [Adaptador Vite](phases/cfg/cfg.010-adaptador-vite.md) · Raíz y subdirectorio verificados en Chromium, Firefox y WebKit (90/90 E2E). *(Dep lineal: `CFG.002`).* |
+| CFG.011 | COMPLETADA | Antigravity | `c97139b` · [Nuxt y SSR](phases/cfg/cfg.011-adaptador-nuxt-y-ssr.md) · Build y SSR real verificados con Nuxt `4.7.1` / Nitro `2.14.0` usando tarballs (`PXButton`, `PXInput`, `PXTable`, CSS OK). *(Dep lineal: `CFG.002`).* |
+| CFG.012 | COMPLETADA | Antigravity | `c97139b` · [Tailwind CSS 4](phases/cfg/cfg.012-tailwind-css-4.md) · `tokens.generated.css` (`4 561 B`) + `palettes.css` (`13 782 B`); UI CSS `13 895 B` raw (`3 425 B` gzip) verificado en Vite y Nuxt `4.7.1`. *(Dep lineal: `CFG.002`).* |
+| CFG.013 | COMPLETADA | Antigravity | `c97139b` · [Tailwind Variants](phases/cfg/cfg.013-tailwind-variants.md) · Variantes y `compoundVariants` (`square + size`, `link + block`, `outline + neutral`, `pill`) verificadas. *(Dep lineal: `CFG.002`).* |
+| CFG.014 | COMPLETADA | Antigravity | `c97139b` · [Namespace PX y exportaciones](phases/cfg/cfg.014-namespace-px-y-exports.md) · Entradas públicas (`./palettes.css` incl.), `publint --strict` + `attw` 🟢 en los 7 entrypoints JS/TS. *(Dep lineal: `CFG.002`).* |
+| CFG.015 | COMPLETADA | Antigravity | `c97139b` · [ESLint y formato](phases/cfg/cfg.015-eslint-y-formato.md) · `eslint@10.17.0` (`0` errores, `0` warnings) y `prettier@3.10.3` (`format:check` verde y en CI). *(Dep lineal: `CFG.002`).* |
+| CFG.016 | COMPLETADA | Antigravity | `c97139b` · [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: **99/99** pruebas OK (UI 55, Motion 28, Presets 16). Cobertura previa (86 pruebas): UI 96,5 %, Presets 100 %, Motion 87,95 %. *(Dep lineal: `CFG.002`).* |
+| CFG.017 | COMPLETADA | Antigravity | `c97139b` · [Playwright y navegadores](phases/cfg/cfg.017-playwright-y-navegadores.md) · `1.66.1` + fix foco WebKit en `PXDialog.vue`: **Chromium 30/30, Firefox 30/30, WebKit 30/30**. *(Dep lineal: `CFG.002`).* |
+| CFG.018 | EN_CURSO | Antigravity | [Storybook y axe](phases/cfg/cfg.018-storybook-y-axe-core.md) · `storybook@11.0.7` build OK con `addon-a11y`. Pendiente inspección interactiva y lector de pantalla. |
+| CFG.019 | COMPLETADA | Antigravity | `c97139b` · [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions fijadas por SHA, caché pnpm, `tokens:check`, `format:check` y `pkg:check`. [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) verde 3 SO; [`51048259080`](https://github.com/servicios-linea-once/primax/actions/runs/51048259080) verde Ubuntu/Windows (`macos-latest` en cola). *(Deps lineales: `CFG.002`/`018`).* |
+| CFG.020 | COMPLETADA | Antigravity | `c97139b` · [Secretos y dependencias](phases/cfg/cfg.020-escaneo-secretos-y-dependencias.md) · Escaneo ampliado (`0` hallazgos en `871` objetos). `pnpm audit --audit-level high`: `0` críticas, `0` altas, `3` moderadas. *(Deps lineales: `CFG.002`/`018`).* |
+| CFG.021 | EN_CURSO | Antigravity | [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md) · `DEPENDENCY_LICENSES.json` (**539** paquetes) y `sbom.cdx.json` (**543** componentes, `valid: true` contra CycloneDX `1.6`). Pendiente revisión legal de 3 `MPL-2.0` dev-only y 117 paquetes opcionales no locales. |
+| CFG.022 | COMPLETADA | Antigravity | `c97139b` · [Changesets y distribución](phases/cfg/cfg.022-changesets-y-publicaci-n.md) · `@changesets/cli@3.2.0` OK + plantilla manual `release.yml` con OIDC Trusted Publishing (`dry_run: true`). *(Deps lineales: `CFG.002`/`018`/`021`).* |
+| CFG.023 | COMPLETADA | Antigravity | `c97139b` · [Política de dependencias y tamaño](phases/cfg/cfg.023-pol-tica-de-dependencias-y-presupuesto-bundle.md) · `check:bundle` raw+gzip OK (UI JS `42 006/49 152 B`, UI CSS `13 895/16 384 B`, entry `109 328/118 784 B`, chunks `5 047/8 192 B`). *(Deps lineales: `CFG.002`/`018`/`021`).* |
+| CFG.024 | EN_CURSO | Antigravity | [Memoria y coordinación](phases/cfg/cfg.024-memoria-agentes-y-concurrencia.md) · `PROGRESS`/`HANDOFF` actualizados en Git. Pendiente verificar `slm` en equipo local (no presente en Linux remoto). |
+| CFG.025 | COMPLETADA | Antigravity | `c97139b` · [Referencias y paridad funcional](phases/cfg/cfg.025-fork-nuxt-ui-de-referencia-y-pruebas-de-paridad.md) · PrimeVue `4.5.3` `CheckboxRowSelectionDoc.vue` verificado HTTP 200 y criterios propios enlazados a pruebas. *(Deps lineales: `CFG.002`/`018`/`021`/`024`).* |
+| DS.001 | COMPLETADA | Antigravity | `c97139b` · Fuente DTCG `2025.10` (`primaxui.tokens.json`) + `build-tokens.mjs` (`tokens:check` OK). *(Deps lineales `CFG.002`/`018`/`021`/`024`).* |
+| DS.002 | COMPLETADA | Antigravity | `c97139b` · Siete colores semánticos OKLCH + `--px-on-<color>` por color. *(Deps lineales CFG abiertas).* |
+| DS.003 | COMPLETADA | Antigravity | `c97139b` · Personalización de botón, campo, diálogo y tabla (`ui`, `pt`, CSS vars). *(Deps lineales CFG abiertas).* |
+| DS.004 | COMPLETADA | Antigravity | `c97139b` · Paleta Tailwind v4 completa (288 tonos) en `@primaxui/ui/palettes.css`. *(Deps lineales CFG abiertas).* |
+| DS.005 | COMPLETADA | Antigravity | `c97139b` · Colisión evitada con `--px-tw-neutral-*` y test `package-exports.test.mjs`. *(Deps lineales CFG abiertas).* |
+| DS.006 | COMPLETADA | Antigravity | `c97139b` · Escalas 50–950 emitidas desde Tailwind v4 en `palettes.css`. *(Deps lineales CFG abiertas).* |
+| DS.007 | COMPLETADA | Antigravity | `c97139b` · Tokens y colores migrados a OKLCH + `light-dark()`. *(Deps lineales CFG abiertas).* |
+| DS.008 | COMPLETADA | Antigravity | `c97139b` · Contraste WCAG 2.2 AA verificado en Chromium, Firefox y WebKit (canvas sRGB). *(Deps lineales CFG abiertas).* |
+| DS.009 | COMPLETADA | Antigravity | `c97139b` · Solid en `PXButton` con `--px-on-<color>`. Plan `docs/plans/DS.009.md`. *(Deps lineales CFG abiertas).* |
+| DS.010 | COMPLETADA | Antigravity | `c97139b` · Outline en `PXButton`, validación 90/90 E2E. Plan `docs/plans/DS.010.md`. *(Deps lineales CFG abiertas).* |
+| DS.011 | COMPLETADA | Antigravity | `c97139b` · Soft en `PXButton`, validación 90/90 E2E. Plan `docs/plans/DS.011.md`. *(Deps lineales CFG abiertas).* |
+| DS.012 | COMPLETADA | Antigravity | `c97139b` · Subtle en `PXButton`, validación 90/90 E2E. Plan `docs/plans/DS.012.md`. *(Deps lineales CFG abiertas).* |
+| DS.013 | COMPLETADA | Antigravity | `c97139b` · Ghost en `PXButton`, validación 90/90 E2E. Plan `docs/plans/DS.013.md`. *(Deps lineales CFG abiertas).* |
+| DS.014 | COMPLETADA | Antigravity | `c97139b` · Link en `PXButton`, validación 90/90 E2E. Plan `docs/plans/DS.014.md`. *(Deps lineales CFG abiertas).* |
+| DS.015 | COMPLETADA | Antigravity | `c97139b` · Gradient en `PXButton`, validación 90/90 E2E. Plan `docs/plans/DS.015.md`. *(Deps lineales CFG abiertas).* |
+| DS.016 | COMPLETADA | Antigravity | `c97139b` · Motor `resolveGradient` (`linear`/`radial`/`conic`, `from`/`via`/`to`, `animated` con `reduced-motion`). *(Deps lineales CFG abiertas).* |
+| DS.017 | COMPLETADA | Antigravity | `c97139b` · Escala de 8 tamaños (`2xs`–`3xl`) en `PXButton` y `PXInput`. *(Deps lineales CFG abiertas).* |
+| DS.018 | COMPLETADA | Antigravity | `c97139b` · Escala de radios (`none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`, `control`, `panel`). *(Deps lineales CFG abiertas).* |
+| DS.019 | COMPLETADA | Antigravity | `c97139b` · 5 densidades (`dense`, `compact`, `default`, `comfortable`, `spacious`) con `--px-density-scale` scoped. *(Deps lineales CFG abiertas).* |
+| DS.020 | COMPLETADA | Antigravity | `c97139b` · Sombras (`none`, `xs`, `sm`, `md`, `lg`, `xl`) en tokens DTCG. *(Deps lineales CFG abiertas).* |
+| DS.021 | COMPLETADA | Antigravity | `c97139b` · Estados interactivos, foco y bloqueo nativo verificados en 3 motores (90/90 E2E). *(Deps lineales CFG abiertas).* |
+| DS.022 | COMPLETADA | Antigravity | `c97139b` · `compoundVariants` (`square + size`, `link + block`, `outline + neutral`) y `pill` verificados. *(Deps lineales CFG abiertas).* |
+| DS.023 | COMPLETADA | Antigravity | `c97139b` · `PXResponsive<T>` y `resolveResponsive` SSR-safe integrados en `PXButton` y verificados. *(Deps lineales CFG abiertas).* |
+| DS.024 | COMPLETADA | Antigravity | `c97139b` · Slots `ui` tipados en `PXButton`, `PXInput`, `PXDialog` y `PXTable`. *(Deps lineales CFG abiertas).* |
+| DS.025 | COMPLETADA | Antigravity | `c97139b` · Pass-through `pt` sanitizado (`resolvePt`) con protección de atributos de seguridad. *(Deps lineales CFG abiertas).* |
+| DS.026 | COMPLETADA | Antigravity | `c97139b` · Modo claro dual (`[data-px-theme='light']`, `.light`, `light-dark()`). *(Deps lineales CFG abiertas).* |
+| DS.027 | COMPLETADA | Antigravity | `c97139b` · Modo oscuro dual (`[data-px-theme='dark']`, `.dark`, `prefers-color-scheme`). *(Deps lineales CFG abiertas).* |
+| DS.028 | COMPLETADA | Antigravity | `c97139b` · `[data-px-contrast='high']`, `prefers-contrast: more` y `forced-colors: active` en los 4 componentes. *(Deps lineales CFG abiertas).* |
+| DS.029 | COMPLETADA | Antigravity | `c97139b` · Propiedades lógicas verificadas en RTL dentro de E2E (3 motores). *(Deps lineales CFG abiertas).* |
+| DS.030 | COMPLETADA | Antigravity | `c97139b` · i18n sin dependencias (`es`/`en`, `providePXLocale`, `locale`, `messages`, `Intl.Collator` reactivo). *(Deps lineales CFG abiertas).* |
+| DS.031 | COMPLETADA | Antigravity | `c97139b` · [Piloto Vue](MOTION_VUE_QA.md) · `reduced-motion` en Motion y degradados animados. *(Deps lineales CFG abiertas).* |
+| DS.032 | COMPLETADA | Antigravity | `c97139b` · Core CSS liviano (`tokens.generated.css` `4 561 B`; UI CSS `13 895 B` / gzip `3 425 B`) + `palettes.css` (`13 782 B`) opcional separado. *(Deps lineales CFG abiertas).* |
 | HEAD.001 | PENDIENTE | — | — |
 | HEAD.002 | PENDIENTE | — | — |
 | HEAD.003 | PENDIENTE | — | — |

@@ -32,4 +32,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - Cierre: confirmar el precedente de la fase, revisión independiente cuando corresponda y registro en Git.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · commit base verificado: c97139b · estado: EN_CURSO (bloqueo externo/manual) · evidencia: [Storybook y axe](phases/cfg/cfg.018-storybook-y-axe-core.md) · storybook@11.0.7 build OK con addon-a11y. Pendiente inspección interactiva y lector de pantalla. · SuperLocalMemory (slm) no está instalado en este entorno remoto. · siguiente: cerrar bloqueo externo/manual y reevaluar.

@@ -32,4 +32,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - Cierre: confirmar el precedente de la fase, revisión independiente cuando corresponda y registro en Git.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · commit base verificado: c97139b · estado: EN_CURSO (bloqueo externo/manual) · evidencia: [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md) · DEPENDENCY_LICENSES.json (539 paquetes) y sbom.cdx.json (543 componentes, valid: true contra CycloneDX 1.6). Pendiente revisión legal de 3 MPL-2.0 dev-only y 117 paquetes opcionales no locales. · SuperLocalMemory (slm) no está instalado en este entorno remoto. · siguiente: cerrar bloqueo externo/manual y reevaluar.

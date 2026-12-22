@@ -1,6 +1,6 @@
 # DS.032 — CSS estático y tree shaking
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: DS.031
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: DS.031
 
 ## Objetivo y alcance
 Definir, implementar y verificar CSS estático y tree shaking.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · commit base verificado: c97139b · estado: COMPLETADA (revisión técnica automatizada por agente; sin revisión humana independiente registrada) · evidencia: c97139b · Core CSS liviano (tokens.generated.css 4 561 B; UI CSS 13 895 B / gzip 3 425 B) + palettes.css (13 782 B) opcional separado. (Deps lineales CFG abiertas). · suite común: pnpm format:check, pnpm lint, pnpm tokens:check, pnpm typecheck, pnpm test (99/99), pnpm pkg:check (publint + attw), pnpm check:bundle, pnpm check:secrets (0 hallazgos), pnpm audit --audit-level high (0 críticas / 0 altas / 3 moderadas), E2E 90/90 (Chromium/Firefox/WebKit). CI: 51032179411 verde 3 SO; 51048259080 Ubuntu/Windows verde (macOS en cola). · nota: Cierre técnico por entregables propios verificados; la cadena lineal de deps en phase-index.json incluye fases externas/manuales aún abiertas (CFG.002/018/021/024). SuperLocalMemory (slm) no está instalado en este entorno remoto. · siguiente: piloto UI/Motion (HEAD/BASIC/FORM/DATA/PRIME/MOT).

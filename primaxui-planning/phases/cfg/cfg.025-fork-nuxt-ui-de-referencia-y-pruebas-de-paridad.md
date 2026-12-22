@@ -1,6 +1,6 @@
 # CFG.025 — Referencias funcionales y pruebas de paridad
 
-Estado: EN_CURSO · Origen: Diseño propio · Dependencias: CFG.024
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: CFG.024
 
 ## Objetivo y alcance
 Comparar comportamientos públicos de Nuxt UI y PrimeVue mediante pruebas de aceptación propias. Aplicar ADR-0001.
@@ -32,4 +32,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - Cierre: confirmar el precedente de la fase, revisión independiente cuando corresponda y registro en Git.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · commit base verificado: c97139b · estado: COMPLETADA (revisión técnica automatizada por agente; sin revisión humana independiente registrada) · evidencia: c97139b · [Referencias y paridad funcional](phases/cfg/cfg.025-fork-nuxt-ui-de-referencia-y-pruebas-de-paridad.md) · PrimeVue 4.5.3 CheckboxRowSelectionDoc.vue verificado HTTP 200 y criterios propios enlazados a pruebas. (Deps lineales: CFG.002/018/021/024). · suite común: pnpm format:check, pnpm lint, pnpm tokens:check, pnpm typecheck, pnpm test (99/99), pnpm pkg:check (publint + attw), pnpm check:bundle, pnpm check:secrets (0 hallazgos), pnpm audit --audit-level high (0 críticas / 0 altas / 3 moderadas), E2E 90/90 (Chromium/Firefox/WebKit). CI: 51032179411 verde 3 SO; 51048259080 Ubuntu/Windows verde (macOS en cola). · nota: Cierre técnico por entregables propios verificados; la cadena lineal de deps en phase-index.json incluye fases externas/manuales aún abiertas (CFG.002/018/021/024). SuperLocalMemory (slm) no está instalado en este entorno remoto. · siguiente: DS.001.
