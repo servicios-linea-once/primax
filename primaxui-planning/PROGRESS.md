@@ -107,11 +107,11 @@ Plan: 700 fases, 310 componentes. Completadas: 98 (21 CFG + 32 DS + 36 HEAD + 5 
 | ENG.003 | COMPLETADA | Antigravity | `573be97`+`eed0f37` (`feat/core`) · [Token engine](phases/eng/eng.003-token-engine.md) · `deps: [ENG.002]` cerrada. `core-tokens.test.ts` (4/4) + `core-ssr.test.ts`. `createTokenEngine` (trim de segmentos en `hasSafePath`/`resolve`, memo/cap DAG diamante, sanitización CSS en `toCssVars`/`toCssBlock`). |
 | ENG.004 | COMPLETADA | Antigravity | `185fd78`+`eed0f37` (`feat/core`) · [Variant engine](phases/eng/eng.004-variant-engine.md) · `deps: [ENG.003]` cerrada. `core-variants.test.ts` (2/2) + `core-ssr.test.ts`. `createVariantEngine` y `createSlotVariants` (`Object.create(null)`, `Object.hasOwn`, booleanos `false` explícitos, `null` rechazado en `matchesCondition`). |
 | ENG.005 | COMPLETADA | Antigravity | `dcb9420`+`eed0f37` (`feat/core`) · [Form engine](phases/eng/eng.005-form-engine.md) · `deps: [ENG.004]` cerrada. `core-form.test.ts` (3/3) + `core-ssr.test.ts`. `createFormEngine` (clonado/igualdad `Date`, abort en `reset()` mid-`validate`/`handleSubmit`, `activeSubmits` y guard `fieldGen`). |
-| ENG.006 | PENDIENTE | — | — |
-| ENG.007 | PENDIENTE | — | — |
-| ENG.008 | PENDIENTE | — | — |
-| ENG.009 | PENDIENTE | — | — |
-| ENG.010 | PENDIENTE | — | — |
+| ENG.006 | PENDIENTE | — | [Plan propuesto](../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md). Implementación pendiente. |
+| ENG.007 | PENDIENTE | — | [Plan propuesto](../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md). Implementación pendiente. |
+| ENG.008 | PENDIENTE | — | [Plan propuesto](../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md). Implementación pendiente. |
+| ENG.009 | PENDIENTE | — | [Plan propuesto](../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md). Implementación pendiente. |
+| ENG.010 | PENDIENTE | — | [Plan propuesto](../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md). Implementación pendiente. |
 | ENG.011 | PENDIENTE | — | — |
 | ENG.012 | PENDIENTE | — | — |
 | ENG.013 | PENDIENTE | — | — |

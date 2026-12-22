@@ -1,5 +1,12 @@
 # Handoff
 
+## 22 de diciembre · Planificación de ENG.006–ENG.010
+
+- **Base verificada.** GitHub tiene `feat/core` en `9f726bd`, con `ENG.001`–`ENG.005` cerradas. `main` sigue en `0004e45`. El plan parte de la rama que contiene el núcleo y queda en `plan/eng-006-010`.
+- **Estado del proyecto.** 98 completadas, 16 en curso y 586 pendientes de 700. `HEAD.034` y `MQA.001` siguen en curso. En la [corrida de feat/core](https://github.com/servicios-linea-once/primax/actions/runs/51183869001) pasaron Ubuntu y Windows. macOS se canceló antes de ejecutar pasos.
+- **Entregado.** [Diseño propuesto](../../docs/superpowers/specs/2026-12-22-primaxui-data-engines-design.md) y [plan de implementación](../../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md), preparados con las guías de Superpowers. El plan propone los contratos públicos y mantiene `ENG.006`–`ENG.010` pendientes.
+- **Siguiente paso.** Revisar los contratos propuestos y comenzar por `ENG.006` sobre esta base. Registrar pruebas y riesgos en cada ficha y hacer el commit de cierre antes de iniciar la siguiente fase.
+
 ## 22 de diciembre · `ENG.001`–`ENG.005` (`@primaxui/ui/core`) en `feat/core`
 
 - **CI previo (`main` `0004e45`):** corrida [`51154102615`](https://github.com/servicios-linea-once/primax/actions/runs/51154102615) — `ubuntu-latest` **success** (23 pasos), `windows-latest` **success** (23 pasos), `macos-latest` **cancelled** sin ejecutar pasos (`stepsCount: 0`, esperando asignación de runner macOS; conclusión global `failure`).
