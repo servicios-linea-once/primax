@@ -80,7 +80,7 @@ export function createEventBus<
       if (!active) return
       active = false
       set.delete(entry)
-      if (set.size === 0) map.delete(event)
+      if (set.size === 0 && map.get(event) === set) map.delete(event)
     }
   }
 
@@ -99,7 +99,7 @@ export function createEventBus<
           set.delete(entry)
         }
       }
-      if (set.size === 0) map.delete(event)
+      if (set.size === 0 && map.get(event) === set) map.delete(event)
     },
     emit(event, payload) {
       const set = map.get(event)
@@ -107,7 +107,7 @@ export function createEventBus<
       for (const entry of [...set]) {
         if (entry.once) {
           set.delete(entry)
-          if (set.size === 0) map.delete(event)
+          if (set.size === 0 && map.get(event) === set) map.delete(event)
         }
         entry.handler(payload)
       }

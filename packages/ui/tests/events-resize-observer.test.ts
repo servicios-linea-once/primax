@@ -123,4 +123,35 @@ describe('useResizeObserver', () => {
     expect(handle.isSupported).toBe(false)
     expect(() => handle.stop()).not.toThrow()
   })
+
+  it('disconnects observer when observe() throws a non-TypeError', async () => {
+    const a = document.createElement('div')
+    const b = document.createElement('div')
+    const target = ref<Element[]>([a, b])
+    const origRO = globalThis.ResizeObserver
+    const disconnect = vi.fn()
+    class ThrowingRO implements ResizeObserver {
+      private count = 0
+      observe() {
+        if (++this.count === 2) throw new RangeError('boom')
+      }
+      unobserve() {}
+      disconnect() {
+        disconnect()
+      }
+    }
+    globalThis.ResizeObserver = ThrowingRO
+    try {
+      const scope = effectScope()
+      expect(() =>
+        scope.run(() => {
+          useResizeObserver(target, vi.fn())
+        }),
+      ).toThrow('boom')
+      scope.stop()
+      expect(disconnect).toHaveBeenCalledTimes(1)
+    } finally {
+      globalThis.ResizeObserver = origRO
+    }
+  })
 })

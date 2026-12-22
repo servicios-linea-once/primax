@@ -36,7 +36,7 @@ describe('@primaxui/ui/events SSR (node)', () => {
     const ro = useResizeObserver(null, () => {})
     const io = useIntersectionObserver(null, () => {})
     const mo = useMutationObserver(null, () => {})
-    const dz = useDropZone(null, { id: 'zone' })
+    const dz = useDropZone(null, { id: 'zone', onDragLeave: vi.fn() })
     const dg = useDraggable(null, { id: 'item', data: () => ({}) })
 
     expect(ro.isSupported).toBe(false)
@@ -45,14 +45,34 @@ describe('@primaxui/ui/events SSR (node)', () => {
     expect(mo.isSupported).toBe(false)
     expect(mo.takeRecords()).toEqual([])
     expect(dz.isOver.value).toBe(false)
+    expect(dz.activePayload.value).toBeNull()
+    expect(dz.dropZoneProps.value['data-px-drop-over']).toBeUndefined()
     expect(dg.isDragging.value).toBe(false)
     expect(() => {
       stopEv()
       ro.stop()
       io.stop()
       mo.stop()
-      dz.stop()
       dg.cancel()
     }).not.toThrow()
+    // Calling stop on SSR no-op zone is also safe
+    expect(() => dz.stop()).not.toThrow()
+  })
+
+  it('does not leak watchers or mutate global zone state across SSR useDropZone calls', async () => {
+    const { effectScope, ref, nextTick } = await import('vue')
+    const disabled = ref(false)
+    const scope = effectScope()
+    const onDragLeave = vi.fn()
+    const dz = scope.run(() =>
+      useDropZone(null, { id: 'ssr-zone', disabled, onDragLeave }),
+    )!
+    expect(dz.dropZoneProps.value['data-px-drop-disabled']).toBeUndefined()
+    disabled.value = true
+    await nextTick()
+    expect(dz.dropZoneProps.value['data-px-drop-disabled']).toBe('')
+    // No stop() called on dz; verify scope.effects is empty (no watch created in SSR)
+    expect(scope.effects?.length ?? 0).toBe(0)
+    scope.stop()
   })
 })

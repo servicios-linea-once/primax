@@ -122,16 +122,72 @@ describe('useIntersectionObserver', () => {
     expect(instances[2]!.init?.rootMargin).toBeUndefined()
   })
 
-  it('reconnects on root/target/disabled changes and handles unsupported env', async () => {
+  it('recovers from DOMException SyntaxError on malformed rootMargin', async () => {
+    const el = document.createElement('div')
+    const origIO = globalThis.IntersectionObserver
+    let seenMargin: string | undefined = 'initial'
+    class DomExcIO implements IntersectionObserver {
+      readonly root = null
+      readonly rootMargin = '0px'
+      readonly thresholds = [0]
+      constructor(
+        _cb: IntersectionObserverCallback,
+        init?: IntersectionObserverInit,
+      ) {
+        if (init?.rootMargin) {
+          throw new DOMException('Invalid rootMargin', 'SyntaxError')
+        }
+        seenMargin = init?.rootMargin
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return []
+      }
+    }
+    globalThis.IntersectionObserver = DomExcIO
+    try {
+      const handle = useIntersectionObserver(el, vi.fn(), {
+        rootMargin: 'bad',
+      })
+      await nextTick()
+      expect(seenMargin).toBeUndefined()
+      handle.stop()
+    } finally {
+      globalThis.IntersectionObserver = origIO
+    }
+  })
+
+  it('tracks multi-target isIntersecting accurately across partial entry batches', async () => {
+    const a = document.createElement('div')
+    const b = document.createElement('div')
+    const handle = useIntersectionObserver([a, b], vi.fn())
+    await nextTick()
+
+    instances[0]!.trigger([makeEntry(a, true)])
+    expect(handle.isIntersecting.value).toBe(true)
+
+    instances[0]!.trigger([makeEntry(b, false)])
+    expect(handle.isIntersecting.value).toBe(true)
+
+    instances[0]!.trigger([makeEntry(a, false)])
+    expect(handle.isIntersecting.value).toBe(false)
+    handle.stop()
+  })
+
+  it('reconnects on root/target/disabled changes, disconnects active scope, and handles unsupported env', async () => {
     const rootA = document.createElement('div')
     const rootB = document.createElement('div')
-    const el = document.createElement('div')
+    const elA = document.createElement('div')
+    const elB = document.createElement('div')
     const rootRef = ref<Element | null>(rootA)
+    const targetRef = ref<Element | null>(elA)
     const disabled = ref(false)
     const scope = effectScope()
 
     scope.run(() => {
-      useIntersectionObserver(el, vi.fn(), { root: rootRef, disabled })
+      useIntersectionObserver(targetRef, vi.fn(), { root: rootRef, disabled })
     })
     await nextTick()
     expect(instances[0]!.init?.root).toBe(rootA)
@@ -141,17 +197,63 @@ describe('useIntersectionObserver', () => {
     expect(instances[0]!.disconnect).toHaveBeenCalledTimes(1)
     expect(instances[1]!.init?.root).toBe(rootB)
 
-    disabled.value = true
+    targetRef.value = elB
     await nextTick()
     expect(instances[1]!.disconnect).toHaveBeenCalledTimes(1)
+    expect(instances[2]!.observed).toEqual([elB])
+
+    disabled.value = true
+    await nextTick()
+    expect(instances[2]!.disconnect).toHaveBeenCalledTimes(1)
+
+    disabled.value = false
+    await nextTick()
+    expect(instances).toHaveLength(4)
 
     scope.stop()
+    expect(instances[3]!.disconnect).toHaveBeenCalledTimes(1)
 
     // @ts-expect-error simulating unsupported environment
     globalThis.IntersectionObserver = undefined
-    const unsupported = useIntersectionObserver(el, vi.fn())
+    const unsupported = useIntersectionObserver(elA, vi.fn())
     expect(unsupported.isSupported).toBe(false)
     expect(unsupported.isIntersecting.value).toBe(false)
     expect(() => unsupported.stop()).not.toThrow()
+  })
+
+  it('disconnects observer when observe() throws mid-loop', async () => {
+    const a = document.createElement('div')
+    const b = document.createElement('div')
+    const origIO = globalThis.IntersectionObserver
+    const disconnect = vi.fn()
+    class ThrowingIO implements IntersectionObserver {
+      readonly root = null
+      readonly rootMargin = '0px'
+      readonly thresholds = [0]
+      private count = 0
+      observe() {
+        if (++this.count === 2) throw new RangeError('boom')
+      }
+      unobserve() {}
+      disconnect() {
+        disconnect()
+      }
+      takeRecords() {
+        return []
+      }
+    }
+    globalThis.IntersectionObserver = ThrowingIO
+    try {
+      const scope = effectScope()
+      expect(() =>
+        scope.run(() => {
+          useIntersectionObserver([a, b], vi.fn())
+        }),
+      ).toThrow('boom')
+      scope.stop()
+      expect(disconnect).toHaveBeenCalledTimes(1)
+    } finally {
+      globalThis.IntersectionObserver = origIO
+    }
   })
 })

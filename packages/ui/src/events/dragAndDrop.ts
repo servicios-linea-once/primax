@@ -204,6 +204,20 @@ export function useDropZone<T = unknown>(
     },
   }
 
+  const dropZoneProps = computed<PXDropZoneProps>(() => ({
+    'data-px-drop-over': isOver.value ? '' : undefined,
+    'data-px-drop-disabled': isDisabled.value ? '' : undefined,
+  }))
+
+  if (typeof document === 'undefined') {
+    return {
+      isOver,
+      activePayload,
+      dropZoneProps,
+      stop: () => {},
+    }
+  }
+
   activeDropZones.add(zone)
 
   const stopWatch = watch(isDisabled, (disabled) => {
@@ -214,18 +228,13 @@ export function useDropZone<T = unknown>(
 
   const stop = () => {
     stopWatch()
+    activeDropZones.delete(zone)
     if (isOver.value) {
       activeDragSession?.clearZone(zone)
     }
-    activeDropZones.delete(zone)
   }
 
   registerScopeCleanup(stop)
-
-  const dropZoneProps = computed<PXDropZoneProps>(() => ({
-    'data-px-drop-over': isOver.value ? '' : undefined,
-    'data-px-drop-disabled': isDisabled.value ? '' : undefined,
-  }))
 
   return {
     isOver,
@@ -262,9 +271,10 @@ export function useDraggable<T = unknown>(
   const session: ActiveDragSession = {
     clearZone(zone) {
       if (activeZone !== zone || !currentPayload) return
+      const payload = currentPayload
       activeZone = null
       activeDropZoneId.value = null
-      zone.leave(currentPayload as PXDragPayload<unknown>)
+      zone.leave(payload as PXDragPayload<unknown>)
     },
   }
 
@@ -279,14 +289,22 @@ export function useDraggable<T = unknown>(
 
   function setHoverZone(nextZone: InternalDropZone | null) {
     if (nextZone === activeZone || !currentPayload) return
-    if (activeZone) {
-      activeZone.leave(currentPayload as PXDragPayload<unknown>)
-    }
+    const payload = currentPayload
+    const prevZone = activeZone
     activeZone = nextZone
     activeDropZoneId.value = nextZone ? nextZone.getId() : null
-    if (nextZone) {
-      nextZone.enter(currentPayload as PXDragPayload<unknown>)
+    if (prevZone) {
+      prevZone.leave(payload as PXDragPayload<unknown>)
     }
+    if (
+      !nextZone ||
+      !isDragging.value ||
+      !currentPayload ||
+      activeZone !== nextZone
+    ) {
+      return
+    }
+    nextZone.enter(payload as PXDragPayload<unknown>)
   }
 
   function detachWindowListeners() {
@@ -316,17 +334,23 @@ export function useDraggable<T = unknown>(
     const payload = currentPayload
     const zone = activeZone
     const pos = position.value
-    const dropZoneId = !cancelled && zone ? zone.getId() : null
+    const canDrop =
+      !cancelled &&
+      zone !== null &&
+      !zone.isDisabled() &&
+      zone.accept(payload as PXDragPayload<unknown>)
+    const dropZoneId = canDrop && zone ? zone.getId() : null
+
+    resetState()
 
     if (zone) {
-      if (cancelled) {
-        zone.leave(payload as PXDragPayload<unknown>)
-      } else {
+      if (canDrop) {
         zone.drop(payload as PXDragPayload<unknown>, pos)
+      } else {
+        zone.leave(payload as PXDragPayload<unknown>)
       }
     }
 
-    resetState()
     options.onDragEnd?.(payload, dropZoneId, cancelled)
   }
 
@@ -350,15 +374,26 @@ export function useDraggable<T = unknown>(
     const rawDy = pe.clientY - startY
 
     if (pendingStart && !isDragging.value) {
+      if (activeDragSession !== null) {
+        resetState()
+        return
+      }
       const dist = Math.hypot(rawDx, rawDy)
       if (threshold > 0 && dist < threshold) return
+      const payload = currentPayload
+      if (!payload) {
+        resetState()
+        return
+      }
       pendingStart = false
       isDragging.value = true
       activeDragSession = session
-      if (currentPayload) options.onDragStart?.(currentPayload)
+      options.onDragStart?.(payload)
+      if (!isDragging.value || !currentPayload) return
     }
 
-    if (!currentPayload) return
+    const payload = currentPayload
+    if (!payload) return
     const clamped = clampAxis(rawDx, rawDy, axis)
     const nextPos: PXDragPosition = {
       x: startX + clamped.x,
@@ -370,10 +405,11 @@ export function useDraggable<T = unknown>(
       findZoneAtPoint(
         pe.clientX,
         pe.clientY,
-        currentPayload as PXDragPayload<unknown>,
+        payload as PXDragPayload<unknown>,
       ),
     )
-    options.onDragMove?.(currentPayload, nextPos, clamped)
+    if (!isDragging.value || !currentPayload) return
+    options.onDragMove?.(payload, nextPos, clamped)
   }
 
   function handlePointerUp(ev: Event) {
@@ -392,9 +428,12 @@ export function useDraggable<T = unknown>(
 
   function handleWindowKeydown(ev: Event) {
     const ke = ev as KeyboardEvent
-    if (ke.key === 'Escape' && (isDragging.value || pendingStart)) {
+    if (ke.key !== 'Escape') return
+    if (isDragging.value) {
       ke.preventDefault()
       finishDrag(true)
+    } else if (pendingStart) {
+      resetState()
     }
   }
 
@@ -414,7 +453,14 @@ export function useDraggable<T = unknown>(
   }
 
   function onPointerDown(ev: Event) {
-    if (isDisabled.value || activeDragSession !== null) return
+    if (
+      isDisabled.value ||
+      pendingStart ||
+      isDragging.value ||
+      activeDragSession !== null
+    ) {
+      return
+    }
     const pe = ev as PointerEvent
     if (pe.button !== 0) return
     pointerId = readPointerId(pe)
@@ -435,9 +481,10 @@ export function useDraggable<T = unknown>(
 
     const isToggleKey = ke.key === ' ' || ke.key === 'Enter'
     if (!isKeyboardDragging.value) {
-      if (!isToggleKey || activeDragSession !== null) return
+      if (!isToggleKey || pendingStart || activeDragSession !== null) return
       ke.preventDefault()
-      currentPayload = makePayload()
+      const payload = makePayload()
+      currentPayload = payload
       startX = 0
       startY = 0
       position.value = { x: 0, y: 0 }
@@ -445,9 +492,11 @@ export function useDraggable<T = unknown>(
       isDragging.value = true
       isKeyboardDragging.value = true
       activeDragSession = session
-      const zones = getCompatibleZones(currentPayload as PXDragPayload<unknown>)
+      attachWindowListeners()
+      options.onDragStart?.(payload)
+      if (!isDragging.value || !currentPayload) return
+      const zones = getCompatibleZones(payload as PXDragPayload<unknown>)
       setHoverZone(zones[0] ?? null)
-      options.onDragStart?.(currentPayload)
       return
     }
 
@@ -482,13 +531,14 @@ export function useDraggable<T = unknown>(
       return
     }
 
-    if (!currentPayload) return
+    const payload = currentPayload
+    if (!payload) return
     ke.preventDefault()
     const clamped = clampAxis(delta.value.x + dx, delta.value.y + dy, axis)
     delta.value = clamped
     position.value = { x: clamped.x, y: clamped.y }
 
-    const zones = getCompatibleZones(currentPayload as PXDragPayload<unknown>)
+    const zones = getCompatibleZones(payload as PXDragPayload<unknown>)
     if (zones.length > 0) {
       const idx = activeZone ? zones.indexOf(activeZone) : -1
       const nextIdx =
@@ -499,13 +549,21 @@ export function useDraggable<T = unknown>(
           : (idx + stepIdx + zones.length) % zones.length
       setHoverZone(zones[nextIdx] ?? null)
     }
-    options.onDragMove?.(currentPayload, position.value, clamped)
+    if (!isDragging.value || !currentPayload) return
+    options.onDragMove?.(payload, position.value, clamped)
   }
+
+  const stopDisabledWatch = watch(isDisabled, (disabled) => {
+    if (disabled && (isDragging.value || pendingStart)) {
+      finishDrag(true)
+    }
+  })
 
   const stopPointerDown = useEventListener(target, 'pointerdown', onPointerDown)
   const stopKeydown = useEventListener(target, 'keydown', onKeydown)
 
   registerScopeCleanup(() => {
+    stopDisabledWatch()
     cancel()
     stopPointerDown()
     stopKeydown()

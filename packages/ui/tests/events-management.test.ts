@@ -206,4 +206,50 @@ describe('useEventListener', () => {
       stopBad()
     }).not.toThrow()
   })
+
+  it('does not attach if stopped synchronously before post-flush', async () => {
+    const el = document.createElement('div')
+    const handler = vi.fn()
+    const stop = useEventListener(el, 'click', handler)
+    stop()
+    await nextTick()
+    el.dispatchEvent(new MouseEvent('click'))
+    expect(handler).not.toHaveBeenCalled()
+  })
+})
+
+describe('createEventBus stale cleanup after clear', () => {
+  it('does not delete a new listener set when stale unsub or once runs after clear()', () => {
+    const bus = createEventBus<{ x: number }>()
+    const calls: string[] = []
+    const unsub1 = bus.on('x', () => calls.push('old'))
+    bus.clear('x')
+    bus.on('x', () => calls.push('new'))
+    unsub1()
+    expect(bus.listenerCount('x')).toBe(1)
+    bus.emit('x', 1)
+    expect(calls).toEqual(['new'])
+
+    bus.clear('x')
+    bus.on('x', () => {
+      bus.clear('x')
+      bus.on('x', () => calls.push('fresh'))
+    })
+    bus.once('x', () => calls.push('stale-once'))
+    bus.emit('x', 2)
+    expect(bus.listenerCount('x')).toBe(1)
+    calls.length = 0
+    bus.emit('x', 3)
+    expect(calls).toEqual(['fresh'])
+  })
+
+  it('handles duplicate registration cleanly', () => {
+    const bus = createEventBus<{ x: number }>()
+    const fn = vi.fn()
+    bus.on('x', fn)
+    bus.on('x', fn)
+    expect(bus.listenerCount('x')).toBe(2)
+    bus.off('x', fn)
+    expect(bus.listenerCount('x')).toBe(0)
+  })
 })

@@ -61,6 +61,10 @@ export function useResizeObserver(
       if (disabled || elements.length === 0) return
       const ro = new ResizeObserver(callback)
       observer = ro
+      onCleanup(() => {
+        ro.disconnect()
+        if (observer === ro) observer = null
+      })
       const box = resolveBox(options.box)
       for (const el of elements) {
         if (box) {
@@ -77,10 +81,6 @@ export function useResizeObserver(
           ro.observe(el)
         }
       }
-      onCleanup(() => {
-        ro.disconnect()
-        if (observer === ro) observer = null
-      })
     },
     { immediate: true, flush: 'post' },
   )

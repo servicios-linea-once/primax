@@ -93,13 +93,13 @@ export function useMutationObserver(
       if (disabled || elements.length === 0) return
       const mo = new MutationObserver(callback)
       observer = mo
-      for (const el of elements) {
-        mo.observe(el, init)
-      }
       onCleanup(() => {
         mo.disconnect()
         if (observer === mo) observer = null
       })
+      for (const el of elements) {
+        mo.observe(el, init)
+      }
     },
     { immediate: true, flush: 'post' },
   )

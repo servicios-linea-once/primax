@@ -428,3 +428,362 @@ describe('useDraggable and useDropZone (keyboard)', () => {
     scope.stop()
   })
 })
+
+describe('useDraggable and useDropZone (review regressions)', () => {
+  it('clears state, session, and listeners when onDrop throws or calls cancel()', async () => {
+    const src = document.createElement('div')
+    const zThrow = document.createElement('div')
+    const zReenter = document.createElement('div')
+    mockRect(zThrow, 0, 0, 100, 100)
+    mockRect(zReenter, 200, 0, 100, 100)
+    const onDragEnd = vi.fn()
+    const scope = effectScope()
+
+    const { d, dzThrow } = scope.run(() => {
+      const dzThrow = useDropZone(zThrow, {
+        id: 'throw',
+        onDrop: () => {
+          throw new Error('drop-boom')
+        },
+      })
+      const d = useDraggable(src, {
+        id: 'item',
+        data: () => 'v',
+        threshold: 0,
+        onDragEnd,
+      })
+      useDropZone(zReenter, {
+        id: 'reenter',
+        onDrop: () => {
+          d.cancel()
+        },
+      })
+      return { d, dzThrow }
+    })!
+    await nextTick()
+
+    // onDrop throws -> session cleared, no deadlock, can start a new drag
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 10 }),
+    )
+    expect(dzThrow.activePayload.value?.id).toBe('item')
+    const captured: string[] = []
+    const onErr = (ev: ErrorEvent) => {
+      ev.preventDefault()
+      captured.push(
+        ev.error instanceof Error ? ev.error.message : String(ev.message),
+      )
+    }
+    window.addEventListener('error', onErr)
+    try {
+      window.dispatchEvent(
+        pointerEvent('pointerup', { pointerId: 1, clientX: 10, clientY: 10 }),
+      )
+    } finally {
+      window.removeEventListener('error', onErr)
+    }
+    expect(captured).toEqual(['drop-boom'])
+    expect(d.isDragging.value).toBe(false)
+    expect(d.activeDropZoneId.value).toBeNull()
+
+    // Re-entering cancel() inside onDrop must NOT double-call onDragEnd
+    onDragEnd.mockClear()
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 2, clientX: 0, clientY: 0 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 2, clientX: 220, clientY: 10 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointerup', { pointerId: 2, clientX: 220, clientY: 10 }),
+    )
+    expect(onDragEnd).toHaveBeenCalledTimes(1)
+    expect(onDragEnd).toHaveBeenCalledWith(expect.anything(), 'reenter', false)
+    scope.stop()
+  })
+
+  it('cancels drag when draggable becomes disabled mid-drag and prevents pendingStart hijack', async () => {
+    const srcA = document.createElement('div')
+    const srcB = document.createElement('div')
+    const disabledA = ref(false)
+    const onEndA = vi.fn()
+    const onStartB = vi.fn()
+    const scope = effectScope()
+
+    const { a, b } = scope.run(() => ({
+      a: useDraggable(srcA, {
+        id: 'a',
+        data: () => 'a',
+        threshold: 5,
+        disabled: disabledA,
+        onDragEnd: onEndA,
+      }),
+      b: useDraggable(srcB, {
+        id: 'b',
+        data: () => 'b',
+        threshold: 5,
+        onDragStart: onStartB,
+      }),
+    }))!
+    await nextTick()
+
+    // Second pointer on same element during pendingStart is ignored
+    srcA.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 }),
+    )
+    srcA.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 2, clientX: 50, clientY: 50 }),
+    )
+    // Concurrent pendingStart on B
+    srcB.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 3, clientX: 0, clientY: 0 }),
+    )
+
+    // A crosses threshold first using pointerId 1 (not hijacked by 2)
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 0 }),
+    )
+    expect(a.isDragging.value).toBe(true)
+
+    // B crossing threshold second must NOT hijack activeDragSession
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 3, clientX: 10, clientY: 0 }),
+    )
+    expect(b.isDragging.value).toBe(false)
+    expect(onStartB).not.toHaveBeenCalled()
+
+    // Disabling A mid-drag cancels immediately
+    disabledA.value = true
+    await nextTick()
+    expect(a.isDragging.value).toBe(false)
+    expect(onEndA).toHaveBeenCalledWith(expect.anything(), null, true)
+    scope.stop()
+  })
+
+  it('orders keyboard onDragStart before onDragEnter and handles re-entrant cancel() safely', async () => {
+    const src = document.createElement('div')
+    const zone = document.createElement('div')
+    const order: string[] = []
+    const onDragMove = vi.fn()
+    const scope = effectScope()
+
+    const { d } = scope.run(() => {
+      const d = useDraggable(src, {
+        id: 'k',
+        data: () => 'v',
+        onDragStart: () => order.push('start'),
+        onDragMove,
+      })
+      useDropZone(zone, {
+        id: 'z',
+        onDragEnter: () => {
+          order.push('enter')
+          d.cancel()
+        },
+      })
+      return { d }
+    })!
+    await nextTick()
+
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    expect(order).toEqual(['start', 'enter'])
+    expect(d.isDragging.value).toBe(false)
+    expect(d.activeDropZoneId.value).toBeNull()
+    expect(onDragMove).not.toHaveBeenCalled()
+    scope.stop()
+  })
+
+  it('cancels same-tick disabled/rejecting zone on drop and supports window Escape in keyboard mode', async () => {
+    const src = document.createElement('div')
+    const zone = document.createElement('div')
+    mockRect(zone, 0, 0, 100, 100)
+    const disabled = ref(false)
+    const allow = ref(true)
+    const onDrop = vi.fn()
+    const onLeave = vi.fn()
+    const onEnd = vi.fn()
+    const scope = effectScope()
+
+    const { d } = scope.run(() => {
+      useDropZone(zone, {
+        id: 'z',
+        disabled,
+        accept: () => allow.value,
+        onDrop,
+        onDragLeave: onLeave,
+      })
+      return {
+        d: useDraggable(src, {
+          id: 'item',
+          data: () => 'v',
+          threshold: 4,
+          onDragEnd: onEnd,
+        }),
+      }
+    })!
+    await nextTick()
+
+    // Escape during pendingStart does NOT call preventDefault()
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 }),
+    )
+    const escPending = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      cancelable: true,
+    })
+    window.dispatchEvent(escPending)
+    expect(escPending.defaultPrevented).toBe(false)
+
+    // Same-tick accept() -> false before pointerup treats drop as leave
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 2, clientX: 0, clientY: 0 }),
+    )
+    // Exact threshold equality (4px) activates drag
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 2, clientX: 4, clientY: 0 }),
+    )
+    expect(d.isDragging.value).toBe(true)
+    expect(d.activeDropZoneId.value).toBe('z')
+    allow.value = false
+    window.dispatchEvent(
+      pointerEvent('pointerup', { pointerId: 2, clientX: 4, clientY: 0 }),
+    )
+    expect(onDrop).not.toHaveBeenCalled()
+    expect(onLeave).toHaveBeenCalledTimes(1)
+    expect(onEnd).toHaveBeenLastCalledWith(expect.anything(), null, false)
+
+    // Window-level Escape cancels keyboard drag even when focus left target
+    allow.value = true
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    expect(d.isKeyboardDragging.value).toBe(true)
+    const escKb = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      cancelable: true,
+    })
+    window.dispatchEvent(escKb)
+    expect(escKb.defaultPrevented).toBe(true)
+    expect(d.isDragging.value).toBe(false)
+    expect(onEnd).toHaveBeenLastCalledWith(expect.anything(), null, true)
+
+    // cancel() mid-drag cancels cleanly
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    d.cancel()
+    expect(d.isDragging.value).toBe(false)
+    expect(onEnd).toHaveBeenLastCalledWith(expect.anything(), null, true)
+    scope.stop()
+  })
+
+  it('removes zone from registry even if onDragLeave throws on stop()', async () => {
+    const src = document.createElement('div')
+    const zone = document.createElement('div')
+    mockRect(zone, 0, 0, 100, 100)
+    const scope = effectScope()
+    const { dz, d } = scope.run(() => ({
+      dz: useDropZone(zone, {
+        id: 'boom',
+        onDragLeave: () => {
+          throw new Error('leave-boom')
+        },
+      }),
+      d: useDraggable(src, { id: 'x', data: () => 'x', threshold: 0 }),
+    }))!
+    await nextTick()
+
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 10 }),
+    )
+    expect(() => dz.stop()).toThrow('leave-boom')
+    expect(d.activeDropZoneId.value).toBeNull()
+
+    // Zone must no longer be hit-tested after throwing stop()
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 20, clientY: 20 }),
+    )
+    expect(d.activeDropZoneId.value).toBeNull()
+    d.cancel()
+    scope.stop()
+  })
+
+  it('supports axis y, ArrowUp, ignores editable/modified keys and mismatched pointercancel', async () => {
+    const src = document.createElement('div')
+    const textarea = document.createElement('textarea')
+    const select = document.createElement('select')
+    const ce = document.createElement('div')
+    ce.setAttribute('contenteditable', 'true')
+    src.append(textarea, select, ce)
+    const scope = effectScope()
+
+    const d = scope.run(() =>
+      useDraggable(src, { id: 'y', data: () => 1, axis: 'y', threshold: 0 }),
+    )!
+    await nextTick()
+
+    for (const el of [textarea, select, ce]) {
+      el.dispatchEvent(
+        new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
+      )
+    }
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', metaKey: true, bubbles: true }),
+    )
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', altKey: true, bubbles: true }),
+    )
+    expect(d.isKeyboardDragging.value).toBe(false)
+
+    // Keyboard ArrowUp moves negative y while x remains 0
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowUp',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    expect(d.delta.value).toEqual({ x: 0, y: -16 })
+    d.cancel()
+
+    // Mismatched pointercancel does not cancel active pointer drag
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 10, clientY: 10 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 40, clientY: 25 }),
+    )
+    expect(d.delta.value).toEqual({ x: 0, y: 15 })
+    window.dispatchEvent(pointerEvent('pointercancel', { pointerId: 99 }))
+    expect(d.isDragging.value).toBe(true)
+    d.cancel()
+    scope.stop()
+  })
+})

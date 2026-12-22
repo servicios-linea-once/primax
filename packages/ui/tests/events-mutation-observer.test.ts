@@ -78,7 +78,12 @@ describe('useMutationObserver', () => {
     await Promise.resolve()
     expect(cb).toHaveBeenCalledTimes(1)
 
+    disabled.value = false
+    await nextTick()
     scope.stop()
+    b.appendChild(document.createElement('em'))
+    await Promise.resolve()
+    expect(cb).toHaveBeenCalledTimes(1)
 
     const origMO = globalThis.MutationObserver
     // @ts-expect-error simulating unsupported environment
@@ -88,6 +93,38 @@ describe('useMutationObserver', () => {
       expect(unsupported.isSupported).toBe(false)
       expect(unsupported.takeRecords()).toEqual([])
       expect(() => unsupported.stop()).not.toThrow()
+    } finally {
+      globalThis.MutationObserver = origMO
+    }
+  })
+
+  it('disconnects observer when observe() throws mid-loop', async () => {
+    const a = document.createElement('div')
+    const b = document.createElement('div')
+    const origMO = globalThis.MutationObserver
+    const disconnect = vi.fn()
+    class ThrowingMO implements MutationObserver {
+      private count = 0
+      observe() {
+        if (++this.count === 2) throw new RangeError('boom')
+      }
+      disconnect() {
+        disconnect()
+      }
+      takeRecords() {
+        return []
+      }
+    }
+    globalThis.MutationObserver = ThrowingMO
+    try {
+      const scope = effectScope()
+      expect(() =>
+        scope.run(() => {
+          useMutationObserver([a, b], vi.fn())
+        }),
+      ).toThrow('boom')
+      scope.stop()
+      expect(disconnect).toHaveBeenCalledTimes(1)
     } finally {
       globalThis.MutationObserver = origMO
     }

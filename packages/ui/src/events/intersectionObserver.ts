@@ -55,6 +55,16 @@ function resolveRoot(
   return resolveElement(value as PXMaybeElement)
 }
 
+function isSyntaxError(err: unknown): boolean {
+  return (
+    err instanceof SyntaxError ||
+    (typeof err === 'object' &&
+      err !== null &&
+      'name' in err &&
+      err.name === 'SyntaxError')
+  )
+}
+
 function createObserver(
   callback: IntersectionObserverCallback,
   init: IntersectionObserverInit,
@@ -62,7 +72,7 @@ function createObserver(
   try {
     return new IntersectionObserver(callback, init)
   } catch (err) {
-    if (err instanceof SyntaxError && init.rootMargin !== undefined) {
+    if (isSyntaxError(err) && init.rootMargin !== undefined) {
       const rest: IntersectionObserverInit = { ...init }
       delete rest.rootMargin
       return new IntersectionObserver(callback, rest)
@@ -118,6 +128,7 @@ export function useIntersectionObserver(
         return
       }
       const pending = new Set<Element>(elements)
+      const intersecting = new Set<Element>()
       const init: IntersectionObserverInit = { root }
       if (options.rootMargin !== undefined) {
         init.rootMargin = options.rootMargin
@@ -127,7 +138,11 @@ export function useIntersectionObserver(
       }
 
       const io = createObserver((entries, inst) => {
-        isIntersecting.value = entries.some((entry) => entry.isIntersecting)
+        for (const entry of entries) {
+          if (entry.isIntersecting) intersecting.add(entry.target)
+          else intersecting.delete(entry.target)
+        }
+        isIntersecting.value = intersecting.size > 0
         callback(entries, inst)
         if (options.once) {
           for (const entry of entries) {
@@ -143,12 +158,11 @@ export function useIntersectionObserver(
       }, init)
 
       observer = io
-      for (const el of elements) io.observe(el)
-
       onCleanup(() => {
         io.disconnect()
         if (observer === io) observer = null
       })
+      for (const el of elements) io.observe(el)
     },
     { immediate: true, flush: 'post' },
   )
