@@ -83,8 +83,15 @@ export function compareCalendarDates(
   return 0
 }
 
+function createUtcDate(year: number, month: number, day: number): Date {
+  const utc = new Date(0)
+  utc.setUTCFullYear(year, month - 1, day)
+  utc.setUTCHours(0, 0, 0, 0)
+  return utc
+}
+
 export function addDays(date: PXCalendarDate, amount: number): PXCalendarDate {
-  const utc = new Date(Date.UTC(date.year, date.month - 1, date.day + amount))
+  const utc = createUtcDate(date.year, date.month, date.day + amount)
   return {
     year: utc.getUTCFullYear(),
     month: utc.getUTCMonth() + 1,
@@ -122,9 +129,7 @@ export function buildMonthGrid(
     month: options.month,
     day: 1,
   }
-  const firstWeekday = new Date(
-    Date.UTC(options.year, options.month - 1, 1),
-  ).getUTCDay()
+  const firstWeekday = createUtcDate(options.year, options.month, 1).getUTCDay()
   const leading = (firstWeekday - weekStartsOn + 7) % 7
   const startDate = addDays(firstOfMonth, -leading)
 

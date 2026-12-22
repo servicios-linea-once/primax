@@ -148,7 +148,10 @@ export function resolvePassThroughSlots(
   ])
   for (const slot of names) {
     if (isUnsafeKey(slot)) continue
-    const reserved = reservedMap?.[slot] ?? []
+    const reserved =
+      reservedMap && Object.hasOwn(reservedMap, slot)
+        ? (reservedMap[slot] ?? [])
+        : []
     out[slot] = resolvePassThrough(
       mergePassThrough(
         base && Object.hasOwn(base, slot) ? base[slot] : undefined,

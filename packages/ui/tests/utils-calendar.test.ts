@@ -121,4 +121,23 @@ describe('calendarEngine date helpers', () => {
     expect(sunGrid).toHaveLength(42)
     expect(sunGrid[0]?.iso).toBe('2026-11-29')
   })
+
+  it('preserves years 0..99 in addDays and buildMonthGrid without Date.UTC 1900 offset', () => {
+    expect(parseIsoDate('0050-01-01')).toEqual({ year: 50, month: 1, day: 1 })
+    expect(addDays({ year: 50, month: 1, day: 1 }, 1)).toEqual({
+      year: 50,
+      month: 1,
+      day: 2,
+    })
+    expect(addDays({ year: 0, month: 1, day: 1 }, 0)).toEqual({
+      year: 0,
+      month: 1,
+      day: 1,
+    })
+
+    const grid = buildMonthGrid({ year: 50, month: 1, weekStartsOn: 1 })
+    expect(grid).toHaveLength(42)
+    expect(grid.filter((d) => d.inCurrentMonth)).toHaveLength(31)
+    expect(grid.find((d) => d.iso === '0050-01-01')?.inCurrentMonth).toBe(true)
+  })
 })

@@ -30,7 +30,7 @@ describe('createLocaleEngine', () => {
       createLocaleEngine({
         locale: 'es',
         messages: { es: { test: '{constructor}' } },
-      }).t('test', {}),
+      }).t('test', { constructor: 'bad' }),
     ).toBe('{constructor}')
 
     const evil = JSON.parse('{"__proto__":{"polluted":"yes"},"ok":"Listo"}')
@@ -55,8 +55,10 @@ describe('createLocaleEngine', () => {
     ).toContain('2026')
     expect(engine.compareStrings('a', 'b')).toBeLessThan(0)
 
-    // Invalid currency/locale must not throw
+    // Invalid currency/locale/date must not throw
     expect(engine.formatCurrency(42, 'NOT_A_CODE')).toBe('42')
+    expect(() => engine.formatDate(new Date(NaN))).not.toThrow()
+    expect(engine.formatDate(new Date(NaN))).toBe('Invalid Date')
     const bad = createLocaleEngine({ locale: 'invalid_locale_tag___' })
     expect(bad.formatNumber(10.5)).toBe('10.5')
     expect(() => bad.formatDate(new Date(Date.UTC(2026, 0, 1)))).not.toThrow()

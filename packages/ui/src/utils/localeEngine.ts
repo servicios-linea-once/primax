@@ -127,7 +127,11 @@ export function createLocaleEngine(
       }
       return fmt.format(value)
     } catch {
-      return value instanceof Date ? value.toISOString() : String(value)
+      return value instanceof Date
+        ? Number.isNaN(value.getTime())
+          ? String(value)
+          : value.toISOString()
+        : String(value)
     }
   }
 

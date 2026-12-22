@@ -69,4 +69,13 @@ describe('passThroughEngine', () => {
     )
     expect(slots.root).toEqual({ class: 'r-base r-ext' })
   })
+
+  it('ignores Object.prototype keys when looking up reservedMap in resolvePassThroughSlots', () => {
+    const slots = resolvePassThroughSlots(
+      { toString: { id: 'ok', innerHTML: '<b>x</b>' } },
+      undefined,
+      {},
+    )
+    expect(slots.toString).toEqual({ id: 'ok' })
+  })
 })
