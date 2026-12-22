@@ -21,14 +21,16 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
       - name: Buscar patrones comunes de secretos
         run: pnpm check:secrets
       - name: Buscar patrones comunes en el historial disponible
@@ -36,9 +38,15 @@ jobs:
         run: pnpm check:secrets --history
       - name: Instalar las dependencias fijadas
         run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Verificar tokens DTCG generados
+        if: runner.os == 'Linux'
+        run: pnpm tokens:check
       - name: Ejecutar ESLint
         if: runner.os == 'Linux'
         run: pnpm lint
+      - name: Verificar formato Prettier
+        if: runner.os == 'Linux'
+        run: pnpm format:check
       - name: Ejecutar pruebas unitarias y de hidratación
         run: pnpm test
       - name: Instalar Chromium y sus dependencias en Linux
@@ -49,6 +57,9 @@ jobs:
         run: pnpm --filter @primaxui/playground exec playwright-core install chromium
       - name: Compilar, verificar tipos y probar el playground
         run: pnpm test:e2e
+      - name: Verificar empaquetado y tipos públicos (publint + attw)
+        if: runner.os == 'Linux'
+        run: pnpm pkg:check
       - name: Verificar el presupuesto de tamaño
         run: pnpm check:bundle
       - name: Consultar avisos de dependencias de gravedad alta o crítica
@@ -77,6 +88,7 @@ jobs:
           npm install --prefix "$consumer" --offline --ignore-scripts --no-audit --no-fund --legacy-peer-deps "$RUNNER_TEMP/$artifact" "$RUNNER_TEMP/$motion" "$RUNNER_TEMP/$presets"
           test -f "$consumer/node_modules/@primaxui/ui/THIRD_PARTY_NOTICES.md"
           test -f "$consumer/node_modules/@primaxui/ui/dist/index.d.ts"
+          test -f "$consumer/node_modules/@primaxui/ui/dist/palettes.css"
           node --test "$consumer/tests/package-exports.test.mjs"
           pnpm --filter @primaxui/playground exec vue-tsc --noEmit -p "$consumer"
           pnpm --filter @primaxui/playground exec vite build "$consumer"

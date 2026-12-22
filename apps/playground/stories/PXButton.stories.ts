@@ -3,7 +3,7 @@ import { PXButton } from '@primaxui/ui'
 
 const meta = {
   component: PXButton,
-  render: args => ({
+  render: (args) => ({
     components: { PXButton },
     setup: () => ({ args }),
     template: '<PXButton v-bind="args">Revisar</PXButton>',

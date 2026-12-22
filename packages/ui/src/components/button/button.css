@@ -1,10 +1,10 @@
-.px-color-primary { --px-button-color: var(--px-primary); }
-.px-color-neutral { --px-button-color: var(--px-neutral); }
-.px-color-secondary { --px-button-color: var(--px-secondary); }
-.px-color-success { --px-button-color: var(--px-success); }
-.px-color-info { --px-button-color: var(--px-info); }
-.px-color-warning { --px-button-color: var(--px-warning); }
-.px-color-error { --px-button-color: var(--px-error); }
+.px-color-primary { --px-button-color: var(--px-primary); --px-button-on-color: var(--px-on-primary); }
+.px-color-neutral { --px-button-color: var(--px-neutral); --px-button-on-color: var(--px-on-neutral, var(--px-on-primary)); }
+.px-color-secondary { --px-button-color: var(--px-secondary); --px-button-on-color: var(--px-on-secondary, var(--px-on-primary)); }
+.px-color-success { --px-button-color: var(--px-success); --px-button-on-color: var(--px-on-success, var(--px-on-primary)); }
+.px-color-info { --px-button-color: var(--px-info); --px-button-on-color: var(--px-on-info, var(--px-on-primary)); }
+.px-color-warning { --px-button-color: var(--px-warning); --px-button-on-color: var(--px-on-warning, var(--px-on-primary)); }
+.px-color-error { --px-button-color: var(--px-error); --px-button-on-color: var(--px-on-error, var(--px-on-primary)); }
 
 .px-button {
   --px-tone: var(--px-button-color, var(--px-primary));
@@ -26,7 +26,7 @@
 .px-button-solid,
 .px-button-gradient {
   background-color: var(--px-tone);
-  color: var(--px-on-primary);
+  color: var(--px-button-on-color, var(--px-on-primary));
 }
 
 .px-button-solid:where(:enabled, :any-link):hover {
@@ -78,11 +78,26 @@
 }
 
 .px-button-gradient {
-  background-image: linear-gradient(120deg, var(--px-tone), var(--px-deep));
+  background-image: var(--px-gradient-image, linear-gradient(120deg, var(--px-tone), var(--px-deep)));
 }
 
 .px-button-gradient:where(:enabled, :any-link):hover {
-  background-image: linear-gradient(120deg, var(--px-deep), var(--px-tone));
+  background-image: var(--px-gradient-image, linear-gradient(120deg, var(--px-deep), var(--px-tone)));
+}
+
+@keyframes px-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.px-button-gradient-animated {
+  background-size: 200% 200%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .px-button-gradient-animated:where(:enabled, :any-link) {
+    animation: px-gradient-shift 4s ease infinite;
+  }
 }
 
 .px-button:where(:enabled, :any-link):active {
@@ -93,5 +108,6 @@
   .px-button {
     border-color: ButtonText;
     background-image: none;
+    animation: none;
   }
 }

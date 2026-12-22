@@ -8,14 +8,20 @@ const durations = {
 
 export type ProfileName = keyof typeof durations | 'custom'
 
-export function profile(name: ProfileName = 'smooth', customMs?: number): {
+export function profile(
+  name: ProfileName = 'smooth',
+  customMs?: number,
+): {
   durationMs: number
   diagnostic?: string
 } {
   if (name !== 'custom') return { durationMs: durations[name] }
 
   if (customMs === undefined || !Number.isFinite(customMs) || customMs < 0) {
-    return { durationMs: 0, diagnostic: 'customMs must be a finite, non-negative number.' }
+    return {
+      durationMs: 0,
+      diagnostic: 'customMs must be a finite, non-negative number.',
+    }
   }
   return { durationMs: customMs }
 }

@@ -1,0 +1,47 @@
+# Plantilla de publicación segura mediante npm Trusted Publishing (OIDC) + Changesets.
+# NO se ejecuta automáticamente: solo mediante workflow_dispatch y tras autorizar publicación,
+# completar CFG.002 (marca + org @primaxui en npm) y retirar private: true del paquete objetivo.
+name: Release (OIDC Template)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Ejecutar solo verificación y changeset status sin publicar'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm tokens:check
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm pkg:check
+      - run: pnpm check:bundle
+      - run: pnpm exec changeset status
+      - name: Publicar con OIDC (solo cuando dry_run sea false)
+        if: inputs.dry_run == false
+        run: pnpm exec changeset publish --provenance

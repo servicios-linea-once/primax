@@ -15,7 +15,9 @@ describe('PXInput', () => {
     expect(wrapper.get('label').attributes('for')).toBe(field.element.id)
     expect(field.attributes('name')).toBe('name')
     expect(field.attributes('aria-invalid')).toBe('true')
-    expect(field.attributes('aria-describedby')).toBe('hint ' + wrapper.get('[role=alert]').attributes('id'))
+    expect(field.attributes('aria-describedby')).toBe(
+      'hint ' + wrapper.get('[role=alert]').attributes('id'),
+    )
     await field.setValue('Ana')
     expect(wrapper.emitted('update:modelValue')).toEqual([['Ana']])
     await wrapper.setProps({ error: '' })
@@ -25,9 +27,14 @@ describe('PXInput', () => {
   })
 
   it('preserves explicit IDs and disabled state on the server', async () => {
-    const html = await renderToString(h(PXInput, {
-      label: 'Nombre', modelValue: 'Ana', id: 'name', disabled: true,
-    }))
+    const html = await renderToString(
+      h(PXInput, {
+        label: 'Nombre',
+        modelValue: 'Ana',
+        id: 'name',
+        disabled: true,
+      }),
+    )
     const page = new DOMParser().parseFromString(html, 'text/html')
     const input = page.querySelector<HTMLInputElement>('#name')
     expect(input?.disabled).toBe(true)

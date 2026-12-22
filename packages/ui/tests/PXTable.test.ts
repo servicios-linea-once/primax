@@ -40,18 +40,26 @@ describe('PXTable', () => {
 
   it('respects the parent selection when controlled', async () => {
     const wrapper = mount(PXTable, {
-      props: { ...props, selectable: true, selected: [2], 'onUpdate:selected': () => {} },
+      props: {
+        ...props,
+        selectable: true,
+        selected: [2],
+        'onUpdate:selected': () => {},
+      },
     })
     expect(wrapper.get('thead input').element.indeterminate).toBe(true)
     await wrapper.get('tbody input').setValue(true)
     expect(wrapper.emitted('update:selected')?.[0]).toEqual([[2, 10]])
     await wrapper.setProps({ selected: [3] })
-    expect(wrapper.findAll('tbody input').map(input => input.element.checked)).toEqual([false, true])
+    expect(
+      wrapper.findAll('tbody input').map((input) => input.element.checked),
+    ).toEqual([false, true])
   })
 
   it('sorts the entire dataset before slicing, resetting the page and preserving source order', async () => {
     const wrapper = mount(PXTable, { props })
-    const names = () => wrapper.findAll('tbody td:last-child').map(cell => cell.text())
+    const names = () =>
+      wrapper.findAll('tbody td:last-child').map((cell) => cell.text())
     expect(names()).toEqual(['Bruno', 'Ángela'])
     await wrapper.get('nav button:last-child').trigger('click')
     expect(names()).toEqual(['Carlos'])
@@ -61,11 +69,13 @@ describe('PXTable', () => {
     expect(wrapper.get('[aria-sort]').attributes('aria-sort')).toBe('ascending')
     await code.trigger('click')
     expect(names()).toEqual(['Bruno', 'Ángela'])
-    expect(wrapper.get('[aria-sort]').attributes('aria-sort')).toBe('descending')
+    expect(wrapper.get('[aria-sort]').attributes('aria-sort')).toBe(
+      'descending',
+    )
     await name.trigger('click')
     expect(names()).toEqual(['Ángela', 'Bruno'])
     expect(wrapper.findAll('[aria-sort]')).toHaveLength(1)
-    expect(props.rows.map(row => row.id)).toEqual([10, 3, 2])
+    expect(props.rows.map((row) => row.id)).toEqual([10, 3, 2])
   })
 
   it('keeps a valid page after the last row disappears and handles invalid page sizes', async () => {
@@ -79,7 +89,9 @@ describe('PXTable', () => {
   })
 
   it('hides stale records and controls while loading or showing an error', async () => {
-    const wrapper = mount(PXTable, { props: { ...props, selectable: true, loading: true } })
+    const wrapper = mount(PXTable, {
+      props: { ...props, selectable: true, loading: true },
+    })
     expect(wrapper.get('table').attributes('aria-busy')).toBe('true')
     expect(wrapper.get('[role=status]').text()).toContain('Cargando')
     expect(wrapper.get('td').attributes('colspan')).toBe('3')
@@ -99,7 +111,8 @@ describe('PXTable', () => {
   })
 
   it('hydrates a partial selection without losing keyboard activation targets', async () => {
-    const render = () => h(PXTable, { ...props, selectable: true, selected: [3] })
+    const render = () =>
+      h(PXTable, { ...props, selectable: true, selected: [3] })
     const container = document.createElement('div')
     container.innerHTML = await renderToString(createSSRApp({ render }))
     const header = container.querySelector<HTMLInputElement>('thead input')!

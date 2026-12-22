@@ -13,6 +13,11 @@ const columns = [{ key: 'name', label: 'Nombre' }] as const
     <PXInput v-model="name" label="Nombre" />
     <PXButton @click="open = true">Revisar</PXButton>
     <PXDialog v-model="open" title="Confirmación">{{ name }}</PXDialog>
-    <PXTable caption="Participantes" :columns="columns" :rows="rows" row-key="id" />
+    <PXTable
+      caption="Participantes"
+      :columns="columns"
+      :rows="rows"
+      row-key="id"
+    />
   </main>
 </template>

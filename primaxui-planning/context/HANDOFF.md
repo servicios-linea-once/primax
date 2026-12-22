@@ -1,5 +1,17 @@
 # Handoff
 
+## 22 de diciembre · Sistema de Diseño (DS) + Endurecimiento CFG y Arquitectura
+
+Se implementaron y verificaron conjuntamente las mejoras aprobadas de **Sistema de Diseño (`DS.001`–`DS.032`)** y **Configuración/Arquitectura (`CFG`)**:
+
+- **Tokens DTCG 2025.10 y OKLCH:** fuente única en `packages/ui/tokens/primaxui.tokens.json` compilada con `scripts/build-tokens.mjs` (`pnpm tokens:build` / `tokens:check`) a `tokens.generated.css` (`4 561 B`, usando `light-dark()` + `--px-density-scale` en `:root,[data-px-density]`) y entrada opcional `@primaxui/ui/palettes.css` (`13 782 B`, 288 tonos Tailwind v4 con `--px-tw-neutral-*`).
+- **Temas, contraste y accesibilidad:** soporte dual `[data-px-theme]` + `.dark` + `prefers-color-scheme`, alto contraste `[data-px-contrast='high']` + `prefers-contrast: more`, `forced-colors: active` en los 4 componentes, y `--px-on-<color>` por color semántico.
+- **Escalas, degradados, `ui`/`pt` e i18n:** 8 tamaños (`2xs`–`3xl`), 5 densidades (`dense`, `compact`, `default`, `comfortable`, `spacious`), radios, sombras, motor seguro de degradados (`linear`/`radial`/`conic`, `from`/`via`/`to`, `animated` con `reduced-motion`), slots `ui` + `pt` sanitizado (`resolvePt` bloquea `innerHTML`, `on*` string, `javascript:` y atributos reservados), e i18n sin dependencias (`es`/`en` con `providePXLocale`, `locale` y `messages`).
+- **Arquitectura y supply-chain:** `pnpm-workspace.yaml` migrado a `catalog:` + `minimumReleaseAgeStrict: true`; `tsconfig.base.json` endurecido con `erasableSyntaxOnly: true` y `noUncheckedIndexedAccess: true` (guard en `packages/motion/src/animate.ts`); `renovate.json`; `scripts/check-packages.mjs` (`publint --strict` + `attw` en 🟢 para los 3 paquetes y 7 entrypoints JS/TS, con `scripts/prepare-ui-dist.mjs` normalizando `.d.ts`).
+- **CI/CD y seguridad:** `.github/workflows/ci.yml` fijado por **commit SHA** (`checkout@v7.0.1`, `setup-node@v7.2.0`, `pnpm/action-setup@v6.1.1`), caché pnpm, `tokens:check`, `format:check` y `pkg:check`; plantilla manual `.github/workflows/release.yml` con **npm Trusted Publishing (OIDC)**; `scripts/check-secrets.mjs` ampliado (Slack, Stripe, Google API, JWT y `.env`).
+- **Formato y WebKit:** `prettier --write` aplicado a todo el repo (`format:check` OK) y corregido el bug real de foco de WebKit en `PXDialog.vue` al reabrir rápidamente tras `inert`/`leaving`.
+- **Verificación local:** `tokens:check`, `lint`, `format:check`, `typecheck`, `pkg:check` (`publint` + `attw` 🟢), `pnpm test` (**96/96**: `ui` 52, `motion` 28, `motion-presets` 16), `check:bundle` (UI JS `39 969 / 49 152 B` raw · `11 376 / 14 336 B` gzip; UI CSS `13 727 / 16 384 B` raw · `3 382 / 4 096 B` gzip; playground entry `107 955 / 118 784 B`; chunks `5 047 / 8 192 B`), `check:secrets` + `--history` (`0` hallazgos), `pnpm audit --audit-level high` (`0` críticas, `0` altas, `3` moderadas), **E2E 90/90** (**Chromium 30/30, Firefox 30/30, WebKit 30/30**), SBOM actualizado (**543 componentes**).
+
 ## 22 de diciembre · CFG.001–CFG.025 · Actualización de herramientas, auditoría y pruebas
 
 Se completó la instalación y verificación de las herramientas pendientes en Linux x64 (`Node v22.23.5`, `pnpm 12.15.0`): `vitest@4.1.12`, `@vitest/coverage-v8@4.1.12`, `jsdom@31.3.0`, `playwright-core@1.66.1`, `eslint@10.17.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.77.0`, `eslint-plugin-vue@10.14.0`, `globals@17.15.1`, `prettier@3.10.3`, `turbo@2.11.17`, `@changesets/cli@3.2.0`, `storybook@11.0.7`, `@storybook/vue3-vite@11.0.7` y `@storybook/addon-a11y@11.0.7`.

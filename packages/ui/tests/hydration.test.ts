@@ -8,12 +8,15 @@ function inputApp() {
   return createSSRApp({
     setup() {
       const name = ref('')
-      return () => h(PXInput, {
-        label: 'Nombre',
-        modelValue: name.value,
-        error: name.value ? undefined : 'Completa el nombre',
-        'onUpdate:modelValue': value => { name.value = value },
-      })
+      return () =>
+        h(PXInput, {
+          label: 'Nombre',
+          modelValue: name.value,
+          error: name.value ? undefined : 'Completa el nombre',
+          'onUpdate:modelValue': (value) => {
+            name.value = value
+          },
+        })
     },
   })
 }
@@ -29,7 +32,9 @@ test('hydrates the generated field and error IDs and preserves two-way binding',
     client.mount(host)
     expect(host.querySelector('input')).toBe(before)
     expect(host.querySelector('label')?.htmlFor).toBe(before.id)
-    expect(before.getAttribute('aria-describedby')).toBe(host.querySelector('[role=alert]')?.id)
+    expect(before.getAttribute('aria-describedby')).toBe(
+      host.querySelector('[role=alert]')?.id,
+    )
     before.value = 'Elena'
     before.dispatchEvent(new Event('input', { bubbles: true }))
     await nextTick()

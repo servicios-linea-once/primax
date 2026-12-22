@@ -3,6 +3,17 @@ packages:
   - packages/*
 allowBuilds:
   esbuild: false
+minimumReleaseAgeStrict: true
+catalog:
+  vue: ^3.5.0
+  '@vue/server-renderer': ^3.5.0
+  '@vitejs/plugin-vue': ^6.0.0
+  typescript: ~5.9.3
+  vite: ^7.0.0
+  vitest: 4.1.12
+  '@vitest/coverage-v8': 4.1.12
+  jsdom: 31.3.0
+  vue-tsc: ^3.0.0
 minimumReleaseAgeExclude:
   - '@typescript-eslint/eslint-plugin@8.77.0'
   - '@typescript-eslint/parser@8.77.0'

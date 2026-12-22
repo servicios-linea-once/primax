@@ -16,10 +16,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./palettes.css": "./dist/palettes.css"
   },
   "scripts": {
-    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node ../../scripts/prepare-ui-dist.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {
@@ -27,17 +28,17 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
-    "@vitejs/plugin-vue": "^6.0.0",
-    "@vitest/coverage-v8": "4.1.12",
-    "@vue/server-renderer": "^3.5.0",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vue/server-renderer": "catalog:",
     "@vue/test-utils": "^2.4.6",
-    "jsdom": "31.3.0",
+    "jsdom": "catalog:",
     "tailwind-variants": "^3.2.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "~5.9.3",
-    "vite": "^7.0.0",
-    "vitest": "4.1.12",
-    "vue": "^3.5.0",
-    "vue-tsc": "^3.0.0"
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
   }
 }

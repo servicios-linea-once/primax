@@ -27,10 +27,21 @@ export function createController(durationMs: number, now: () => number) {
   }
 
   return {
-    get progress() { sync(); return duration ? position / duration : 1 },
-    get currentTime() { sync(); return position },
-    get reversed() { return direction === -1 },
-    get result() { sync(); return result },
+    get progress() {
+      sync()
+      return duration ? position / duration : 1
+    },
+    get currentTime() {
+      sync()
+      return position
+    },
+    get reversed() {
+      return direction === -1
+    },
+    get result() {
+      sync()
+      return result
+    },
     play,
     resume: play,
     pause() {
@@ -43,7 +54,8 @@ export function createController(durationMs: number, now: () => number) {
     },
     seek(ms: number) {
       sync()
-      if (!result && Number.isFinite(ms)) position = Math.min(duration, Math.max(0, ms))
+      if (!result && Number.isFinite(ms))
+        position = Math.min(duration, Math.max(0, ms))
     },
     finish,
     cancel() {

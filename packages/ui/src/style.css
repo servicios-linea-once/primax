@@ -1,83 +1,9 @@
 @layer theme, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './tokens.generated.css';
 @import './components/button/button.css' layer(utilities);
 @source './components';
-
-:root {
-  --px-space-1: 0.25rem;
-  --px-space-2: 0.5rem;
-  --px-space-3: 0.75rem;
-  --px-space-4: 1rem;
-  --px-space-6: 1.5rem;
-  --px-radius-control: var(--px-space-2);
-  --px-radius-panel: var(--px-space-3);
-  --px-indigo-300: #b9afff;
-  --px-indigo-700: #4234bf;
-}
-
-:root,
-[data-px-density='default'] {
-  --px-control-sm: 2rem;
-  --px-control-md: 2.5rem;
-  --px-control-lg: 3rem;
-  --px-cell-padding: var(--px-space-3);
-  --px-panel-padding: var(--px-space-6);
-}
-
-[data-px-density='compact'] {
-  --px-control-sm: 1.875rem;
-  --px-control-md: 2.125rem;
-  --px-control-lg: 2.5rem;
-  --px-cell-padding: var(--px-space-1);
-  --px-panel-padding: var(--px-space-4);
-}
-
-[data-px-theme='light'] {
-  color-scheme: light;
-}
-
-:root,
-[data-px-theme='light'] {
-  --px-canvas: #f5f7fc;
-  --px-surface: #ffffff;
-  --px-text: #151c30;
-  --px-muted: #46516b;
-  --px-border: #707c98;
-  --px-divider: #d8dff0;
-  --px-primary: var(--px-indigo-700);
-  --px-neutral: #475569;
-  --px-secondary: #7136aa;
-  --px-success: #106543;
-  --px-info: #075985;
-  --px-warning: #8a410e;
-  --px-primary-hover: #33269c;
-  --px-on-primary: #ffffff;
-  --px-surface-hover: #edf0fb;
-  --px-focus: #4d3bd9;
-  --px-error: #ad1835;
-}
-
-[data-px-theme='dark'] {
-  color-scheme: dark;
-  --px-canvas: #111527;
-  --px-surface: #1b2136;
-  --px-text: #f4f6ff;
-  --px-muted: #bec8e0;
-  --px-border: #8995b2;
-  --px-divider: #39445e;
-  --px-primary: var(--px-indigo-300);
-  --px-neutral: #cbd5e1;
-  --px-secondary: #d6baff;
-  --px-success: #70e5af;
-  --px-info: #7dd3fc;
-  --px-warning: #fcd178;
-  --px-primary-hover: #d1c9ff;
-  --px-on-primary: #21164e;
-  --px-surface-hover: #29324c;
-  --px-focus: #c5bcff;
-  --px-error: #ffabb9;
-}
 
 @layer utilities {
   .px-button {
@@ -101,10 +27,29 @@
   .px-dialog {
     border-radius: var(--px-dialog-radius, var(--px-radius-panel));
     padding: var(--px-dialog-padding, var(--px-panel-padding));
+    box-shadow: var(--px-dialog-shadow, var(--px-shadow-lg));
   }
 
   .px-table-cell {
     padding-block: var(--px-table-cell-padding, var(--px-cell-padding));
     padding-inline: var(--px-space-3);
+  }
+}
+
+@media (forced-colors: active) {
+  .px-input,
+  .px-dialog {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .px-table,
+  .px-table-cell {
+    border-color: CanvasText;
+  }
+
+  .px-input:focus-visible,
+  .px-button:focus-visible {
+    outline-color: Highlight;
   }
 }

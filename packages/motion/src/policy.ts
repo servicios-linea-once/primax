@@ -11,7 +11,14 @@ export function resolvePolicy(
 ): Policy {
   let profile: Policy['profile'] = 'smooth'
   let durationMs = 200
-  const times = { none: 0, minimal: 100, smooth: 200, expressive: 300, cinematic: 500, custom: 0 }
+  const times = {
+    none: 0,
+    minimal: 100,
+    smooth: 200,
+    expressive: 300,
+    cinematic: 500,
+    custom: 0,
+  }
   for (const layer of layers) {
     if (layer.profile) {
       profile = layer.profile
@@ -19,7 +26,16 @@ export function resolvePolicy(
     }
     if (layer.durationMs !== undefined) durationMs = layer.durationMs
   }
-  const disabled = reduced || layers[0]?.profile === 'none' || profile === 'none' ||
-    layers.some(layer => layer.disabled) || !Number.isFinite(durationMs) || !(maxMs > 0)
-  return { profile, disabled, durationMs: disabled ? 0 : Math.max(0, Math.min(durationMs, maxMs)) }
+  const disabled =
+    reduced ||
+    layers[0]?.profile === 'none' ||
+    profile === 'none' ||
+    layers.some((layer) => layer.disabled) ||
+    !Number.isFinite(durationMs) ||
+    !(maxMs > 0)
+  return {
+    profile,
+    disabled,
+    durationMs: disabled ? 0 : Math.max(0, Math.min(durationMs, maxMs)),
+  }
 }

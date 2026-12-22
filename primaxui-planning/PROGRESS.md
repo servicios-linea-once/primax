@@ -22,49 +22,49 @@ Plan: 700 fases, 310 componentes. Completadas: 0. Fase inicial: CFG.001. Primax 
 | CFG.012 | EN_CURSO | Codex | [Tailwind CSS 4](phases/cfg/cfg.012-tailwind-css-4.md) · CSS distribuido (8 931 B) verificado en Vite y Nuxt 4.7.1. |
 | CFG.013 | EN_CURSO | Codex | [Tailwind Variants](phases/cfg/cfg.013-tailwind-variants.md) · 147 combinaciones verificadas. |
 | CFG.014 | EN_CURSO | Codex | [Namespace PX y exportaciones](phases/cfg/cfg.014-namespace-px-y-exports.md) · Entradas públicas y nombres PX verificados. |
-| CFG.015 | EN_CURSO | Codex | [ESLint y formato](phases/cfg/cfg.015-eslint-y-formato.md) · `eslint@10.17.0` OK (0 errores). `prettier@3.10.3` instalado (43 archivos pendientes de formateo). |
-| CFG.016 | EN_CURSO | Codex | [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: UI 96,5 %, Presets 100 %, Motion 87,95 % (`vue.ts` 63,15 %). |
-| CFG.017 | EN_CURSO | Codex | [Playwright y navegadores](phases/cfg/cfg.017-playwright-y-navegadores.md) · `1.66.1`: Chromium 30/30, Firefox 30/30, WebKit 29/30 (`playground.test.mjs:421`). |
+| CFG.015 | EN_CURSO | Codex | [ESLint y formato](phases/cfg/cfg.015-eslint-y-formato.md) · `eslint@10.17.0` OK y `prettier --write` aplicado (`format:check` en verde y en CI). |
+| CFG.016 | EN_CURSO | Codex | [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: **96/96** pruebas OK (UI 96,5 %, Presets 100 %, Motion 87,95 %). |
+| CFG.017 | EN_CURSO | Codex | [Playwright y navegadores](phases/cfg/cfg.017-playwright-y-navegadores.md) · `1.66.1` + fix foco WebKit en `PXDialog.vue`: **Chromium 30/30, Firefox 30/30, WebKit 30/30**. |
 | CFG.018 | EN_CURSO | Codex | [Storybook y axe](phases/cfg/cfg.018-storybook-y-axe-core.md) · `storybook@11.0.7` build OK con `addon-a11y`. Pendiente inspección interactiva y lector de pantalla. |
-| CFG.019 | EN_CURSO | Codex | [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions Node 24 (`checkout@v7`, `setup-node@v7`, `pnpm/action-setup@v6`), `ubuntu-latest` y `pnpm lint` añadidos. Pendiente corrida final. |
-| CFG.020 | EN_CURSO | Codex | [Secretos y dependencias](phases/cfg/cfg.020-escaneo-secretos-y-dependencias.md) · 0 secretos (926 árbol / 854 historial). `pnpm audit --audit-level high`: 0 críticas, 0 altas, 3 moderadas. |
-| CFG.021 | EN_CURSO | Codex | [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md) · SBOM regenerado (489 componentes) y validado contra CycloneDX 1.6 JSON Schema (`valid: true`). |
-| CFG.022 | EN_CURSO | Codex | [Changesets y distribución](phases/cfg/cfg.022-changesets-y-publicaci-n.md) · `@changesets/cli@3.2.0` instalado; `changeset status` OK. |
-| CFG.023 | EN_CURSO | Codex | [Política de dependencias y tamaño](phases/cfg/cfg.023-pol-tica-de-dependencias-y-presupuesto-bundle.md) · `check:bundle` OK en los 4 presupuestos. |
+| CFG.019 | EN_CURSO | Codex | [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions fijadas por SHA (`checkout@v7.0.1`, `setup-node@v7.2.0`, `pnpm/action-setup@v6.1.1`), caché pnpm, `tokens:check`, `format:check` y `pkg:check`. |
+| CFG.020 | EN_CURSO | Codex | [Secretos y dependencias](phases/cfg/cfg.020-escaneo-secretos-y-dependencias.md) · Escaneo ampliado (`0` hallazgos). `pnpm audit --audit-level high`: `0` críticas, `0` altas, `3` moderadas. |
+| CFG.021 | EN_CURSO | Codex | [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md) · `DEPENDENCY_LICENSES.json` (539 paquetes) y `sbom.cdx.json` (543 componentes) actualizados. |
+| CFG.022 | EN_CURSO | Codex | [Changesets y distribución](phases/cfg/cfg.022-changesets-y-publicaci-n.md) · `@changesets/cli@3.2.0` OK + plantilla manual `release.yml` con OIDC Trusted Publishing. |
+| CFG.023 | EN_CURSO | Codex | [Política de dependencias y tamaño](phases/cfg/cfg.023-pol-tica-de-dependencias-y-presupuesto-bundle.md) · `check:bundle` raw+gzip OK en los 4 presupuestos. |
 | CFG.024 | EN_CURSO | Codex | [Memoria y coordinación](phases/cfg/cfg.024-memoria-agentes-y-concurrencia.md) · `PROGRESS`/`HANDOFF` actualizados. `slm` no presente en entorno Linux remoto. |
 | CFG.025 | EN_CURSO | Codex | [Referencias y paridad funcional](phases/cfg/cfg.025-fork-nuxt-ui-de-referencia-y-pruebas-de-paridad.md) · PrimeVue `4.5.3` `CheckboxRowSelectionDoc.vue` verificado HTTP 200. |
-| DS.001 | EN_CURSO | Codex | Primera escala de espaciado, radios y tonos índigo. |
-| DS.002 | EN_CURSO | Codex | Siete colores semánticos en claro y oscuro. |
-| DS.003 | EN_CURSO | Codex | Personalización de botón, campo, diálogo y tabla. |
-| DS.004 | PENDIENTE | — | — |
-| DS.005 | PENDIENTE | — | — |
-| DS.006 | PENDIENTE | — | — |
-| DS.007 | PENDIENTE | — | — |
-| DS.008 | EN_CURSO | Codex | 24 pares de contraste por tema comprobados en Chrome. |
-| DS.009 | EN_CURSO | Codex | Solid en PXButton, validación local. Plan docs/plans/DS.009.md. |
-| DS.010 | EN_CURSO | Codex | Outline en PXButton, validación local. Plan docs/plans/DS.010.md. |
-| DS.011 | EN_CURSO | Codex | Soft en PXButton, validación local. Plan docs/plans/DS.011.md. |
-| DS.012 | EN_CURSO | Codex | Subtle en PXButton, validación local. Plan docs/plans/DS.012.md. |
-| DS.013 | EN_CURSO | Codex | Ghost en PXButton, validación local. Plan docs/plans/DS.013.md. |
-| DS.014 | EN_CURSO | Codex | Link en PXButton, validación local. Plan docs/plans/DS.014.md. |
-| DS.015 | EN_CURSO | Codex | Gradient en PXButton, validación local. Plan docs/plans/DS.015.md. |
-| DS.016 | PENDIENTE | — | — |
-| DS.017 | PENDIENTE | — | — |
-| DS.018 | PENDIENTE | — | — |
-| DS.019 | PENDIENTE | — | — |
-| DS.020 | PENDIENTE | — | — |
-| DS.021 | PENDIENTE | — | — |
+| DS.001 | EN_CURSO | Codex | Fuente DTCG 2025.10 (`primaxui.tokens.json`) + `build-tokens.mjs`. |
+| DS.002 | EN_CURSO | Codex | Siete colores semánticos OKLCH + `--px-on-<color>` por color. |
+| DS.003 | EN_CURSO | Codex | Personalización de botón, campo, diálogo y tabla (`ui`, `pt`, CSS vars). |
+| DS.004 | EN_CURSO | Codex | Paleta Tailwind v4 completa (288 tonos) en `@primaxui/ui/palettes.css`. |
+| DS.005 | EN_CURSO | Codex | Colisión evitada con `--px-tw-neutral-*` y test `package-exports.test.mjs`. |
+| DS.006 | EN_CURSO | Codex | Escalas 50–950 emitidas desde Tailwind v4 en `palettes.css`. |
+| DS.007 | EN_CURSO | Codex | Tokens y colores migrados a OKLCH + `light-dark()`. |
+| DS.008 | EN_CURSO | Codex | Contraste WCAG 2.2 AA verificado en Chromium, Firefox y WebKit (canvas sRGB). |
+| DS.009 | EN_CURSO | Codex | Solid en PXButton con `--px-on-<color>`. Plan docs/plans/DS.009.md. |
+| DS.010 | EN_CURSO | Codex | Outline en PXButton, validación 90/90 E2E. Plan docs/plans/DS.010.md. |
+| DS.011 | EN_CURSO | Codex | Soft en PXButton, validación 90/90 E2E. Plan docs/plans/DS.011.md. |
+| DS.012 | EN_CURSO | Codex | Subtle en PXButton, validación 90/90 E2E. Plan docs/plans/DS.012.md. |
+| DS.013 | EN_CURSO | Codex | Ghost en PXButton, validación 90/90 E2E. Plan docs/plans/DS.013.md. |
+| DS.014 | EN_CURSO | Codex | Link en PXButton, validación 90/90 E2E. Plan docs/plans/DS.014.md. |
+| DS.015 | EN_CURSO | Codex | Gradient en PXButton, validación 90/90 E2E. Plan docs/plans/DS.015.md. |
+| DS.016 | EN_CURSO | Codex | Motor `resolveGradient` (`linear`/`radial`/`conic`, `from`/`via`/`to`, `animated` con reduced-motion). |
+| DS.017 | EN_CURSO | Codex | Escala de 8 tamaños (`2xs`–`3xl`) en `PXButton` y `PXInput`. |
+| DS.018 | EN_CURSO | Codex | Escala de radios (`none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`, `control`, `panel`). |
+| DS.019 | EN_CURSO | Codex | 5 densidades (`dense`, `compact`, `default`, `comfortable`, `spacious`) con `--px-density-scale` scoped. |
+| DS.020 | EN_CURSO | Codex | Sombras (`none`, `xs`, `sm`, `md`, `lg`, `xl`) en tokens DTCG. |
+| DS.021 | EN_CURSO | Codex | Estados interactivos, foco y bloqueo nativo verificados en 3 motores. |
 | DS.022 | PENDIENTE | — | — |
 | DS.023 | PENDIENTE | — | — |
-| DS.024 | PENDIENTE | — | — |
-| DS.025 | PENDIENTE | — | — |
-| DS.026 | PENDIENTE | — | — |
-| DS.027 | PENDIENTE | — | — |
-| DS.028 | PENDIENTE | — | — |
-| DS.029 | PENDIENTE | — | — |
-| DS.030 | PENDIENTE | — | — |
-| DS.031 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
-| DS.032 | PENDIENTE | — | — |
+| DS.024 | EN_CURSO | Codex | Slots `ui` tipados en `PXButton`, `PXInput`, `PXDialog` y `PXTable`. |
+| DS.025 | EN_CURSO | Codex | Pass-through `pt` sanitizado (`resolvePt`) con protección de atributos de seguridad. |
+| DS.026 | EN_CURSO | Codex | Modo claro dual (`[data-px-theme='light']`, `.light`, `light-dark()`). |
+| DS.027 | EN_CURSO | Codex | Modo oscuro dual (`[data-px-theme='dark']`, `.dark`, `prefers-color-scheme`). |
+| DS.028 | EN_CURSO | Codex | `[data-px-contrast='high']`, `prefers-contrast: more` y `forced-colors: active` en los 4 componentes. |
+| DS.029 | EN_CURSO | Codex | Propiedades lógicas verificadas en RTL dentro de E2E (3 motores). |
+| DS.030 | EN_CURSO | Codex | i18n sin dependencias (`es`/`en`, `providePXLocale`, `locale`, `messages`, `Intl.Collator` reactivo). |
+| DS.031 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Reduced motion en Motion y degradados animados. |
+| DS.032 | EN_CURSO | Codex | Core CSS liviano (`13 727 B` / gzip `3 382 B`) + `palettes.css` opcional separado. |
 | HEAD.001 | PENDIENTE | — | — |
 | HEAD.002 | PENDIENTE | — | — |
 | HEAD.003 | PENDIENTE | — | — |

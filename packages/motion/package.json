@@ -23,13 +23,13 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "4.1.12",
-    "@vue/server-renderer": "^3.5.0",
-    "jsdom": "31.3.0",
-    "typescript": "~5.9.3",
-    "vite": "^7.0.0",
-    "vitest": "4.1.12",
-    "vue": "^3.5.0"
+    "@vitest/coverage-v8": "catalog:",
+    "@vue/server-renderer": "catalog:",
+    "jsdom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:"
   },
   "peerDependencies": {
     "vue": "^3.5.0"

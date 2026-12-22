@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useAttrs } from 'vue'
+import { mergeClass, resolvePt } from '../../internal/customization'
+import { resolveGradient } from '../../internal/gradient'
 import { useMotion } from '../../internal/motion'
 import { buttonStyles } from './button.styles'
 import type { PXButtonProps } from './button.types'
 
 defineOptions({ name: 'PXButton', inheritAttrs: false })
 
+const attrs = useAttrs()
 const props = withDefaults(defineProps<PXButtonProps>(), {
   type: 'button',
   variant: 'solid',
@@ -22,18 +25,53 @@ const validDestination = computed(() => {
     return false
   }
 })
-const blocked = computed(() => props.disabled || props.loading || (isLink.value && !validDestination.value))
+const blocked = computed(
+  () =>
+    props.disabled ||
+    props.loading ||
+    (isLink.value && !validDestination.value),
+)
 const nativeAttrs = computed(() => {
   if (!isLink.value) return { type: props.type, disabled: blocked.value }
-  if (blocked.value) return { role: 'link', 'aria-disabled': 'true', tabindex: -1 }
+  if (blocked.value)
+    return { role: 'link', 'aria-disabled': 'true', tabindex: -1 }
   return { href: props.href }
+})
+
+const gradientMeta = computed(() =>
+  props.variant === 'gradient'
+    ? resolveGradient(props.gradient)
+    : { animated: false },
+)
+const rootPt = computed(() =>
+  resolvePt(props.pt?.root, [
+    'href',
+    'type',
+    'disabled',
+    'role',
+    'aria-disabled',
+    'tabindex',
+    'aria-busy',
+  ]),
+)
+const spinnerPt = computed(() => resolvePt(props.pt?.spinner))
+const labelPt = computed(() => resolvePt(props.pt?.label))
+const rootStyle = computed(() => {
+  const existing = (attrs.style ?? rootPt.value.style) as
+    Record<string, string> | string | undefined
+  if (!gradientMeta.value.image) return existing
+  const grad = { '--px-gradient-image': gradientMeta.value.image }
+  return typeof existing === 'object' && existing !== null
+    ? { ...grad, ...existing }
+    : grad
 })
 
 const press = useMotion('scale')
 const vPress = { beforeUnmount: press.cancel }
 
 function guardActivation(event: MouseEvent) {
-  if (!blocked.value) return press.play(event.currentTarget as HTMLElement, false)
+  if (!blocked.value)
+    return press.play(event.currentTarget as HTMLElement, false)
   event.preventDefault()
   event.stopImmediatePropagation()
 }
@@ -44,15 +82,41 @@ function guardActivation(event: MouseEvent) {
     :is="isLink ? 'a' : 'button'"
     v-press
     @click.capture="guardActivation"
-    v-bind="{ ...$attrs, ...nativeAttrs }"
-    :class="buttonStyles({ variant, size, color: color ?? (variant === 'outline' ? undefined : 'primary') })"
+    v-bind="{ ...rootPt, ...$attrs, ...nativeAttrs }"
+    :style="rootStyle"
+    :class="
+      mergeClass(
+        buttonStyles({
+          variant,
+          size,
+          color: color ?? (variant === 'outline' ? undefined : 'primary'),
+        }),
+        gradientMeta.animated && 'px-button-gradient-animated',
+        props.ui?.root,
+        rootPt.class,
+        $attrs.class,
+      )
+    "
     :aria-busy="loading || undefined"
   >
     <span
       v-if="loading"
       aria-hidden="true"
-      class="size-4 shrink-0 rounded-full border-2 border-solid border-current border-r-transparent motion-safe:animate-spin"
+      v-bind="spinnerPt"
+      :class="
+        mergeClass(
+          'size-4 shrink-0 rounded-full border-2 border-solid border-current border-r-transparent motion-safe:animate-spin',
+          props.ui?.spinner,
+          spinnerPt.class,
+        )
+      "
     />
-    <slot />
+    <span
+      v-if="props.ui?.label || props.pt?.label"
+      v-bind="labelPt"
+      :class="mergeClass(props.ui?.label, labelPt.class)"
+      ><slot
+    /></span>
+    <slot v-else />
   </component>
 </template>

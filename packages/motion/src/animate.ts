@@ -15,14 +15,20 @@ let sequence = 0
 
 function cssEffect(el: HTMLElement, frames: Keyframe[], spec: MotionSpec) {
   const { style, ownerDocument } = el
-  const properties = ['opacity', 'scale', 'transform'].filter(key => frames.some(frame => frame[key] != null))
+  const properties = ['opacity', 'scale', 'transform'].filter((key) =>
+    frames.some((frame) => frame[key] != null),
+  )
   const saved = ownerDocument.createElement('div').style
   saved.cssText = style.cssText
   let sheet: HTMLStyleElement | undefined
   let transitioning = false
 
   function restore(key: string) {
-    style.setProperty(key, saved.getPropertyValue(key), saved.getPropertyPriority(key))
+    style.setProperty(
+      key,
+      saved.getPropertyValue(key),
+      saved.getPropertyPriority(key),
+    )
   }
 
   function restoreGroup(group: 'transition' | 'animation') {
@@ -47,7 +53,8 @@ function cssEffect(el: HTMLElement, frames: Keyframe[], spec: MotionSpec) {
     }
   }
 
-  function apply(frame: Keyframe) {
+  function apply(frame: Keyframe | undefined) {
+    if (!frame) return
     for (const key of properties) {
       if (frame[key] != null) style.setProperty(key, String(frame[key]))
     }
@@ -58,9 +65,11 @@ function cssEffect(el: HTMLElement, frames: Keyframe[], spec: MotionSpec) {
     style.transition = 'none'
     apply(frames[0])
     void el.offsetWidth
-    style.transition = properties.map(key =>
-      `${key} ${spec.durationMs}ms ${spec.easing} ${spec.delayMs}ms`
-    ).join(', ')
+    style.transition = properties
+      .map(
+        (key) => `${key} ${spec.durationMs}ms ${spec.easing} ${spec.delayMs}ms`,
+      )
+      .join(', ')
     apply(frames[1])
   }
 
@@ -70,12 +79,17 @@ function cssEffect(el: HTMLElement, frames: Keyframe[], spec: MotionSpec) {
     const name = `px-motion-${++sequence}`
     sheet = ownerDocument.createElement('style')
     const rules = frames.map((frame, index) => {
-      const offset = typeof frame.offset === 'number' ? frame.offset : index / (frames.length - 1)
-      const body = properties.map(key => {
-        const value = frame[key]
-        if (value == null || /[{};]/.test(String(value))) return ''
-        return `${key}:${value};`
-      }).join('')
+      const offset =
+        typeof frame.offset === 'number'
+          ? frame.offset
+          : index / (frames.length - 1)
+      const body = properties
+        .map((key) => {
+          const value = frame[key]
+          if (value == null || /[{};]/.test(String(value))) return ''
+          return `${key}:${value};`
+        })
+        .join('')
       return `${offset * 100}%{${body}}`
     })
     sheet.textContent = `@keyframes ${name}{${rules.join('')}}`
@@ -86,9 +100,16 @@ function cssEffect(el: HTMLElement, frames: Keyframe[], spec: MotionSpec) {
   return { start, render, clear }
 }
 
-export function animate(el: HTMLElement, frames: Keyframe[], spec: MotionSpec, done?: () => void): MotionHandle {
+export function animate(
+  el: HTMLElement,
+  frames: Keyframe[],
+  spec: MotionSpec,
+  done?: () => void,
+): MotionHandle {
   const { durationMs, delayMs, easing } = spec
-  const controller = createController(durationMs + delayMs, () => performance.now())
+  const controller = createController(durationMs + delayMs, () =>
+    performance.now(),
+  )
   let native: Animation | undefined
   let css: ReturnType<typeof cssEffect> | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -167,7 +188,12 @@ export function animate(el: HTMLElement, frames: Keyframe[], spec: MotionSpec, d
   controller.play()
   if (typeof el.animate === 'function') {
     try {
-      native = el.animate(frames, { duration: durationMs, delay: delayMs, easing, fill: 'both' })
+      native = el.animate(frames, {
+        duration: durationMs,
+        delay: delayMs,
+        easing,
+        fill: 'both',
+      })
     } catch {
       // A partial WAAPI implementation may reject a supported CSS effect.
     }

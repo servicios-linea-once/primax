@@ -8,11 +8,17 @@ async function start() {
   const mode = new URLSearchParams(location.search).get('motion')
   if (mode === 'smooth' || mode === 'none') {
     const [{ createMotionPlugin }, { fade, scale }] = await Promise.all([
-      import('@primaxui/motion/vue'), import('@primaxui/motion-presets'),
+      import('@primaxui/motion/vue'),
+      import('@primaxui/motion-presets'),
     ])
-    app.use(createMotionPlugin({
-      fade, scale, observeReduced, global: { profile: mode },
-    }))
+    app.use(
+      createMotionPlugin({
+        fade,
+        scale,
+        observeReduced,
+        global: { profile: mode },
+      }),
+    )
   }
   app.mount('#app')
 }

@@ -26,10 +26,15 @@ it('invalidates stale and reentrant callbacks while isolating properties', () =>
 it('allows synchronous completion to start a replacement', () => {
   const el = document.createElement('button')
   const cancel = vi.fn()
-  animateProperty(el, 'transform', end => {
-    end()
-    return { cancel: vi.fn(), finish: end }
-  }, () => animateProperty(el, 'transform', finish => ({ finish, cancel })))
+  animateProperty(
+    el,
+    'transform',
+    (end) => {
+      end()
+      return { cancel: vi.fn(), finish: end }
+    },
+    () => animateProperty(el, 'transform', (finish) => ({ finish, cancel })),
+  )
   cancelProperty(el, 'transform')
   expect(cancel).toHaveBeenCalledOnce()
 })

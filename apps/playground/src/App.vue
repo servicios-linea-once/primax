@@ -3,8 +3,24 @@ import { PXButton, PXDialog, PXInput, PXTable } from '@primaxui/ui'
 import type { PXButtonColor, PXButtonVariant } from '@primaxui/ui'
 import { computed, ref } from 'vue'
 
-const colors = ['primary', 'neutral', 'secondary', 'success', 'info', 'warning', 'error'] as const
-const variants = ['solid', 'outline', 'soft', 'subtle', 'ghost', 'link', 'gradient'] as const
+const colors = [
+  'primary',
+  'neutral',
+  'secondary',
+  'success',
+  'info',
+  'warning',
+  'error',
+] as const
+const variants = [
+  'solid',
+  'outline',
+  'soft',
+  'subtle',
+  'ghost',
+  'link',
+  'gradient',
+] as const
 const color = ref<PXButtonColor>('primary')
 const variant = ref<PXButtonVariant>('solid')
 
@@ -21,7 +37,15 @@ const preview = ref('ready')
 const samplesAdded = ref(false)
 
 function addSamples() {
-  for (const participant of ['Alba', 'Lucía', 'Martín', 'Valeria', 'Diego', 'Ana', 'Óscar']) {
+  for (const participant of [
+    'Alba',
+    'Lucía',
+    'Martín',
+    'Valeria',
+    'Diego',
+    'Ana',
+    'Óscar',
+  ]) {
     rows.value.push({ id: rows.value.length + 1, name: participant })
   }
   samplesAdded.value = true
@@ -37,7 +61,9 @@ function save() {
   name.value = ''
 }
 const submitted = ref(false)
-const error = computed(() => submitted.value && !name.value.trim() ? 'Escribe tu nombre.' : '')
+const error = computed(() =>
+  submitted.value && !name.value.trim() ? 'Escribe tu nombre.' : '',
+)
 
 function validate(event: Event) {
   submitted.value = true
@@ -65,10 +91,20 @@ const total = ref(0)
       <header class="toolbar">
         <span class="wordmark">PrimaxUI</span>
         <div class="buttons">
-          <PXButton :variant="compact ? 'solid' : 'outline'" size="sm" :aria-pressed="compact" @click="compact = !compact">
+          <PXButton
+            :variant="compact ? 'solid' : 'outline'"
+            size="sm"
+            :aria-pressed="compact"
+            @click="compact = !compact"
+          >
             Compacto
           </PXButton>
-          <PXButton variant="outline" size="sm" :aria-pressed="dark" @click="dark = !dark">
+          <PXButton
+            variant="outline"
+            size="sm"
+            :aria-pressed="dark"
+            @click="dark = !dark"
+          >
             Tema oscuro
           </PXButton>
         </div>
@@ -84,11 +120,21 @@ const total = ref(0)
             <fieldset class="palette">
               <legend>Color</legend>
               <label v-for="tone in colors" :key="tone">
-                <input v-model="color" type="radio" name="color" :value="tone" :style="{ '--tone': 'var(--px-' + tone + ')' }" />
+                <input
+                  v-model="color"
+                  type="radio"
+                  name="color"
+                  :value="tone"
+                  :style="{ '--tone': 'var(--px-' + tone + ')' }"
+                />
                 {{ tone }}
               </label>
             </fieldset>
-            <div class="buttons variants" role="group" aria-label="Variantes de botón">
+            <div
+              class="buttons variants"
+              role="group"
+              aria-label="Variantes de botón"
+            >
               <PXButton
                 v-for="style in variants"
                 :key="style"
@@ -96,38 +142,70 @@ const total = ref(0)
                 :color="color"
                 :aria-pressed="style === variant"
                 @click="variant = style"
-              >{{ style }}</PXButton>
+                >{{ style }}</PXButton
+              >
             </div>
-            <code class="snippet">&lt;PXButton variant="{{ variant }}" color="{{ color }}"&gt;Guardar&lt;/PXButton&gt;</code>
+            <code class="snippet"
+              >&lt;PXButton variant="{{ variant }}" color="{{
+                color
+              }}"&gt;Guardar&lt;/PXButton&gt;</code
+            >
             <div class="buttons">
-              <PXButton :color="color" :variant="variant" @click="total++">Incrementar</PXButton>
-              <PXButton variant="outline" @click="total = 0">Reiniciar</PXButton>
-              <PXButton href="#input-title" variant="link" :color="color">Ir al formulario</PXButton>
+              <PXButton :color="color" :variant="variant" @click="total++"
+                >Incrementar</PXButton
+              >
+              <PXButton variant="outline" @click="total = 0"
+                >Reiniciar</PXButton
+              >
+              <PXButton href="#input-title" variant="link" :color="color"
+                >Ir al formulario</PXButton
+              >
             </div>
-            <p class="result">Total <output aria-label="total de pulsaciones">{{ total }}</output></p>
+            <p class="result">
+              Total
+              <output aria-label="total de pulsaciones">{{ total }}</output>
+            </p>
           </section>
           <section aria-labelledby="states-title">
             <h2 id="states-title">Estados</h2>
             <div class="buttons">
-              <PXButton :color="color" :variant="variant" disabled>Deshabilitado</PXButton>
-              <PXButton :color="color" :variant="variant" loading>Guardando</PXButton>
+              <PXButton :color="color" :variant="variant" disabled
+                >Deshabilitado</PXButton
+              >
+              <PXButton :color="color" :variant="variant" loading
+                >Guardando</PXButton
+              >
             </div>
           </section>
           <section aria-labelledby="input-title">
             <h2 id="input-title">Agregar participante</h2>
             <form novalidate @submit.prevent="validate">
-              <PXInput v-model="name" label="Nombre" name="name" autocomplete="name" required :error="error" />
+              <PXInput
+                v-model="name"
+                label="Nombre"
+                name="name"
+                autocomplete="name"
+                required
+                :error="error"
+              />
               <PXButton type="submit">Revisar</PXButton>
             </form>
             <PXDialog v-model="confirming" title="Confirmar participante">
               ¿Agregar a <strong>{{ confirmedName }}</strong> a la lista?
-              <template #actions><PXButton @click="save">Agregar</PXButton></template>
+              <template #actions
+                ><PXButton @click="save">Agregar</PXButton></template
+              >
             </PXDialog>
           </section>
           <section aria-labelledby="table-title">
             <h2 id="table-title">PXTable · Participantes</h2>
             <div class="table-controls">
-              <PXButton v-if="!samplesAdded" size="sm" variant="outline" @click="addSamples">
+              <PXButton
+                v-if="!samplesAdded"
+                size="sm"
+                variant="outline"
+                @click="addSamples"
+              >
                 Añadir 7 ejemplos
               </PXButton>
               <label>
@@ -148,9 +226,15 @@ const total = ref(0)
               :page-size="5"
               selectable
               :loading="preview === 'loading'"
-              :error="preview === 'error' ? 'No se pudo cargar la lista de participantes.' : ''"
+              :error="
+                preview === 'error'
+                  ? 'No se pudo cargar la lista de participantes.'
+                  : ''
+              "
             />
-            <output v-if="preview === 'ready'">{{ selected.length }} de {{ rows.length }} seleccionados</output>
+            <output v-if="preview === 'ready'"
+              >{{ selected.length }} de {{ rows.length }} seleccionados</output
+            >
           </section>
         </div>
       </section>
@@ -167,7 +251,9 @@ body {
   min-height: 100vh;
   color: var(--px-text);
   background: var(--px-canvas);
-  font: 1rem/1.55 system-ui, sans-serif;
+  font:
+    1rem/1.55 system-ui,
+    sans-serif;
 }
 
 .workspace {
@@ -298,7 +384,9 @@ form button {
 }
 
 .palette input:focus-visible {
-  box-shadow: 0 0 0 5px var(--px-surface), 0 0 0 7px var(--px-focus);
+  box-shadow:
+    0 0 0 5px var(--px-surface),
+    0 0 0 7px var(--px-focus);
 }
 
 @media (forced-colors: active) {
@@ -308,7 +396,9 @@ form button {
 }
 
 .variants [aria-pressed='true'] {
-  box-shadow: 0 0 0 2px var(--px-surface), 0 0 0 3px var(--px-border);
+  box-shadow:
+    0 0 0 2px var(--px-surface),
+    0 0 0 3px var(--px-border);
 }
 
 .snippet {
