@@ -105,6 +105,23 @@ describe('createScrollLock', () => {
     ctrl.unlock()
     expect(document.body.getAttribute('data-px-scroll-locked')).toBe('custom')
   })
+
+  it('subtracts horizontal borders from custom-container scrollbar gap', () => {
+    const container = document.createElement('div')
+    container.style.borderLeftWidth = '4px'
+    container.style.borderRightWidth = '6px'
+    container.style.borderLeftStyle = 'solid'
+    container.style.borderRightStyle = 'solid'
+    container.style.paddingRight = '10px'
+    Object.defineProperty(container, 'offsetWidth', { value: 210 })
+    Object.defineProperty(container, 'clientWidth', { value: 200 })
+    document.body.appendChild(container)
+
+    const ctrl = createScrollLock(() => container)
+    ctrl.lock()
+    expect(container.style.paddingRight).toBe('10px')
+    ctrl.unlock()
+  })
 })
 
 describe('PXDialog scroll lock integration', () => {

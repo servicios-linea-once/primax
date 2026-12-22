@@ -98,12 +98,16 @@ export function createOutsideInteraction(
     }
   }
 
+  function handlePointerCancel() {
+    pointerStartedInside = false
+  }
+
   function handleClick(event: Event) {
-    if (!isEnabled() || options.event !== 'click') return
     const startedInside = pointerStartedInside
     pointerStartedInside = false
-    if (startedInside) return
+    if (!isEnabled() || options.event !== 'click') return
     const mouseEvent = event as MouseEvent
+    if (startedInside && mouseEvent.detail !== 0) return
     if (!isEventInside(mouseEvent, getRoots())) {
       dispatchPointerOutside(mouseEvent)
     }
@@ -131,6 +135,7 @@ export function createOutsideInteraction(
     pointerStartedInside = false
     document.addEventListener('pointerdown', handlePointerDownCapture, true)
     if (options.event === 'click') {
+      document.addEventListener('pointercancel', handlePointerCancel, true)
       document.addEventListener('click', handleClick, true)
     }
     if (options.detectFocusOutside !== false) {
@@ -144,6 +149,7 @@ export function createOutsideInteraction(
     pointerStartedInside = false
     if (typeof document === 'undefined') return
     document.removeEventListener('pointerdown', handlePointerDownCapture, true)
+    document.removeEventListener('pointercancel', handlePointerCancel, true)
     document.removeEventListener('click', handleClick, true)
     document.removeEventListener('focusin', handleFocusIn, true)
   }

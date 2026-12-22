@@ -104,6 +104,158 @@ describe('PXDismissableLayer', () => {
     expect(events).toEqual(['child'])
   })
 
+  it('keeps sibling topmost layer clickable when an unrelated layer disables outside pointer events', async () => {
+    const first = mount(PXDismissableLayer, {
+      props: { disableOutsidePointerEvents: true },
+      attachTo: document.body,
+    })
+    mounted.push(first)
+    await nextTick()
+
+    const sibling = mount(PXDismissableLayer, {
+      props: { disableOutsidePointerEvents: false },
+      attachTo: document.body,
+    })
+    mounted.push(sibling)
+    await nextTick()
+
+    expect(document.body.style.pointerEvents).toBe('none')
+    expect(sibling.attributes('data-px-layer-active')).toBe('true')
+    expect((sibling.element as HTMLElement).style.pointerEvents).toBe('auto')
+  })
+
+  it('hands Escape back to parent after child unmounts, supports active toggling, teleported child Escape, cancellation and disabling ancestor', async () => {
+    const events: string[] = []
+    const outside = document.createElement('button')
+    document.body.appendChild(outside)
+
+    const App = defineComponent({
+      props: { showChild: Boolean, parentDisables: Boolean },
+      setup(props) {
+        return () =>
+          h(
+            PXDismissableLayer,
+            {
+              class: 'parent',
+              disableOutsidePointerEvents: props.parentDisables,
+              onDismiss: (r: string) => events.push(`parent:${r}`),
+            },
+            {
+              default: () =>
+                props.showChild
+                  ? h(
+                      Teleport,
+                      { to: 'body' },
+                      h(PXDismissableLayer, {
+                        class: 'teleported-child',
+                        onDismiss: (r: string) => events.push(`child:${r}`),
+                      }),
+                    )
+                  : null,
+            },
+          )
+      },
+    })
+
+    const wrapper = mount(App, {
+      props: { showChild: true, parentDisables: true },
+      attachTo: document.body,
+    })
+    mounted.push(wrapper)
+    await nextTick()
+
+    const childEl = document.body.querySelector(
+      '.teleported-child',
+    ) as HTMLElement
+    expect(childEl.getAttribute('data-px-layer-active')).toBe('true')
+    expect(childEl.style.pointerEvents).toBe('auto')
+
+    pressEscape()
+    expect(events).toEqual(['child:escape'])
+
+    await wrapper.setProps({ showChild: false })
+    await nextTick()
+    pressEscape()
+    expect(events).toEqual(['child:escape', 'parent:escape'])
+  })
+
+  it('supports canceling pointerDownOutside, focusOutside and interactOutside, plus dynamic active and ignore updates', async () => {
+    const outside = document.createElement('button')
+    const dynamicIgnored = document.createElement('button')
+    document.body.append(outside, dynamicIgnored)
+
+    const onDismiss = vi.fn()
+    const wrapper = mount(PXDismissableLayer, {
+      props: {
+        active: true,
+        ignore: [],
+        onPointerDownOutside: (e: CustomEvent) => e.preventDefault(),
+        onFocusOutside: (e: CustomEvent) => e.preventDefault(),
+        onDismiss,
+      },
+      attachTo: document.body,
+    })
+    mounted.push(wrapper)
+    await nextTick()
+
+    outside.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    outside.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    expect(onDismiss).not.toHaveBeenCalled()
+
+    await wrapper.setProps({
+      onPointerDownOutside: undefined,
+      onInteractOutside: (e: CustomEvent) => e.preventDefault(),
+      ignore: [dynamicIgnored],
+    })
+    await nextTick()
+    dynamicIgnored.dispatchEvent(
+      new MouseEvent('pointerdown', { bubbles: true }),
+    )
+    outside.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    expect(onDismiss).not.toHaveBeenCalled()
+
+    await wrapper.setProps({ active: false })
+    await nextTick()
+    expect(wrapper.attributes('data-px-layer-active')).toBeUndefined()
+    await wrapper.setProps({ active: true })
+    await nextTick()
+    expect(wrapper.attributes('data-px-layer-active')).toBe('true')
+  })
+
+  it('sanitizes dangerous attrs and falls back safely for unsafe or void tags', () => {
+    const unsafeTags = [
+      'script',
+      'template',
+      'noscript',
+      'textarea',
+      'img',
+      'input',
+    ]
+    for (const tag of unsafeTags) {
+      const w = mount(PXDismissableLayer, {
+        props: { as: tag },
+        attachTo: document.body,
+      })
+      mounted.push(w)
+      expect(w.element.tagName, tag).toBe('DIV')
+    }
+
+    const sanitized = mount(PXDismissableLayer, {
+      attrs: {
+        as: undefined,
+        innerHTML: '<b>xss</b>',
+        onclick: 'alert(1)',
+        href: 'javascript:alert(1)',
+      },
+      props: { as: 'a' },
+      attachTo: document.body,
+    })
+    mounted.push(sanitized)
+    expect(sanitized.element.innerHTML).toBe('')
+    expect(sanitized.attributes('onclick')).toBeUndefined()
+    expect(sanitized.attributes('href')).toBeUndefined()
+  })
+
   it('treats teleported logical child layer as inside parent and dismisses only child on outside click', async () => {
     const parentDismiss = vi.fn()
     const childDismiss = vi.fn()

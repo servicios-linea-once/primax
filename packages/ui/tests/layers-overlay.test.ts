@@ -80,6 +80,41 @@ describe('PXOverlay', () => {
     wrapper.unmount()
     mounted.pop()
     expect(document.body.style.overflow).toBe('')
+    expect(document.body.hasAttribute('data-px-scroll-locked')).toBe(false)
+  })
+
+  it('toggles lockScroll dynamically while open', async () => {
+    const wrapper = mount(PXOverlay, {
+      props: { open: true, lockScroll: false },
+      attachTo: document.body,
+    })
+    mounted.push(wrapper)
+    await nextTick()
+    expect(document.body.style.overflow).toBe('')
+
+    await wrapper.setProps({ lockScroll: true })
+    await nextTick()
+    expect(document.body.style.overflow).toBe('hidden')
+
+    await wrapper.setProps({ lockScroll: false })
+    await nextTick()
+    expect(document.body.style.overflow).toBe('')
+  })
+
+  it('sanitizes dangerous attrs and falls back safely for unsafe or void tags', () => {
+    const wrapper = mount(PXOverlay, {
+      props: { as: 'img' },
+      attrs: {
+        innerHTML: '<b>xss</b>',
+        onclick: 'alert(1)',
+        href: 'javascript:alert(1)',
+      },
+    })
+    mounted.push(wrapper)
+    expect(wrapper.element.tagName).toBe('DIV')
+    expect(wrapper.element.innerHTML).toBe('')
+    expect(wrapper.attributes('onclick')).toBeUndefined()
+    expect(wrapper.attributes('href')).toBeUndefined()
   })
 
   it('falls back safely to div when :as is an unsafe tag', () => {

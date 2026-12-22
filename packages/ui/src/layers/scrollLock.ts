@@ -23,7 +23,11 @@ function measureScrollbarGap(el: HTMLElement): number {
   if (el === document.body) {
     return Math.max(0, window.innerWidth - document.documentElement.clientWidth)
   }
-  return Math.max(0, el.offsetWidth - el.clientWidth)
+  const style = window.getComputedStyle(el)
+  const borderX =
+    (Number.parseFloat(style.borderLeftWidth) || 0) +
+    (Number.parseFloat(style.borderRightWidth) || 0)
+  return Math.max(0, el.offsetWidth - el.clientWidth - borderX)
 }
 
 export function createScrollLock(

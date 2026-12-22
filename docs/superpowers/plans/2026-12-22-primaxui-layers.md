@@ -15,7 +15,7 @@
 - Cero dependencias runtime nuevas en `packages/ui/package.json` (`peerDependencies: { vue: "^3.5.0" }`).
 - `@primaxui/ui/layers` es estrictamente CSS-free y no importa desde `packages/ui/src/headless/` ni `packages/ui/src/focus/`.
 - `@primaxui/ui/headless` permanece `<= 8 KiB` raw / `<= 3 KiB` gzip y `@primaxui/ui/focus` permanece `<= 18 KiB` raw / `<= 6 KiB` gzip.
-- Nuevo presupuesto `UI layers` en `scripts/check-bundle.mjs`: `<= 16 KiB` raw / `<= 5 KiB` gzip (contando chunks compartidos transitivos).
+- Nuevo presupuesto `UI layers` en `scripts/check-bundle.mjs`: `<= 18 KiB` raw / `<= 6 KiB` gzip (contando chunks compartidos transitivos).
 - Cero acceso a `document`/`window`/`Node`/`ResizeObserver` durante SSR (`// @vitest-environment node`).
 - TypeScript: `erasableSyntaxOnly: true` (sin `enum` ni parameter properties) y `noUncheckedIndexedAccess: true`.
 - `PXDialog.vue` solo adopta `createScrollLock` (`HEAD.013`); mantiene `<dialog>.showModal()` y sus contratos públicos actuales.

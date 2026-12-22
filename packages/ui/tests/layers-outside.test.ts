@@ -145,14 +145,14 @@ describe('createOutsideInteraction', () => {
     controllers.push(ctrl)
     ctrl.start()
 
-    // Drag started inside, released outside
+    // Drag started inside, released outside (mouse click detail: 1)
     inner.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
-    outside.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    outside.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
     expect(onPointerDownOutside).not.toHaveBeenCalled()
 
     // Genuine outside click
     outside.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
-    outside.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    outside.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
     expect(onPointerDownOutside).toHaveBeenCalledTimes(1)
   })
 
@@ -178,5 +178,38 @@ describe('createOutsideInteraction', () => {
 
     outside.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
     expect(onPointerDownOutside).toHaveBeenCalledTimes(1)
+  })
+
+  it('clears pointerStartedInside on pointercancel, disabled click, and ignores flag for keyboard detail: 0 clicks', () => {
+    const { container, inner, outside } = mountFixture()
+    let enabled = true
+    const onPointerDownOutside = vi.fn()
+    const ctrl = createOutsideInteraction(() => container, {
+      event: 'click',
+      enabled: () => enabled,
+      onPointerDownOutside,
+    })
+    controllers.push(ctrl)
+    ctrl.start()
+
+    // Aborted drag inside -> pointercancel -> subsequent outside click without pointerdown
+    inner.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    inner.dispatchEvent(new Event('pointercancel', { bubbles: true }))
+    outside.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
+    expect(onPointerDownOutside).toHaveBeenCalledTimes(1)
+
+    // Gesture started inside, disabled before click, re-enabled before next click
+    inner.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    enabled = false
+    outside.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
+    expect(onPointerDownOutside).toHaveBeenCalledTimes(1)
+    enabled = true
+    outside.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
+    expect(onPointerDownOutside).toHaveBeenCalledTimes(2)
+
+    // Keyboard activation (detail: 0) must not be swallowed by an earlier inside pointerdown
+    inner.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    outside.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }))
+    expect(onPointerDownOutside).toHaveBeenCalledTimes(3)
   })
 })

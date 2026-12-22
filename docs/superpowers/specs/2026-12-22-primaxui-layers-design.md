@@ -16,7 +16,7 @@ Proveer la infraestructura headless y sin dependencias para capas descartables (
   - Mantener `@primaxui/ui/headless` y `@primaxui/ui/focus` dentro de sus presupuestos y sin acoplamiento entre `layers/` y `headless/`/`focus/`.
   - Adoptar `createScrollLock` (`HEAD.013`) en `packages/ui/src/components/dialog/PXDialog.vue` al abrir/cerrar/desmontar, manteniendo `<dialog>.showModal()` y todos sus contratos actuales.
   - Cero acceso a `document`/`window`/`Node`/`ResizeObserver` durante SSR (`// @vitest-environment node`).
-  - Presupuesto propuesto para el nuevo entrypoint `UI layers` en `scripts/check-bundle.mjs`: `<= 16 KiB` raw / `<= 5 KiB` gzip (contando chunks compartidos transitivos).
+  - Presupuesto para el nuevo entrypoint `UI layers` en `scripts/check-bundle.mjs`: `<= 18 KiB` raw / `<= 6 KiB` gzip (contando chunks compartidos transitivos; ajustado tras reutilizar `resolvePt` desde `internal/customization.ts`, ampliar `UNSAFE_TAGS`, restar bordes en `scrollLock`, cubrir hermanos en `disableOutsidePointerEvents` y sanitizar rects no finitos).
 - **No-objetivos:**
   - No agregar `closeOnBackdrop` ni modificar el comportamiento de cierre de `PXDialog.vue`.
   - No cubrir casos exóticos de `@floating-ui/dom` como `transform` en contenedores ancestros, iframes entre orígenes o virtual elements complejos en esta fase.
@@ -52,7 +52,7 @@ Proveer la infraestructura headless y sin dependencias para capas descartables (
   - Controlador: `{ lock(): void; unlock(): void; readonly locked: boolean }`.
   - Conteo de referencias por elemento con `WeakMap<HTMLElement, LockRecord>` (por defecto `document.body`).
   - Guarda y restaura `style.overflow`, `style.paddingRight` y el atributo `data-px-scroll-locked="true"` solo al pasar de `0 → 1` y de `1 → 0`.
-  - Calcula compensación de scrollbar con `window.innerWidth - document.documentElement.clientWidth` (para `document.body`) o `el.offsetWidth - el.clientWidth` (para contenedor específico).
+  - Calcula compensación de scrollbar con `window.innerWidth - document.documentElement.clientWidth` (para `document.body`) o `Math.max(0, el.offsetWidth - el.clientWidth - borderLeft - borderRight)` (para contenedor específico).
   - Idempotente por instancia y SSR-safe (`locked === false`).
 - **Adopción en `PXDialog.vue`:** adquiere `scrollLock.lock()` al abrir (`open === true`) y libera con `scrollLock.unlock()` al cerrar y en `onBeforeUnmount`.
 

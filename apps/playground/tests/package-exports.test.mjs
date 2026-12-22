@@ -102,4 +102,5 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   assert.ok(!headlessCode.includes('.css'))
   assert.ok(!focusCode.includes('.css'))
   assert.ok(!layersCode.includes('.css'))
+  assert.ok(!/headless|focusManagement|PXFocus|PXRoving/.test(layersCode))
 })

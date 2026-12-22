@@ -135,11 +135,25 @@ function clampCross(
   return Math.min(Math.max(value, min), max)
 }
 
+function sanitizeRect(rect: PXPositionRect): PXPositionRect {
+  return {
+    x: sanitizeNumber(rect.x, 0),
+    y: sanitizeNumber(rect.y, 0),
+    width: Math.max(0, sanitizeNumber(rect.width, 0)),
+    height: Math.max(0, sanitizeNumber(rect.height, 0)),
+  }
+}
+
 export function computePositionFromRects(
   anchor: PXPositionRect,
   floating: { width: number; height: number },
   options: PXPositionOptions = {},
 ): PXPositionResult {
+  const safeAnchor = sanitizeRect(anchor)
+  const safeFloating = {
+    width: Math.max(0, sanitizeNumber(floating.width, 0)),
+    height: Math.max(0, sanitizeNumber(floating.height, 0)),
+  }
   const parsed = parsePlacement(options.placement ?? 'bottom')
   let side = parsed.side
   const align = parsed.align
@@ -148,11 +162,11 @@ export function computePositionFromRects(
   const padding = Math.max(0, sanitizeNumber(options.padding, 8))
   const arrowSize = Math.max(0, sanitizeNumber(options.arrowSize, 0))
   const arrowPadding = Math.max(0, sanitizeNumber(options.arrowPadding, 4))
-  const boundary = options.boundary
+  const boundary = options.boundary ? sanitizeRect(options.boundary) : undefined
 
   let coords = computeBaseCoords(
-    anchor,
-    floating,
+    safeAnchor,
+    safeFloating,
     side,
     align,
     offset,
@@ -162,7 +176,7 @@ export function computePositionFromRects(
   if (options.flip !== false && boundary) {
     const currentOverflow = sideOverflow(
       coords,
-      floating,
+      safeFloating,
       side,
       boundary,
       padding,
@@ -170,8 +184,8 @@ export function computePositionFromRects(
     if (currentOverflow > 0) {
       const oppSide = OPPOSITE_SIDE[side]
       const oppCoords = computeBaseCoords(
-        anchor,
-        floating,
+        safeAnchor,
+        safeFloating,
         oppSide,
         align,
         offset,
@@ -179,7 +193,7 @@ export function computePositionFromRects(
       )
       const oppOverflow = sideOverflow(
         oppCoords,
-        floating,
+        safeFloating,
         oppSide,
         boundary,
         padding,
@@ -195,7 +209,7 @@ export function computePositionFromRects(
     if (side === 'top' || side === 'bottom') {
       coords.x = clampCross(
         coords.x,
-        floating.width,
+        safeFloating.width,
         boundary.x,
         boundary.width,
         padding,
@@ -203,7 +217,7 @@ export function computePositionFromRects(
     } else {
       coords.y = clampCross(
         coords.y,
-        floating.height,
+        safeFloating.height,
         boundary.y,
         boundary.height,
         padding,
@@ -223,16 +237,18 @@ export function computePositionFromRects(
     if (side === 'top' || side === 'bottom') {
       const maxX = Math.max(
         arrowPadding,
-        floating.width - arrowSize - arrowPadding,
+        safeFloating.width - arrowSize - arrowPadding,
       )
-      const idealX = anchor.x + anchor.width / 2 - coords.x - arrowSize / 2
+      const idealX =
+        safeAnchor.x + safeAnchor.width / 2 - coords.x - arrowSize / 2
       result.arrow = { x: Math.min(Math.max(idealX, arrowPadding), maxX) }
     } else {
       const maxY = Math.max(
         arrowPadding,
-        floating.height - arrowSize - arrowPadding,
+        safeFloating.height - arrowSize - arrowPadding,
       )
-      const idealY = anchor.y + anchor.height / 2 - coords.y - arrowSize / 2
+      const idealY =
+        safeAnchor.y + safeAnchor.height / 2 - coords.y - arrowSize / 2
       result.arrow = { y: Math.min(Math.max(idealY, arrowPadding), maxY) }
     }
   }
@@ -251,10 +267,7 @@ function resolveBoundary(
     const r = boundary.getBoundingClientRect()
     return { x: r.left, y: r.top, width: r.width, height: r.height }
   }
-  if (
-    boundary &&
-    !(typeof Element !== 'undefined' && boundary instanceof Element)
-  ) {
+  if (boundary) {
     return boundary as PXPositionRect
   }
   if (typeof window === 'undefined') return undefined
@@ -284,9 +297,13 @@ export function computeElementPosition(
     floating.setAttribute('data-align', result.align)
     if (result.arrow?.x !== undefined) {
       floating.style.setProperty('--px-arrow-x', `${result.arrow.x}px`)
+    } else {
+      floating.style.removeProperty('--px-arrow-x')
     }
     if (result.arrow?.y !== undefined) {
       floating.style.setProperty('--px-arrow-y', `${result.arrow.y}px`)
+    } else {
+      floating.style.removeProperty('--px-arrow-y')
     }
   }
 

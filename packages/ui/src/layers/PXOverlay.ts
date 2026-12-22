@@ -5,6 +5,7 @@ import {
   onBeforeUnmount,
   watchPostEffect,
 } from 'vue'
+import { resolvePt } from '../internal/customization'
 import { resolveSafeLayerTag } from './safeTag'
 import { createScrollLock } from './scrollLock'
 
@@ -70,10 +71,11 @@ export const PXOverlay = defineComponent({
 
     return () => {
       if (!props.open) return null
+      const cleanAttrs = resolvePt(attrs, ['role', 'data-state', 'aria-hidden'])
       return h(
         tag.value,
         {
-          ...attrs,
+          ...cleanAttrs,
           role: 'presentation',
           'data-state': 'open',
           'aria-hidden': props.ariaHidden ? 'true' : undefined,

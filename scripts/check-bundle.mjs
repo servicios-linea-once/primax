@@ -52,8 +52,8 @@ const entries = [
   [
     'UI layers',
     collectEntryChunks(join(root, 'packages/ui/dist/layers.js')),
-    16 * 1024,
-    5 * 1024,
+    18 * 1024,
+    6 * 1024,
   ],
   [
     'UI CSS',

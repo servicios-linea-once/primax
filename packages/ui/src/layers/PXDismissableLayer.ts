@@ -12,6 +12,7 @@ import {
   type PropType,
   type Ref,
 } from 'vue'
+import { resolvePt } from '../internal/customization'
 import { createOutsideInteraction } from './outsideInteraction'
 import { resolveSafeLayerTag } from './safeTag'
 
@@ -78,11 +79,23 @@ function getTopmostActive(): LayerEntry | null {
 
 function syncLayerFlags() {
   const top = getTopmostActive()
-  for (const item of layerStack) {
+  let highestDisablingIndex = -1
+  for (let i = layerStack.length - 1; i >= 0; i -= 1) {
+    const item = layerStack[i]
+    if (item && item.isActive() && item.disablesOutsidePointerEvents()) {
+      highestDisablingIndex = i
+      break
+    }
+  }
+  for (let i = 0; i < layerStack.length; i += 1) {
+    const item = layerStack[i]
+    if (!item) continue
     item.isTopmost.value = item === top
     item.needsPointerAuto.value =
       item.isActive() &&
-      (item.disablesOutsidePointerEvents() || hasDisablingAncestor(item))
+      ((highestDisablingIndex !== -1 && i >= highestDisablingIndex) ||
+        item.disablesOutsidePointerEvents() ||
+        hasDisablingAncestor(item))
   }
 }
 
@@ -234,8 +247,8 @@ export const PXDismissableLayer = defineComponent({
     watch(
       () => [props.active, props.disableOutsidePointerEvents],
       () => {
-        syncLayerFlags()
         syncPointerLock()
+        syncLayerFlags()
       },
     )
 
@@ -252,14 +265,18 @@ export const PXDismissableLayer = defineComponent({
     })
 
     return () => {
+      const cleanAttrs = resolvePt(attrs, [
+        'data-px-layer',
+        'data-px-layer-active',
+      ])
       const mergedProps: Record<string, unknown> = {
-        ...attrs,
+        ...cleanAttrs,
         ref: layerRef,
         'data-px-layer': '',
         'data-px-layer-active': isTopmost.value ? 'true' : undefined,
       }
       if (needsPointerAuto.value) {
-        mergedProps.style = [attrs.style, { pointerEvents: 'auto' }]
+        mergedProps.style = [cleanAttrs.style, { pointerEvents: 'auto' }]
       }
       return h(tag.value, mergedProps, slots.default?.())
     }
