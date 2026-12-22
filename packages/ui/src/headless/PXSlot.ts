@@ -8,11 +8,12 @@ import {
   normalizeClass,
   type VNode,
 } from 'vue'
-import { mergeClass } from '../internal/customization'
+import { mergeClass, resolvePt } from '../internal/customization'
 
 type EventHandler = (...args: unknown[]) => void
 
-const EVENT_HANDLER_RE = /^on[A-Z]/
+// Matches Vue's internal isOn convention (onClick, on:custom, on-kebab, onUpdate:modelValue).
+const EVENT_HANDLER_RE = /^on[^a-z]/
 
 function isEventKey(key: string): boolean {
   return EVENT_HANDLER_RE.test(key)
@@ -26,27 +27,80 @@ function toHandlers(value: unknown): EventHandler[] {
   return []
 }
 
-function parseStyleObject(value: unknown): Record<string, unknown> {
+function normalizeStyleKey(key: string): string {
+  const trimmed = key.trim()
+  if (trimmed.startsWith('--')) return trimmed
+  return trimmed.replace(/[A-Z]/g, (ch) => `-${ch.toLowerCase()}`)
+}
+
+function splitStyleDeclarations(input: string): string[] {
+  const parts: string[] = []
+  let current = ''
+  let quote: string | null = null
+  let parenDepth = 0
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i] ?? ''
+    if (quote) {
+      current += ch
+      if (ch === quote && input[i - 1] !== '\\') quote = null
+      continue
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch
+      current += ch
+      continue
+    }
+    if (ch === '(') {
+      parenDepth += 1
+      current += ch
+      continue
+    }
+    if (ch === ')' && parenDepth > 0) {
+      parenDepth -= 1
+      current += ch
+      continue
+    }
+    if (ch === ';' && parenDepth === 0) {
+      parts.push(current)
+      current = ''
+      continue
+    }
+    current += ch
+  }
+  if (current) parts.push(current)
+  return parts
+}
+
+function parseStyleObject(value: unknown): Record<string, string | number> {
   if (!value) return {}
   if (Array.isArray(value)) {
-    return value.reduce<Record<string, unknown>>(
+    return value.reduce<Record<string, string | number>>(
       (acc, item) => ({ ...acc, ...parseStyleObject(item) }),
       {},
     )
   }
   if (typeof value === 'string') {
-    const out: Record<string, unknown> = {}
-    for (const part of value.split(';')) {
+    const out: Record<string, string | number> = {}
+    for (const part of splitStyleDeclarations(value)) {
       const colon = part.indexOf(':')
       if (colon <= 0) continue
-      const key = part.slice(0, colon).trim()
+      const key = normalizeStyleKey(part.slice(0, colon))
       const val = part.slice(colon + 1).trim()
       if (key && val) out[key] = val
     }
     return out
   }
   if (typeof value === 'object') {
-    return { ...(value as Record<string, unknown>) }
+    const out: Record<string, string | number> = {}
+    for (const [rawKey, rawVal] of Object.entries(
+      value as Record<string, unknown>,
+    )) {
+      if (rawVal === undefined || rawVal === null || rawVal === '') continue
+      if (typeof rawVal === 'string' || typeof rawVal === 'number') {
+        out[normalizeStyleKey(rawKey)] = rawVal
+      }
+    }
+    return out
   }
   return {}
 }
@@ -93,7 +147,7 @@ function mergeSlotProps(
     if (value !== undefined) merged[key] = value
   }
 
-  return merged
+  return resolvePt(merged)
 }
 
 function isMeaningfulVNode(vnode: VNode): boolean {
@@ -133,9 +187,10 @@ export const PXSlot = defineComponent({
         attrs as Record<string, unknown>,
         (first.props ?? {}) as Record<string, unknown>,
       )
-      // Avoid Vue's cloneVNode merging extraProps a second time (which duplicates handlers).
-      const cloned = cloneVNode(first, undefined, true)
-      cloned.props = merged
+      // Clone from a shallow copy with props cleared so Vue updates patchFlag/key/ref
+      // without double-merging event handlers or mutating the original child VNode.
+      const baseVNode: VNode = { ...first, props: null }
+      const cloned = cloneVNode(baseVNode, merged, true)
 
       if (children.length === 1) return cloned
       return h(Fragment, null, [cloned, ...children.slice(1)])

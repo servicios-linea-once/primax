@@ -1,4 +1,5 @@
 import { defineComponent, h, type Component, type PropType } from 'vue'
+import { resolvePt } from '../internal/customization'
 import { PXSlot } from './PXSlot'
 
 export interface PXPrimitiveProps {
@@ -25,7 +26,10 @@ const VOID_ELEMENTS = new Set([
   'wbr',
 ])
 
-function resolveAs(asProp: string | Component): string | Component {
+function resolveAs(
+  asProp: string | Component | null | undefined,
+): string | Component {
+  if (asProp == null) return 'div'
   if (typeof asProp !== 'string') return asProp
   return VALID_TAG_RE.test(asProp) ? asProp : 'div'
 }
@@ -48,13 +52,14 @@ export const PXPrimitive = defineComponent({
       if (props.asChild) {
         return h(PXSlot, attrs, slots)
       }
+      const safeAttrs = resolvePt(attrs as Record<string, unknown>)
       const target = resolveAs(props.as)
       if (typeof target !== 'string') {
-        return h(target, attrs, slots)
+        return h(target, safeAttrs, slots)
       }
       return h(
         target,
-        attrs,
+        safeAttrs,
         VOID_ELEMENTS.has(target) ? undefined : slots.default?.(),
       )
     }

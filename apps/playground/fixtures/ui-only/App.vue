@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { PXButton, PXDialog, PXInput, PXTable } from '@primaxui/ui'
+import { PXPresence, PXPrimitive } from '@primaxui/ui/headless'
 
 const name = ref('')
 const open = ref(false)
@@ -9,15 +10,25 @@ const columns = [{ key: 'name', label: 'Nombre' }] as const
 </script>
 
 <template>
-  <main>
+  <PXPrimitive as="main">
     <PXInput v-model="name" label="Nombre" />
     <PXButton @click="open = true">Revisar</PXButton>
-    <PXDialog v-model="open" title="Confirmación">{{ name }}</PXDialog>
+    <PXPresence :present="open">
+      <template #default="{ complete }">
+        <PXDialog
+          v-model="open"
+          title="Confirmación"
+          @update:model-value="(val) => !val && complete()"
+        >
+          {{ name }}
+        </PXDialog>
+      </template>
+    </PXPresence>
     <PXTable
       caption="Participantes"
       :columns="columns"
       :rows="rows"
       row-key="id"
     />
-  </main>
+  </PXPrimitive>
 </template>

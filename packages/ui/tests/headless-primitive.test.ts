@@ -98,3 +98,37 @@ it('renders cleanly in SSR without accessing DOM globals', async () => {
   const html = await renderToString(app)
   expect(html).toBe('<article data-ssr="1">Server text</article>')
 })
+
+it('falls back to div when as is null and strips unsafe attrs', () => {
+  const wrapper = mount(PXPrimitive, {
+    props: { as: null as unknown as string },
+    attrs: {
+      onclick: 'alert(1)',
+      innerHTML: '<b>bad</b>',
+      href: 'javascript:alert(1)',
+      'data-ok': 'yes',
+    },
+    slots: { default: 'Clean' },
+  })
+  expect(wrapper.element.tagName).toBe('DIV')
+  expect(wrapper.attributes('onclick')).toBeUndefined()
+  expect(wrapper.attributes('innerhtml')).toBeUndefined()
+  expect(wrapper.attributes('href')).toBeUndefined()
+  expect(wrapper.attributes('data-ok')).toBe('yes')
+})
+
+it('forwards safe attrs to custom component targets', () => {
+  const Custom = defineComponent({
+    name: 'ForwardedBox',
+    setup(_, { slots }) {
+      return () => h('section', slots.default?.())
+    },
+  })
+  const wrapper = mount(PXPrimitive, {
+    props: { as: Custom },
+    attrs: { 'data-role': 'panel', id: 'fwd' },
+    slots: { default: 'Body' },
+  })
+  expect(wrapper.attributes('data-role')).toBe('panel')
+  expect(wrapper.attributes('id')).toBe('fwd')
+})

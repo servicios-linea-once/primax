@@ -1,9 +1,20 @@
+import type {
+  PXPortalProps,
+  PXPresenceProps,
+  PXPrimitiveProps,
+} from '@primaxui/ui/headless'
 import type { PXButtonProps } from '@primaxui/ui'
 import type { MotionSpec } from '@primaxui/motion'
 import { createMotionPlugin } from '@primaxui/motion/vue'
 import { fade, profile, scale } from '@primaxui/motion-presets'
 
 const button = { href: '#input-title', variant: 'link' } satisfies PXButtonProps
+const primitive = { as: 'section', asChild: false } satisfies PXPrimitiveProps
+const portal = { to: 'body', defer: true } satisfies PXPortalProps
+const presence = { present: true, forceMount: false } satisfies PXPresenceProps
+void primitive
+void portal
+void presence
 const entrance = {
   version: 1,
   id: 'dialog',
@@ -24,5 +35,8 @@ const textDuration: MotionSpec = { ...entrance, durationMs: '200' }
 const missingDuration: MotionSpec = { ...entrance, durationMs: null }
 // @ts-expect-error Public variants use the declared literal union.
 const invalidVariant: PXButtonProps = { ...button, variant: 'unknown' }
+// @ts-expect-error PXPresence requires boolean present prop.
+const invalidPresence: PXPresenceProps = { present: 'yes' }
+void invalidPresence
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

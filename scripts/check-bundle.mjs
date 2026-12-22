@@ -1,6 +1,22 @@
 import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
+
+function collectEntryChunks(entryPath, seen = new Set()) {
+  const full = resolve(entryPath)
+  if (seen.has(full)) return []
+  seen.add(full)
+  const buf = readFileSync(full)
+  const code = buf.toString('utf8')
+  const files = [buf]
+  for (const match of code.matchAll(
+    /(?:import|export)\s+(?:[^'"]*\s+from\s+)?['"](\.[^'"]+\.js)['"]/g,
+  )) {
+    const dep = resolve(dirname(full), match[1])
+    files.push(...collectEntryChunks(dep, seen))
+  }
+  return files
+}
 
 const root = process.argv[2] ?? '.'
 const appDist = join(root, 'apps/playground/dist')
@@ -17,13 +33,13 @@ const chunks = readdirSync(assets)
 const entries = [
   [
     'UI JavaScript',
-    [readFileSync(join(root, 'packages/ui/dist/index.js'))],
+    collectEntryChunks(join(root, 'packages/ui/dist/index.js')),
     48 * 1024,
     14 * 1024,
   ],
   [
     'UI headless',
-    [readFileSync(join(root, 'packages/ui/dist/headless.js'))],
+    collectEntryChunks(join(root, 'packages/ui/dist/headless.js')),
     8 * 1024,
     3 * 1024,
   ],

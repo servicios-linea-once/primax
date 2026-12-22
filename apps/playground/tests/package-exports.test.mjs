@@ -58,9 +58,20 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   for (const name of ['PXPrimitive', 'PXSlot', 'PXPortal', 'PXPresence']) {
     assert.equal(headless[name].name, name)
   }
-  const headlessCode = await readFile(
+  async function collectCode(fileUrl, seen = new Set()) {
+    if (seen.has(fileUrl.href)) return ''
+    seen.add(fileUrl.href)
+    const code = await readFile(fileUrl, 'utf8')
+    let all = code
+    for (const match of code.matchAll(
+      /(?:import|export)\s+(?:[^'"]*\s+from\s+)?['"](\.[^'"]+\.js)['"]/g,
+    )) {
+      all += '\n' + (await collectCode(new URL(match[1], fileUrl), seen))
+    }
+    return all
+  }
+  const headlessCode = await collectCode(
     new URL(import.meta.resolve('@primaxui/ui/headless')),
-    'utf8',
   )
   assert.ok(!headlessCode.includes('.css'))
 })

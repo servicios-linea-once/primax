@@ -88,6 +88,8 @@ jobs:
           npm install --prefix "$consumer" --offline --ignore-scripts --no-audit --no-fund --legacy-peer-deps "$RUNNER_TEMP/$artifact" "$RUNNER_TEMP/$motion" "$RUNNER_TEMP/$presets"
           test -f "$consumer/node_modules/@primaxui/ui/THIRD_PARTY_NOTICES.md"
           test -f "$consumer/node_modules/@primaxui/ui/dist/index.d.ts"
+          test -f "$consumer/node_modules/@primaxui/ui/dist/headless.js"
+          test -f "$consumer/node_modules/@primaxui/ui/dist/headless/index.d.ts"
           test -f "$consumer/node_modules/@primaxui/ui/dist/palettes.css"
           node --test "$consumer/tests/package-exports.test.mjs"
           pnpm --filter @primaxui/playground exec vue-tsc --noEmit -p "$consumer"

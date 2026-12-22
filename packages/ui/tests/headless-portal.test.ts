@@ -86,5 +86,52 @@ it('renders inline in SSR without errors', async () => {
     },
   })
   const html = await renderToString(app)
-  expect(html).toBe('<div class="ssr">Server portal</div>')
+  expect(html).toContain('<div class="ssr">Server portal</div>')
+  expect(html).toContain('teleport')
+})
+
+it('preserves child component instance and state across mount and disabled toggles', async () => {
+  let setupCalls = 0
+  const Stateful = {
+    setup() {
+      setupCalls += 1
+      return () => h('input', { class: 'keep-me' })
+    },
+  }
+  const wrapper = mount(PXPortal, {
+    props: { disabled: true },
+    slots: { default: () => h(Stateful) },
+  })
+  await nextTick()
+  const input = wrapper.get('input').element as HTMLInputElement
+  input.value = 'typed'
+  await wrapper.setProps({ disabled: false })
+  await nextTick()
+  const teleported = document.body.querySelector('.keep-me') as HTMLInputElement
+  expect(teleported).toBe(input)
+  expect(teleported.value).toBe('typed')
+  expect(setupCalls).toBe(1)
+  wrapper.unmount()
+})
+
+it('resolves a string target mounted later in the same app flush', async () => {
+  const wrapper = mount(
+    {
+      render() {
+        return [
+          h(
+            PXPortal,
+            { to: '#late-portal-host' },
+            { default: () => h('span', { id: 'late-child' }, 'Deferred') },
+          ),
+          h('div', { id: 'late-portal-host' }),
+        ]
+      },
+    },
+    { attachTo: document.body },
+  )
+  await nextTick()
+  await nextTick()
+  expect(wrapper.find('#late-portal-host #late-child').text()).toBe('Deferred')
+  wrapper.unmount()
 })

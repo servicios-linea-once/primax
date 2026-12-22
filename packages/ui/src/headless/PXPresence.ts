@@ -58,6 +58,18 @@ export const PXPresence = defineComponent({
         activeToken = presence.setOpen(false)
         leaving.value = true
       },
+      // Advance generation token synchronously so same-tick reopen invalidates stale complete().
+      { flush: 'sync' },
+    )
+
+    watch(
+      () => props.forceMount,
+      (force) => {
+        if (!force && !props.present && !leaving.value) {
+          mounted.value = false
+        }
+      },
+      { flush: 'sync' },
     )
 
     return () => {

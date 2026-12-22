@@ -139,3 +139,111 @@ it('renders empty output when default slot has no valid child VNode', () => {
   })
   expect(wrapper.html()).toBe('')
 })
+
+it('sanitizes lowercase onclick, innerHTML, and javascript: href attributes', () => {
+  const wrapper = mount({
+    render() {
+      return h(
+        PXSlot,
+        {
+          onclick: 'alert(1)',
+          innerHTML: '<img src=x>',
+          href: 'javascript:alert(1)',
+        },
+        {
+          default: () =>
+            h(
+              'a',
+              {
+                onclick: 'alert(2)',
+                href: 'javascript:void(0)',
+                'data-safe': 'ok',
+              },
+              'Link',
+            ),
+        },
+      )
+    },
+  })
+  const anchor = wrapper.get('a')
+  expect(anchor.attributes('onclick')).toBeUndefined()
+  expect(anchor.attributes('innerhtml')).toBeUndefined()
+  expect(anchor.attributes('href')).toBeUndefined()
+  expect(anchor.attributes('data-safe')).toBe('ok')
+  expect(anchor.text()).toBe('Link')
+})
+
+it('chains on:custom and on-kebab Vue event listeners in slot then child order', () => {
+  const calls: string[] = []
+  const wrapper = mount({
+    render() {
+      return h(
+        PXSlot,
+        {
+          'on:custom': () => calls.push('slot'),
+          'on-kebab': () => calls.push('slot-k'),
+        },
+        {
+          default: () =>
+            h(
+              'div',
+              {
+                'on:custom': () => calls.push('child'),
+                'on-kebab': () => calls.push('child-k'),
+              },
+              'Evt',
+            ),
+        },
+      )
+    },
+  })
+  const vnode = wrapper.findComponent(PXSlot).vm.$.subTree
+  const props = vnode.props as Record<string, () => void>
+  props['on:custom']?.()
+  props['on-kebab']?.()
+  expect(calls).toEqual(['slot', 'child', 'slot-k', 'child-k'])
+})
+
+it('updates cloned VNode patchFlag and preserves key when merging slot props', () => {
+  const child = h('span', { key: 'child-key', class: 'c' }, 'Text')
+  child.patchFlag = 1
+  const wrapper = mount({
+    render() {
+      return h(PXSlot, { 'aria-expanded': 'true' }, { default: () => child })
+    },
+  })
+  const cloned = wrapper.findComponent(PXSlot).vm.$.subTree
+  expect(cloned.patchFlag & 16).toBe(16)
+  expect(cloned.key).toBe('child-key')
+})
+
+it('preserves data-URI semicolons, ignores undefined child styles, and deduplicates camel/kebab keys', () => {
+  const wrapper = mount({
+    render() {
+      return h(
+        PXSlot,
+        {
+          style: [
+            'background-image: url("data:image/svg+xml;utf8,<svg/>")',
+            { color: 'red', backgroundColor: 'red' },
+          ],
+        },
+        {
+          default: () =>
+            h(
+              'div',
+              {
+                style: [{ color: undefined }, 'background-color: blue'],
+              },
+              'Styled',
+            ),
+        },
+      )
+    },
+  })
+  const html = wrapper.html()
+  expect(html).toContain('data:image/svg+xml;utf8')
+  expect(html).toContain('color: red')
+  expect(html).toContain('background-color: blue')
+  expect(html).not.toContain('background-color: red')
+})
