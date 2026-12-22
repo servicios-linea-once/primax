@@ -68,4 +68,33 @@ describe('createTokenEngine', () => {
     expect(block).toContain('--acme-ui-color-surface-primary: #ffffff;')
     expect(block).toContain('--acme-ui-color-on-primary: #ffffff;')
   })
+
+  it('rejects whitespace-padded unsafe segments, trims resolve(), sanitizes CSS blocks, and caps diamond expansion', () => {
+    const engine = createTokenEngine({
+      tokens: {
+        color: {
+          primary: '#0055ff',
+          ' __proto__ ': 'bad',
+        },
+        unsafe: 'red; } body { display: none',
+        d0: 'x',
+        d1: '{d0}{d0}',
+        d2: '{d1}{d1}',
+        d3: '{d2}{d2}',
+      },
+    })
+    engine.set('color. __proto__ ', 'evil')
+    engine.set('color. .bar', 'evil')
+    expect(engine.get('color. __proto__ ')).toBeUndefined()
+    expect(engine.get('color. .bar')).toBeUndefined()
+    expect(engine.flatten()['color. __proto__ ']).toBeUndefined()
+    expect(engine.resolve(' color.primary ')).toBe('#0055ff')
+    expect(engine.resolve('d3')).toBe('xxxxxxxx')
+
+    const block = engine.toCssBlock(':root { } evil')
+    expect(block.match(/\{/g)).toHaveLength(1)
+    expect(block.match(/\}/g)).toHaveLength(1)
+    expect(block).not.toContain('red; }')
+    expect(block).not.toContain('; }')
+  })
 })

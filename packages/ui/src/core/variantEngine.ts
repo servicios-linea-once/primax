@@ -76,13 +76,20 @@ function matchesCondition(
     if (skipKeys.has(key)) continue
     const expected = condition[key]
     if (expected === undefined) continue
-    const actual = resolved[key]
+    const actual = Object.hasOwn(resolved, key) ? resolved[key] : undefined
+    if (actual === undefined) return false
     if (Array.isArray(expected)) {
-      if (!expected.some((item) => normalizeValue(item) === actual)) {
+      if (
+        !expected.some((item) => {
+          const norm = normalizeValue(item)
+          return norm !== undefined && norm === actual
+        })
+      ) {
         return false
       }
-    } else if (normalizeValue(expected) !== actual) {
-      return false
+    } else {
+      const norm = normalizeValue(expected)
+      if (norm === undefined || norm !== actual) return false
     }
   }
   return true
@@ -98,17 +105,20 @@ export function createVariantEngine<V extends PXVariantMap>(
     const parts: string[] = []
     if (config.base) parts.push(cx(config.base))
 
-    const resolved: Record<string, string | undefined> = {}
+    const resolved: Record<string, string | undefined> = Object.create(null)
     const variants = config.variants
     const defaults = config.defaultVariants as
-      | Record<string, unknown>
-      | undefined
+      Record<string, unknown> | undefined
     const input = props as Record<string, unknown> | undefined
 
     if (variants) {
       for (const key of Object.keys(variants)) {
         const raw =
-          input && input[key] !== undefined ? input[key] : defaults?.[key]
+          input && Object.hasOwn(input, key) && input[key] !== undefined
+            ? input[key]
+            : defaults && Object.hasOwn(defaults, key)
+              ? defaults[key]
+              : undefined
         const norm = normalizeValue(raw)
         resolved[key] = norm
         const map = variants[key]
@@ -147,21 +157,24 @@ export function createSlotVariants<
 }) => Record<S, string> {
   const slotNames = Object.keys(config.slots) as S[]
   return (props) => {
-    const buckets: Record<string, string[]> = {}
+    const buckets: Record<string, string[]> = Object.create(null)
     for (const slot of slotNames) {
       buckets[slot] = [cx(config.slots[slot])]
     }
 
-    const resolved: Record<string, string | undefined> = {}
+    const resolved: Record<string, string | undefined> = Object.create(null)
     const defaults = config.defaultVariants as
-      | Record<string, unknown>
-      | undefined
+      Record<string, unknown> | undefined
     const input = props as Record<string, unknown> | undefined
 
     if (config.variants) {
       for (const key of Object.keys(config.variants)) {
         const raw =
-          input && input[key] !== undefined ? input[key] : defaults?.[key]
+          input && Object.hasOwn(input, key) && input[key] !== undefined
+            ? input[key]
+            : defaults && Object.hasOwn(defaults, key)
+              ? defaults[key]
+              : undefined
         const norm = normalizeValue(raw)
         resolved[key] = norm
         const map = config.variants[key]
@@ -170,7 +183,9 @@ export function createSlotVariants<
           if (slotMap) {
             for (const slot of Object.keys(slotMap) as S[]) {
               const cls = slotMap[slot]
-              if (cls && buckets[slot]) buckets[slot]!.push(cx(cls))
+              if (cls && Object.hasOwn(buckets, slot)) {
+                buckets[slot]!.push(cx(cls))
+              }
             }
           }
         }
@@ -188,7 +203,7 @@ export function createSlotVariants<
         ) {
           const cls = cx(rule.class)
           for (const slot of rule.slots) {
-            if (buckets[slot]) buckets[slot]!.push(cls)
+            if (Object.hasOwn(buckets, slot)) buckets[slot]!.push(cls)
           }
         }
       }

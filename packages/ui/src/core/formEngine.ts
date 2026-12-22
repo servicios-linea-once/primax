@@ -24,10 +24,7 @@ export interface PXFormEngine<T extends Record<string, unknown>> {
   isValid: ComputedRef<boolean>
   isSubmitting: Readonly<Ref<boolean>>
   submitCount: Readonly<Ref<number>>
-  setFieldValue: <K extends keyof T>(
-    field: K,
-    value: T[K],
-  ) => Promise<boolean>
+  setFieldValue: <K extends keyof T>(field: K, value: T[K]) => Promise<boolean>
   touchField: <K extends keyof T>(field: K) => Promise<boolean>
   setFieldError: <K extends keyof T>(
     field: K,
@@ -43,6 +40,7 @@ export interface PXFormEngine<T extends Record<string, unknown>> {
 }
 
 function cloneValue<V>(value: V): V {
+  if (value instanceof Date) return new Date(value.getTime()) as unknown as V
   if (Array.isArray(value)) return value.map(cloneValue) as unknown as V
   if (isPlainObject(value)) {
     const out: Record<string, unknown> = {}
@@ -57,6 +55,9 @@ function cloneValue<V>(value: V): V {
 
 function deepEqual(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true
+  if (a instanceof Date && b instanceof Date) {
+    return Object.is(a.getTime(), b.getTime())
+  }
   if (Array.isArray(a) && Array.isArray(b)) {
     return a.length === b.length && a.every((item, i) => deepEqual(item, b[i]))
   }
@@ -83,10 +84,15 @@ export function createFormEngine<T extends Record<string, unknown>>(
   const submitCount = ref(0)
 
   let resetGen = 0
+  let activeSubmits = 0
   const fieldGen = new Map<keyof T, number>()
 
   const dirty = computed(() => !deepEqual(values.value, snapshot))
   const isValid = computed(() => Object.keys(errors.value).length === 0)
+
+  function hasFieldError<K extends keyof T>(field: K): boolean {
+    return Object.hasOwn(errors.value, field) && Boolean(errors.value[field])
+  }
 
   function setFieldError<K extends keyof T>(
     field: K,
@@ -117,7 +123,7 @@ export function createFormEngine<T extends Record<string, unknown>>(
         values.value as Record<string, unknown>,
       )
       if (currentReset !== resetGen || fieldGen.get(field) !== nextGen) {
-        return true
+        return false
       }
       if (typeof msg === 'string' && msg.trim()) {
         setFieldError(field, msg)
@@ -129,13 +135,16 @@ export function createFormEngine<T extends Record<string, unknown>>(
   }
 
   async function validate(): Promise<boolean> {
+    const currentReset = resetGen
     const keys = new Set<keyof T>([
       ...(Object.keys(snapshot) as Array<keyof T>),
       ...(options.rules ? (Object.keys(options.rules) as Array<keyof T>) : []),
     ])
     let ok = true
     for (const key of keys) {
+      if (currentReset !== resetGen) return false
       const fieldOk = await validateField(key)
+      if (currentReset !== resetGen) return false
       if (!fieldOk) ok = false
     }
     return ok && Object.keys(errors.value).length === 0
@@ -148,14 +157,14 @@ export function createFormEngine<T extends Record<string, unknown>>(
     if (isUnsafeKey(String(field))) return true
     values.value = { ...values.value, [field]: value }
     if (validateOn === 'change') return validateField(field)
-    return !errors.value[field]
+    return !hasFieldError(field)
   }
 
   async function touchField<K extends keyof T>(field: K): Promise<boolean> {
     if (isUnsafeKey(String(field))) return true
     touched.value = { ...touched.value, [field]: true }
     if (validateOn === 'blur') return validateField(field)
-    return !errors.value[field]
+    return !hasFieldError(field)
   }
 
   function reset(nextInitial?: T) {
@@ -171,18 +180,22 @@ export function createFormEngine<T extends Record<string, unknown>>(
     onValid: (vals: T) => void | Promise<void>,
     onInvalid?: (errs: Partial<Record<keyof T, string>>) => void,
   ): Promise<boolean> {
+    const currentReset = resetGen
     submitCount.value += 1
+    activeSubmits += 1
     isSubmitting.value = true
     try {
       const ok = await validate()
+      if (currentReset !== resetGen) return false
       if (!ok) {
         onInvalid?.({ ...errors.value })
         return false
       }
       await onValid(cloneValue(values.value))
-      return true
+      return currentReset === resetGen
     } finally {
-      isSubmitting.value = false
+      activeSubmits -= 1
+      isSubmitting.value = activeSubmits > 0
     }
   }
 

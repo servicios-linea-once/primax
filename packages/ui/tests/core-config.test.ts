@@ -42,7 +42,18 @@ describe('core helpers and config', () => {
       a: null,
       nested: { x: 1, y: 9, z: 3 },
     })
-    expect(base.nested.y).toBe(2)
+    const overrideExtra = JSON.parse(
+      '{"__proto__":{"polluted":"yes"},"x":1}',
+    ) as Record<string, unknown>
+    const withNewObj = deepMerge(base, { extra: overrideExtra })
+    overrideExtra.x = 99
+    expect((withNewObj as Record<string, unknown>).extra).toEqual({ x: 1 })
+    expect(
+      Object.hasOwn(
+        (withNewObj as Record<string, unknown>).extra as object,
+        '__proto__',
+      ),
+    ).toBe(false)
     expect(({} as { polluted?: string }).polluted).toBeUndefined()
   })
 

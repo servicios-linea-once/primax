@@ -91,5 +91,30 @@ describe('createSlotVariants', () => {
       root: 'rounded border p-6 tracking-tight',
       title: 'font-semibold text-lg tracking-tight',
     })
+
+    const safe = createVariantEngine({
+      base: 'b',
+      variants: { kind: { a: 'ka' } },
+      compoundVariants: [{ kind: [null as unknown as 'a'], class: 'bad-null' }],
+    })
+    expect(safe()).toBe('b')
+
+    const safeSlots = createSlotVariants({
+      slots: { root: 'r' },
+      variants: {
+        kind: {
+          a: { constructor: 'evil' } as Partial<Record<'root', string>>,
+        },
+      },
+      compoundSlots: [
+        {
+          slots: ['toString' as 'root', 'root'],
+          kind: 'a',
+          class: 'ok',
+        },
+      ],
+    })
+    expect(() => safeSlots({ kind: 'a' })).not.toThrow()
+    expect(safeSlots({ kind: 'a' })).toEqual({ root: 'r ok' })
   })
 })

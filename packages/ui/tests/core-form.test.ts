@@ -93,4 +93,65 @@ describe('createFormEngine', () => {
     await slowValidation
     expect(form.errors.value.username).toBeUndefined()
   })
+
+  it('aborts validate/handleSubmit on mid-flight reset, tracks concurrent submits, and clones/compares Dates', async () => {
+    const birthday = new Date(Date.UTC(2000, 0, 1))
+    let releaseA!: (msg: string | null) => void
+    const bRule = vi.fn(() => null)
+    const onValid = vi.fn()
+    const form = createFormEngine({
+      initialValues: { a: '', b: '', birthday },
+      rules: {
+        a: () =>
+          new Promise<string | null>((r) => {
+            releaseA = r
+          }),
+        b: bRule,
+      },
+    })
+
+    // Date cloning & equality
+    birthday.setUTCFullYear(1999)
+    expect(form.values.value.birthday.getUTCFullYear()).toBe(2000)
+    await form.setFieldValue('birthday', new Date(Date.UTC(2000, 0, 1)))
+    expect(form.dirty.value).toBe(false)
+
+    // Mid-flight reset during handleSubmit must abort without calling bRule or onValid
+    const submitP = form.handleSubmit(onValid)
+    form.reset()
+    releaseA(null)
+    expect(await submitP).toBe(false)
+    expect(bRule).not.toHaveBeenCalled()
+    expect(onValid).not.toHaveBeenCalled()
+
+    // Concurrent submits keep isSubmitting true until both settle
+    let done1!: () => void
+    let done2!: () => void
+    let mark1!: () => void
+    let mark2!: () => void
+    const s1 = new Promise<void>((r) => (mark1 = r))
+    const s2 = new Promise<void>((r) => (mark2 = r))
+    const f2 = createFormEngine({ initialValues: { x: 'ok' } })
+    const p1 = f2.handleSubmit(
+      () =>
+        new Promise<void>((r) => {
+          done1 = r
+          mark1()
+        }),
+    )
+    const p2 = f2.handleSubmit(
+      () =>
+        new Promise<void>((r) => {
+          done2 = r
+          mark2()
+        }),
+    )
+    await Promise.all([s1, s2])
+    done2()
+    await p2
+    expect(f2.isSubmitting.value).toBe(true)
+    done1()
+    await p1
+    expect(f2.isSubmitting.value).toBe(false)
+  })
 })

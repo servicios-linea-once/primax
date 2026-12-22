@@ -23,8 +23,25 @@ const TOKEN_REF_RE = /\{([^{}]+)\}/g
 
 function hasSafePath(path: string): boolean {
   if (!path.trim()) return false
-  const parts = path.split('.')
-  return parts.every((seg) => seg.length > 0 && !isUnsafeKey(seg))
+  return path.split('.').every((seg) => {
+    const s = seg.trim()
+    return s.length > 0 && !isUnsafeKey(s)
+  })
+}
+
+function normalizePath(path: string): string {
+  return path
+    .split('.')
+    .map((s) => s.trim())
+    .join('.')
+}
+
+function sanitizeCssValue(value: string): string {
+  return value.replace(/[\r\n;{}]/g, '').trim()
+}
+
+function sanitizeCssSelector(selector: string): string {
+  return selector.replace(/[\r\n;{}]/g, '').trim() || ':root'
 }
 
 function toKebabSegment(segment: string): string {
@@ -41,9 +58,10 @@ function flattenTree(
   prefix: string,
   out: Record<string, string>,
 ): void {
-  for (const key of Object.keys(tree)) {
-    if (isUnsafeKey(key)) continue
-    const val = tree[key]
+  for (const rawKey of Object.keys(tree)) {
+    const key = rawKey.trim()
+    if (!key || isUnsafeKey(key)) continue
+    const val = tree[rawKey]
     const path = prefix ? `${prefix}.${key}` : key
     if (isPlainObject(val)) {
       flattenTree(val as PXTokenTree, path, out)
@@ -63,29 +81,43 @@ export function createTokenEngine(
     const flat: Record<string, string> = {}
     flattenTree(options.tokens, '', flat)
     for (const [k, v] of Object.entries(flat)) {
-      if (hasSafePath(k)) store.set(k, v)
+      if (hasSafePath(k)) store.set(normalizePath(k), v)
     }
   }
 
-  function resolveValue(raw: string, stack: Set<string>): string {
+  function resolveValue(
+    raw: string,
+    stack: Set<string>,
+    memo: Map<string, string>,
+    depth: number,
+  ): string {
+    if (depth > 32) return raw
     return raw.replace(TOKEN_REF_RE, (match, refName: string) => {
       const key = refName.trim()
       if (!hasSafePath(key) || stack.has(key)) return match
-      const target = store.get(key)
+      const normKey = normalizePath(key)
+      const cached = memo.get(normKey)
+      if (cached !== undefined) return cached
+      const target = store.get(normKey)
       if (target === undefined) return match
-      stack.add(key)
-      const resolved = resolveValue(target, stack)
-      stack.delete(key)
+      stack.add(normKey)
+      const resolved = resolveValue(target, stack, memo, depth + 1)
+      stack.delete(normKey)
+      if (resolved.length > 4096) return match
+      memo.set(normKey, resolved)
       return resolved
     })
   }
 
   function resolve(pathOrValue: string): string {
-    if (store.has(pathOrValue)) {
-      const stack = new Set([pathOrValue])
-      return resolveValue(store.get(pathOrValue)!, stack)
+    const trimmed = pathOrValue.trim()
+    if (hasSafePath(trimmed)) {
+      const norm = normalizePath(trimmed)
+      if (store.has(norm)) {
+        return resolveValue(store.get(norm)!, new Set([norm]), new Map(), 0)
+      }
     }
-    return resolveValue(pathOrValue, new Set())
+    return resolveValue(pathOrValue, new Set(), new Map(), 0)
   }
 
   function flatten(): Record<string, string> {
@@ -104,25 +136,26 @@ export function createTokenEngine(
     const vars: Record<string, string> = {}
     for (const [k] of store) {
       const cssName = `--${prefix}-${k.split('.').map(toKebabSegment).filter(Boolean).join('-')}`
-      vars[cssName] = resolve(k)
+      vars[cssName] = sanitizeCssValue(resolve(k))
     }
     return vars
   }
 
   function toCssBlock(selector = ':root'): string {
+    const safeSelector = sanitizeCssSelector(selector)
     const entries = Object.entries(toCssVars()).map(
-      ([name, value]) => `  ${name}: ${value};`,
+      ([name, value]) => `  ${name}: ${sanitizeCssValue(value)};`,
     )
-    return `${selector} {\n${entries.join('\n')}\n}`
+    return `${safeSelector} {\n${entries.join('\n')}\n}`
   }
 
   return {
     flatten,
-    get: (path) => (hasSafePath(path) ? store.get(path.trim()) : undefined),
+    get: (path) =>
+      hasSafePath(path) ? store.get(normalizePath(path)) : undefined,
     set: (path, value) => {
-      const trimmed = path.trim()
-      if (!hasSafePath(trimmed)) return
-      store.set(trimmed, String(value))
+      if (!hasSafePath(path)) return
+      store.set(normalizePath(path), String(value))
     },
     resolve,
     resolveAll,

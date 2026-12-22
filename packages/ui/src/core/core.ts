@@ -3,11 +3,7 @@ import { getCurrentInstance, inject, provide, type InjectionKey } from 'vue'
 export type PXThemeMode = 'light' | 'dark' | 'system'
 export type PXContrastMode = 'normal' | 'high'
 export type PXDensityMode =
-  | 'dense'
-  | 'compact'
-  | 'default'
-  | 'comfortable'
-  | 'spacious'
+  'dense' | 'compact' | 'default' | 'comfortable' | 'spacious'
 
 export interface PXCoreConfig {
   prefix: string
@@ -73,7 +69,9 @@ export function deepMerge<T extends Record<string, unknown>>(
     result[key] =
       isPlainObject(prevVal) && isPlainObject(nextVal)
         ? deepMerge(prevVal, nextVal)
-        : nextVal
+        : isPlainObject(nextVal)
+          ? deepMerge(nextVal)
+          : nextVal
   }
   return result as T
 }
