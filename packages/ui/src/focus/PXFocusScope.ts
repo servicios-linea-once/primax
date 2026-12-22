@@ -1,4 +1,15 @@
-import { defineComponent, h, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import {
+  defineComponent,
+  h,
+  inject,
+  onBeforeMount,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  ref,
+  watch,
+  type InjectionKey,
+} from 'vue'
 import {
   focusElement,
   getFocusableElements,
@@ -16,9 +27,26 @@ export interface PXFocusScopeProps {
 interface ScopeEntry {
   pause: () => void
   resume: () => void
+  parent?: ScopeEntry
 }
 
+const FOCUS_SCOPE_PARENT_KEY: InjectionKey<ScopeEntry> = Symbol.for(
+  'primaxui.focus-scope-parent.v1',
+)
+
 const scopeStack: ScopeEntry[] = []
+
+function isDescendantScope(
+  ancestor: ScopeEntry,
+  candidate: ScopeEntry,
+): boolean {
+  let current = candidate.parent
+  while (current) {
+    if (current === ancestor) return true
+    current = current.parent
+  }
+  return false
+}
 
 export const PXFocusScope = defineComponent({
   name: 'PXFocusScope',
@@ -47,8 +75,10 @@ export const PXFocusScope = defineComponent({
   },
   setup(props, { attrs, emit, expose, slots }) {
     const containerRef = ref<HTMLElement | null>(null)
+    const parent = inject(FOCUS_SCOPE_PARENT_KEY, undefined)
     let paused = false
     let previousFocus: Element | null = null
+    let addedTabIndex = false
 
     const trap = createFocusTrap(() => containerRef.value, {
       loop: () => props.loop,
@@ -57,6 +87,7 @@ export const PXFocusScope = defineComponent({
     })
 
     const entry: ScopeEntry = {
+      parent,
       pause() {
         paused = true
         trap.deactivate()
@@ -67,20 +98,51 @@ export const PXFocusScope = defineComponent({
       },
     }
 
+    provide(FOCUS_SCOPE_PARENT_KEY, entry)
+
     const focusFirst = () => {
       const container = containerRef.value
       if (!container) return
       const first = getFocusableElements(container)[0]
-      if (first) focusElement(first)
+      if (first) {
+        focusElement(first)
+        return
+      }
+      if (props.trapped) {
+        if (!container.hasAttribute('tabindex')) {
+          container.setAttribute('tabindex', '-1')
+          addedTabIndex = true
+        }
+        focusElement(container)
+      }
     }
+
+    onBeforeMount(() => {
+      if (typeof document !== 'undefined') {
+        previousFocus = document.activeElement
+      }
+    })
 
     onMounted(() => {
       if (typeof document === 'undefined') return
-      previousFocus = document.activeElement
 
-      const prevTop = scopeStack[scopeStack.length - 1]
-      prevTop?.pause()
-      scopeStack.push(entry)
+      let insertAt = scopeStack.length
+      for (let i = 0; i < scopeStack.length; i++) {
+        const existing = scopeStack[i]
+        if (existing && isDescendantScope(entry, existing)) {
+          insertAt = i
+          break
+        }
+      }
+      const isTop = insertAt === scopeStack.length
+      if (isTop) {
+        scopeStack[scopeStack.length - 1]?.pause()
+      } else {
+        paused = true
+      }
+      scopeStack.splice(insertAt, 0, entry)
+
+      if (!isTop) return
 
       if (props.trapped && !paused) trap.activate()
 
@@ -103,12 +165,22 @@ export const PXFocusScope = defineComponent({
     )
 
     onBeforeUnmount(() => {
+      const wasTop = scopeStack[scopeStack.length - 1] === entry
       trap.deactivate()
+
+      if (addedTabIndex) {
+        containerRef.value?.removeAttribute('tabindex')
+        addedTabIndex = false
+      }
 
       const idx = scopeStack.lastIndexOf(entry)
       if (idx !== -1) scopeStack.splice(idx, 1)
 
-      if (typeof document !== 'undefined' && props.restoreFocusOnUnmount) {
+      if (
+        wasTop &&
+        typeof document !== 'undefined' &&
+        props.restoreFocusOnUnmount
+      ) {
         const event = new CustomEvent('unmountAutoFocus', { cancelable: true })
         emit('unmountAutoFocus', event)
         if (!event.defaultPrevented) {
@@ -117,8 +189,9 @@ export const PXFocusScope = defineComponent({
       }
 
       previousFocus = null
-      const nextTop = scopeStack[scopeStack.length - 1]
-      nextTop?.resume()
+      if (wasTop) {
+        scopeStack[scopeStack.length - 1]?.resume()
+      }
     })
 
     expose({ containerRef })

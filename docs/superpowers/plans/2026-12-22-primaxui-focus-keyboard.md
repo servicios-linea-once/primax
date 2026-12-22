@@ -15,7 +15,7 @@
 - Zero new runtime dependencies; `vue` `^3.5.0` remains the only `peerDependency`.
 - `@primaxui/ui/focus` must NOT import any `.css` file (`sideEffects: ["**/*.css"]`).
 - `@primaxui/ui/headless` must remain `<= 8 KiB` raw / `<= 3 KiB` gzip (transitive).
-- New `UI focus` budget in `scripts/check-bundle.mjs`: `<= 12 KiB` raw / `<= 4 KiB` gzip (transitive).
+- New `UI focus` budget in `scripts/check-bundle.mjs`: `<= 18 KiB` raw / `<= 6 KiB` gzip (transitive).
 - Explicit Vue component names: `PXFocusTrap`, `PXFocusScope`, `PXRovingFocusGroup`, `PXRovingFocusItem`.
 - Work on a dedicated branch (`feat/focus-keyboard`), never directly on `main`.
 - Strict TDD (`RED → GREEN`), full suite verification, and one fresh whole-branch code review before closing phases.

@@ -2,7 +2,7 @@ export interface PXFocusableOptions {
   includeNegativeTabIndex?: boolean
 }
 
-export const FOCUSABLE_SELECTOR = [
+const BASE_FOCUSABLE_ITEMS = [
   'a[href]',
   'area[href]',
   'button:not([disabled])',
@@ -12,8 +12,18 @@ export const FOCUSABLE_SELECTOR = [
   'summary',
   'iframe',
   '[contenteditable]:not([contenteditable="false"])',
-  '[tabindex]',
+]
+
+export const FOCUSABLE_SELECTOR = [
+  ...BASE_FOCUSABLE_ITEMS,
+  '[tabindex]:not([tabindex="-1"])',
 ].join(', ')
+
+const ALL_FOCUSABLE_SELECTOR = [...BASE_FOCUSABLE_ITEMS, '[tabindex]'].join(
+  ', ',
+)
+
+const INTEGER_RE = /^-?\d+$/
 
 function isDisabledControl(el: HTMLElement): boolean {
   if ('disabled' in el && (el as HTMLButtonElement).disabled) return true
@@ -26,8 +36,41 @@ function isDisabledControl(el: HTMLElement): boolean {
   return false
 }
 
+function isFirstDirectSummary(summary: HTMLElement): boolean {
+  const parent = summary.parentElement
+  if (!parent || parent.tagName !== 'DETAILS') return false
+  for (const child of parent.children) {
+    if (child.tagName === 'SUMMARY') return child === summary
+  }
+  return false
+}
+
+function isInsideClosedDetails(el: HTMLElement): boolean {
+  let current: HTMLElement | null = el
+  while (current) {
+    const parent: HTMLElement | null = current.parentElement
+    if (
+      parent &&
+      parent.tagName === 'DETAILS' &&
+      !parent.hasAttribute('open')
+    ) {
+      if (
+        current !== el ||
+        current.tagName !== 'SUMMARY' ||
+        !isFirstDirectSummary(current)
+      ) {
+        return true
+      }
+    }
+    current = parent
+  }
+  return false
+}
+
 function isHiddenInTree(el: HTMLElement): boolean {
   if (el.closest('[inert], [hidden], [aria-hidden="true"]')) return true
+  if (isInsideClosedDetails(el)) return true
+  if (el.tagName === 'SUMMARY' && !isFirstDirectSummary(el)) return true
   if (typeof getComputedStyle === 'function') {
     let current: HTMLElement | null = el
     while (current) {
@@ -41,14 +84,14 @@ function isHiddenInTree(el: HTMLElement): boolean {
   return false
 }
 
-function matchesFocusableKind(el: HTMLElement): boolean {
+function isNativelyFocusable(el: HTMLElement): boolean {
   if (el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'hidden') {
     return false
   }
   const ce = el.getAttribute('contenteditable')
-  if (ce === 'false') return false
+  if (ce !== null && ce.toLowerCase() === 'false') return false
   try {
-    return el.matches(FOCUSABLE_SELECTOR)
+    return el.matches(BASE_FOCUSABLE_ITEMS.join(', '))
   } catch {
     return false
   }
@@ -61,21 +104,25 @@ export function isFocusableElement(
   if (typeof HTMLElement === 'undefined' || !(el instanceof HTMLElement)) {
     return false
   }
-  if (!matchesFocusableKind(el)) return false
-  if (isDisabledControl(el)) return false
-  if (isHiddenInTree(el)) return false
+  const ce = el.getAttribute('contenteditable')
+  if (ce !== null && ce.toLowerCase() === 'false') return false
 
   const rawTabIndex = el.getAttribute('tabindex')
+  const native = isNativelyFocusable(el)
+  let hasValidTabIndex = false
   if (rawTabIndex !== null) {
-    const parsed = Number.parseInt(rawTabIndex, 10)
-    if (
-      !Number.isNaN(parsed) &&
-      parsed < 0 &&
-      !options?.includeNegativeTabIndex
-    ) {
+    const trimmed = rawTabIndex.trim()
+    if (INTEGER_RE.test(trimmed)) {
+      hasValidTabIndex = true
+      const parsed = Number.parseInt(trimmed, 10)
+      if (parsed < 0 && !options?.includeNegativeTabIndex) return false
+    } else if (!native) {
       return false
     }
   }
+  if (!native && !hasValidTabIndex) return false
+  if (isDisabledControl(el)) return false
+  if (isHiddenInTree(el)) return false
   return true
 }
 
@@ -84,7 +131,10 @@ export function getFocusableElements(
   options?: PXFocusableOptions,
 ): HTMLElement[] {
   if (!container || typeof HTMLElement === 'undefined') return []
-  const candidates = container.querySelectorAll(FOCUSABLE_SELECTOR)
+  const selector = options?.includeNegativeTabIndex
+    ? ALL_FOCUSABLE_SELECTOR
+    : FOCUSABLE_SELECTOR
+  const candidates = container.querySelectorAll(selector)
   const result: HTMLElement[] = []
   for (const node of candidates) {
     if (isFocusableElement(node, options)) result.push(node)

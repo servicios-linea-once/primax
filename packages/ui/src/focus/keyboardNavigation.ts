@@ -45,7 +45,7 @@ export function resolveNavigationIndex(
     pageSize = 10,
   } = context
 
-  if (count <= 0) return null
+  if (count <= 0 || Number.isNaN(count)) return null
   const safeCurrent =
     currentIndex >= 0 && currentIndex < count ? currentIndex : 0
   const allowH = orientation === 'horizontal' || orientation === 'both'
@@ -92,7 +92,7 @@ export function matchTypeahead(
   const needle = repeated ? firstChar : trimmed
   const len = labels.length
   const offset = repeated
-    ? (startIndex + 1 + len) % len
+    ? (((startIndex + 1) % len) + len) % len
     : ((startIndex % len) + len) % len
 
   for (let i = 0; i < len; i++) {
@@ -122,7 +122,8 @@ export function createTypeahead(options?: PXTypeaheadOptions) {
     startIndex = 0,
   ): number => {
     if (event.ctrlKey || event.metaKey || event.altKey) return -1
-    if (event.key.length !== 1 || event.key === ' ') return -1
+    if (event.key.length !== 1) return -1
+    if (event.key === ' ' && query.length === 0) return -1
 
     if (timer !== undefined) clearTimeout(timer)
     query += event.key

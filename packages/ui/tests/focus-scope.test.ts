@@ -129,3 +129,105 @@ it('delegates Tab trapping to createFocusTrap when trapped is true', async () =>
   expect(evt.defaultPrevented).toBe(true)
   expect(document.activeElement).toBe(first)
 })
+
+it('keeps child scope active when nested inside a parent scope in a Vue template', async () => {
+  const trigger = createTrigger()
+  const wrapper = mount(
+    {
+      render() {
+        return h(
+          PXFocusScope,
+          {
+            trapped: true,
+            autoFocusOnMount: true,
+            restoreFocusOnUnmount: true,
+          },
+          {
+            default: () => [
+              h('button', { id: 'ts-parent' }, 'Parent'),
+              h(
+                PXFocusScope,
+                {
+                  trapped: true,
+                  autoFocusOnMount: true,
+                  restoreFocusOnUnmount: true,
+                },
+                {
+                  default: () => h('button', { id: 'ts-child' }, 'Child'),
+                },
+              ),
+            ],
+          },
+        )
+      },
+    },
+    { attachTo: document.body },
+  )
+  cleanup.push(() => wrapper.unmount())
+  await nextTick()
+
+  expect(document.activeElement?.id).toBe('ts-child')
+  document.getElementById('ts-parent')!.focus()
+  expect(document.activeElement?.id).toBe('ts-child')
+
+  wrapper.unmount()
+  expect(document.activeElement).toBe(trigger)
+})
+
+it('focuses container when trapped and autoFocusOnMount are true on an empty scope', async () => {
+  createTrigger()
+  const wrapper = mount(PXFocusScope, {
+    attachTo: document.body,
+    props: { trapped: true, autoFocusOnMount: true },
+    slots: { default: () => h('p', 'Empty') },
+  })
+  cleanup.push(() => wrapper.unmount())
+  await nextTick()
+
+  expect(document.activeElement).toBe(wrapper.element)
+})
+
+it('does not emit unmountAutoFocus or restore focus when a non-top scope unmounts', async () => {
+  const trigger = createTrigger()
+  const { ref } = await import('vue')
+  const showParent = ref(true)
+  let parentUnmounts = 0
+
+  const wrapper = mount(
+    {
+      render() {
+        return [
+          showParent.value
+            ? h(
+                PXFocusScope,
+                {
+                  trapped: true,
+                  autoFocusOnMount: true,
+                  restoreFocusOnUnmount: true,
+                  onUnmountAutoFocus: () => {
+                    parentUnmounts += 1
+                  },
+                },
+                { default: () => h('button', { id: 'nt-parent' }, 'Parent') },
+              )
+            : null,
+          h(
+            PXFocusScope,
+            { trapped: true, autoFocusOnMount: true },
+            { default: () => h('button', { id: 'nt-child' }, 'Child') },
+          ),
+        ]
+      },
+    },
+    { attachTo: document.body },
+  )
+  cleanup.push(() => wrapper.unmount())
+  await nextTick()
+  expect(document.activeElement?.id).toBe('nt-child')
+
+  showParent.value = false
+  await nextTick()
+  expect(parentUnmounts).toBe(0)
+  expect(document.activeElement?.id).toBe('nt-child')
+  expect(document.activeElement).not.toBe(trigger)
+})

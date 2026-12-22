@@ -149,3 +149,114 @@ it('falls back to the first enabled item when the active item unmounts or become
   await nextTick()
   expect(document.getElementById('item-c')!.getAttribute('tabindex')).toBe('0')
 })
+
+it('sorts items inserted out of order by real DOM position and emits update:modelValue once per move', async () => {
+  const showFirst = ref(false)
+  const emitted: Array<string | null> = []
+  const wrapper = mount(
+    {
+      render() {
+        return h(
+          PXRovingFocusGroup,
+          {
+            'onUpdate:modelValue': (val: string | null) => emitted.push(val),
+          },
+          {
+            default: () => [
+              showFirst.value ? renderItem('first') : null,
+              renderItem('second'),
+              renderItem('third'),
+            ],
+          },
+        )
+      },
+    },
+    { attachTo: document.body },
+  )
+  cleanup.push(() => wrapper.unmount())
+  await nextTick()
+
+  showFirst.value = true
+  await nextTick()
+
+  const first = document.getElementById('item-first')!
+  first.focus()
+  await nextTick()
+  emitted.length = 0
+  keydown(first, 'ArrowRight')
+  await nextTick()
+  expect(document.activeElement?.id).toBe('item-second')
+  expect(emitted).toEqual(['second'])
+})
+
+it('tracks dynamic value changes, ignores modified arrow keys, and inherits ancestor dir=rtl', async () => {
+  const dynamicVal = ref('old')
+  const rtlHost = document.createElement('div')
+  rtlHost.setAttribute('dir', 'rtl')
+  document.body.append(rtlHost)
+  cleanup.push(() => rtlHost.remove())
+
+  const wrapper = mount(
+    {
+      render() {
+        return h(
+          PXRovingFocusGroup,
+          {},
+          {
+            default: () => [renderItem(dynamicVal.value), renderItem('next')],
+          },
+        )
+      },
+    },
+    { attachTo: rtlHost },
+  )
+  cleanup.push(() => wrapper.unmount())
+  await nextTick()
+
+  dynamicVal.value = 'renamed'
+  await nextTick()
+  const renamed = document.getElementById('item-renamed')!
+  expect(renamed.getAttribute('tabindex')).toBe('0')
+
+  renamed.focus()
+  const altLeft = new KeyboardEvent('keydown', {
+    key: 'ArrowLeft',
+    altKey: true,
+    bubbles: true,
+    cancelable: true,
+  })
+  renamed.dispatchEvent(altLeft)
+  expect(altLeft.defaultPrevented).toBe(false)
+
+  // Inherits dir="rtl" from ancestor when group dir prop is omitted.
+  keydown(renamed, 'ArrowLeft')
+  await nextTick()
+  expect(document.activeElement?.id).toBe('item-next')
+})
+
+it('hydrates multi-item PXRovingFocusGroup without warnings', async () => {
+  const { createSSRApp } = await import('vue')
+  const { renderToString } = await import('@vue/server-renderer')
+  const warnings: string[] = []
+  const Comp = {
+    render: () =>
+      h(PXRovingFocusGroup, null, {
+        default: () => [renderItem('x'), renderItem('y')],
+      }),
+  }
+  const ssrHtml = await renderToString(createSSRApp(Comp))
+  expect(ssrHtml).toContain('tabindex="0"')
+  expect(ssrHtml).toContain('tabindex="-1"')
+
+  const host = document.createElement('div')
+  host.innerHTML = ssrHtml
+  document.body.append(host)
+  cleanup.push(() => host.remove())
+
+  const app = createSSRApp(Comp)
+  app.config.warnHandler = (msg) => warnings.push(msg)
+  app.mount(host)
+  await nextTick()
+  expect(warnings).toEqual([])
+  app.unmount()
+})

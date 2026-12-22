@@ -157,3 +157,26 @@ it('identifies activation and escape keys', () => {
   expect(isEscapeKey('Escape')).toBe(true)
   expect(isEscapeKey('Enter')).toBe(false)
 })
+
+it('handles large negative startIndex in matchTypeahead, mid-query spaces, and RTL non-loop ArrowRight', () => {
+  expect(matchTypeahead(['Alpha', 'Apricot', 'Banana'], 'aa', -10)).toBe(0)
+  expect(
+    resolveNavigationIndex('ArrowRight', {
+      currentIndex: 0,
+      count: 3,
+      orientation: 'horizontal',
+      dir: 'rtl',
+      loop: false,
+    }),
+  ).toBe(0)
+
+  const ta = createTypeahead({ timeoutMs: 500 })
+  const cities = ['New Orleans', 'New York', 'Newark']
+  expect(ta.match({ key: ' ' }, cities, 0)).toBe(-1)
+  expect(ta.match({ key: 'N' }, cities, 0)).toBe(1)
+  expect(ta.match({ key: 'e' }, cities, 0)).toBe(0)
+  expect(ta.match({ key: 'w' }, cities, 0)).toBe(0)
+  expect(ta.match({ key: ' ' }, cities, 0)).toBe(0)
+  expect(ta.match({ key: 'Y' }, cities, 0)).toBe(1)
+  ta.reset()
+})

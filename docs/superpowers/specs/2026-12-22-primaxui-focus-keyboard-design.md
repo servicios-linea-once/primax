@@ -15,7 +15,7 @@ Construir la capa reutilizable de gestión de foco y navegación por teclado (RT
   - Mantener `@primaxui/ui/headless` dentro de `8 KiB` raw / `3 KiB` gzip sin acoplar `focus/` a `PXSlot`/`PXPortal`/`PXPresence`.
   - Refactorizar `packages/ui/src/components/dialog/PXDialog.vue` para reutilizar `getFocusableElements()` de `HEAD.005` (eliminando el selector duplicado).
   - Cero acceso a `document`/`window`/`Node` durante SSR (`// @vitest-environment node`).
-  - Presupuesto para el nuevo entrypoint `UI focus` en `scripts/check-bundle.mjs`: `<= 12 KiB` raw / `<= 4 KiB` gzip (contando chunks compartidos transitivos).
+  - Presupuesto para el nuevo entrypoint `UI focus` en `scripts/check-bundle.mjs`: `<= 18 KiB` raw / `<= 6 KiB` gzip (contando chunks compartidos transitivos; ajustado tras incorporar el manejo completo de `<details>`, `tabindex` positivo, radios con nombre y pilas anidadas en plantilla).
 - **No-objetivos:**
   - No implementar todavía `HEAD.010`–`HEAD.014` (dismissable layer, overlay, positioning, scroll lock, outside interaction).
   - No crear aún un paquete separado `@primaxui/headless` ni restringir `VALID_TAG_RE` en `PXPrimitive` (pendiente como decisión aparte).

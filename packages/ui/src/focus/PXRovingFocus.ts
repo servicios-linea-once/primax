@@ -5,6 +5,7 @@ import {
   h,
   inject,
   onBeforeUnmount,
+  onMounted,
   provide,
   ref,
   watch,
@@ -18,6 +19,7 @@ import {
 } from './keyboardNavigation'
 
 export interface PXRovingItemRecord {
+  id: symbol
   value: string
   disabled: boolean
   getEl: () => HTMLElement | null
@@ -25,8 +27,9 @@ export interface PXRovingItemRecord {
 
 export interface PXRovingFocusContext {
   register: (item: PXRovingItemRecord) => void
-  unregister: (value: string) => void
-  update: (value: string, disabled: boolean) => void
+  unregister: (id: symbol) => void
+  update: (id: symbol, value: string, disabled: boolean) => void
+  markMounted: () => void
   isActive: (value: string) => boolean
   setActive: (value: string) => void
   onItemKeydown: (value: string, event: KeyboardEvent) => void
@@ -38,7 +41,7 @@ export interface PXRovingFocusItemSlotProps {
   active: boolean
   focus: () => void
   onKeydown: (event: KeyboardEvent) => void
-  onFocus: () => void
+  onFocus: (event?: FocusEvent) => void
 }
 
 export const ROVING_FOCUS_KEY: InjectionKey<PXRovingFocusContext> = Symbol.for(
@@ -67,8 +70,8 @@ export const PXRovingFocusGroup = defineComponent({
       default: 'horizontal',
     },
     dir: {
-      type: String as PropType<PXNavDirection>,
-      default: 'ltr',
+      type: String as PropType<PXNavDirection | undefined>,
+      default: undefined,
     },
     loop: {
       type: Boolean,
@@ -84,7 +87,9 @@ export const PXRovingFocusGroup = defineComponent({
       value === null || typeof value === 'string',
   },
   setup(props, { attrs, emit, slots }) {
+    const groupRef = ref<HTMLElement | null>(null)
     const items = ref<PXRovingItemRecord[]>([])
+    const orderVersion = ref(0)
     const internalActive = ref<string | null>(props.modelValue ?? null)
 
     watch(
@@ -94,9 +99,10 @@ export const PXRovingFocusGroup = defineComponent({
       },
     )
 
-    const orderedEnabled = computed(() =>
-      sortByDomOrder(items.value).filter((item) => !item.disabled),
-    )
+    const orderedEnabled = computed(() => {
+      void orderVersion.value
+      return sortByDomOrder(items.value).filter((item) => !item.disabled)
+    })
 
     const effectiveActive = computed<string | null>(() => {
       const enabled = orderedEnabled.value
@@ -108,30 +114,49 @@ export const PXRovingFocusGroup = defineComponent({
       return enabled[0]?.value ?? null
     })
 
+    const resolveDir = (): PXNavDirection => {
+      if (props.dir) return props.dir
+      const ancestorDir = groupRef.value
+        ?.closest('[dir]')
+        ?.getAttribute('dir')
+        ?.toLowerCase()
+      return ancestorDir === 'rtl' ? 'rtl' : 'ltr'
+    }
+
     const setActive = (value: string) => {
+      const current =
+        props.modelValue !== undefined ? props.modelValue : internalActive.value
       internalActive.value = value
-      emit('update:modelValue', value)
+      if (current !== value) {
+        emit('update:modelValue', value)
+      }
     }
 
     const focusItem = (value: string) => {
-      const target = items.value.find((item) => item.value === value)
-      if (!target || target.disabled) return
+      const target = orderedEnabled.value.find((item) => item.value === value)
+      if (!target) return
       setActive(value)
       target.getEl()?.focus()
     }
 
     const ctx: PXRovingFocusContext = {
       register(item) {
-        const filtered = items.value.filter((i) => i.value !== item.value)
+        const filtered = items.value.filter((i) => i.id !== item.id)
         items.value = [...filtered, item]
+        orderVersion.value += 1
       },
-      unregister(value) {
-        items.value = items.value.filter((i) => i.value !== value)
+      unregister(id) {
+        items.value = items.value.filter((i) => i.id !== id)
+        orderVersion.value += 1
       },
-      update(value, disabled) {
+      update(id, value, disabled) {
         items.value = items.value.map((item) =>
-          item.value === value ? { ...item, disabled } : item,
+          item.id === id ? { ...item, value, disabled } : item,
         )
+        orderVersion.value += 1
+      },
+      markMounted() {
+        orderVersion.value += 1
       },
       isActive(value) {
         return effectiveActive.value === value
@@ -139,6 +164,7 @@ export const PXRovingFocusGroup = defineComponent({
       setActive,
       focusItem,
       onItemKeydown(value, event) {
+        if (event.ctrlKey || event.metaKey || event.altKey) return
         const enabled = orderedEnabled.value
         const currentIndex = enabled.findIndex((item) => item.value === value)
         if (currentIndex === -1) return
@@ -147,7 +173,7 @@ export const PXRovingFocusGroup = defineComponent({
           currentIndex,
           count: enabled.length,
           orientation: props.orientation,
-          dir: props.dir,
+          dir: resolveDir(),
           loop: props.loop,
         })
         if (nextIndex === null) return
@@ -167,7 +193,8 @@ export const PXRovingFocusGroup = defineComponent({
         'div',
         {
           ...attrs,
-          dir: props.dir,
+          ref: groupRef,
+          ...(props.dir ? { dir: props.dir } : {}),
         },
         slots.default?.(),
       )
@@ -189,6 +216,7 @@ export const PXRovingFocusItem = defineComponent({
   setup(props, { slots }) {
     const group = inject(ROVING_FOCUS_KEY, null)
     const instance = getCurrentInstance()
+    const id = Symbol('px-roving-item')
     let capturedEl: HTMLElement | null = null
 
     const getEl = (): HTMLElement | null => {
@@ -201,20 +229,29 @@ export const PXRovingFocusItem = defineComponent({
     }
 
     group?.register({
+      id,
       value: props.value,
       disabled: props.disabled,
       getEl,
     })
 
+    onMounted(() => {
+      const raw = instance?.proxy?.$el
+      if (typeof HTMLElement !== 'undefined' && raw instanceof HTMLElement) {
+        capturedEl = raw
+      }
+      group?.markMounted()
+    })
+
     watch(
-      () => props.disabled,
-      (disabled) => {
-        group?.update(props.value, disabled)
+      () => [props.value, props.disabled] as const,
+      ([value, disabled]) => {
+        group?.update(id, value, disabled)
       },
     )
 
     onBeforeUnmount(() => {
-      group?.unregister(props.value)
+      group?.unregister(id)
     })
 
     return () => {
@@ -224,7 +261,13 @@ export const PXRovingFocusItem = defineComponent({
         tabIndex: active ? 0 : -1,
         active,
         focus: () => group?.focusItem(props.value),
-        onFocus: () => {
+        onFocus: (event?: FocusEvent) => {
+          if (
+            typeof HTMLElement !== 'undefined' &&
+            event?.currentTarget instanceof HTMLElement
+          ) {
+            capturedEl = event.currentTarget
+          }
           if (!props.disabled) group?.setActive(props.value)
         },
         onKeydown: (event: KeyboardEvent) => {

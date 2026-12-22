@@ -102,3 +102,32 @@ it('restoreFocus restores connected focusable element or falls back safely', () 
   expect(restoreFocus(prev, fb)).toBe(false)
   expect(restoreFocus(null, null)).toBe(false)
 })
+
+it('excludes closed details, orphan summary, case-insensitive contenteditable false, and invalid tabindex', () => {
+  const host = mountHtml(`
+    <details id="det-closed">
+      <summary id="sum-first">Open</summary>
+      <summary id="sum-second">Second</summary>
+      <button id="det-hidden-btn">Inside closed</button>
+    </details>
+    <details open>
+      <summary id="sum-open">Open summary</summary>
+      <button id="det-open-btn">Inside open</button>
+    </details>
+    <summary id="sum-orphan">Orphan</summary>
+    <div id="ce-upper" contenteditable="FALSE">Not editable</div>
+    <div id="tab-bad" tabindex="abc">Bad tabindex</div>
+    <div id="tab-empty" tabindex="">Empty tabindex</div>
+    <button id="dis-prev" disabled>Disabled prev</button>
+    <button id="valid-fb">Fallback</button>
+  `)
+
+  expect(FOCUSABLE_SELECTOR).toContain('[tabindex]:not([tabindex="-1"])')
+  const ids = getFocusableElements(host).map((el) => el.id)
+  expect(ids).toEqual(['sum-first', 'sum-open', 'det-open-btn', 'valid-fb'])
+
+  const disPrev = host.querySelector<HTMLElement>('#dis-prev')!
+  const validFb = host.querySelector<HTMLElement>('#valid-fb')!
+  expect(restoreFocus(disPrev, validFb)).toBe(true)
+  expect(document.activeElement).toBe(validFb)
+})

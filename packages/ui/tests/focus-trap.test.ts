@@ -157,3 +157,124 @@ it('respects autoFocus false and restoreFocusOnDeactivate false', async () => {
   wrapper.unmount()
   expect(document.activeElement).not.toBe(trigger)
 })
+
+it('preserves child precedence when traps are nested in a Vue template', async () => {
+  const trigger = createTrigger()
+  const wrapper = mount(
+    {
+      render() {
+        return h(
+          PXFocusTrap,
+          { id: 'tpl-outer' },
+          {
+            default: () => [
+              h('button', { id: 'tpl-outer-btn' }, 'Outer'),
+              h(
+                PXFocusTrap,
+                { id: 'tpl-inner' },
+                {
+                  default: () => [
+                    h('button', { id: 'tpl-inner-btn' }, 'Inner'),
+                  ],
+                },
+              ),
+            ],
+          },
+        )
+      },
+    },
+    { attachTo: document.body },
+  )
+  cleanup.push(() => wrapper.unmount())
+  await nextTick()
+
+  // Child must stay on top and hold focus even though Vue runs child onMounted before parent onMounted.
+  expect(document.activeElement?.id).toBe('tpl-inner-btn')
+  document.getElementById('tpl-outer-btn')!.focus()
+  expect(document.activeElement?.id).toBe('tpl-inner-btn')
+
+  wrapper.unmount()
+  expect(document.activeElement).toBe(trigger)
+})
+
+it('ignores Ctrl+Tab, keeps Shift+Tab from container inside, and handles positive tabindex and radio groups', async () => {
+  createTrigger()
+  const wrapper = mount(PXFocusTrap, {
+    attachTo: document.body,
+    props: { loop: true },
+    slots: {
+      default: () => [
+        h('button', { id: 't-zero', tabindex: 0 }, 'Zero'),
+        h('input', {
+          id: 'r-1',
+          type: 'radio',
+          name: 'grp',
+          checked: false,
+        }),
+        h('input', {
+          id: 'r-2',
+          type: 'radio',
+          name: 'grp',
+          checked: true,
+        }),
+        h('button', { id: 't-pos', tabindex: 2 }, 'Pos'),
+      ],
+    },
+  })
+  cleanup.push(() => wrapper.unmount())
+  await nextTick()
+
+  const container = wrapper.element as HTMLElement
+  const ctrlTab = new KeyboardEvent('keydown', {
+    key: 'Tab',
+    ctrlKey: true,
+    bubbles: true,
+    cancelable: true,
+  })
+  container.dispatchEvent(ctrlTab)
+  expect(ctrlTab.defaultPrevented).toBe(false)
+
+  // Shift+Tab from container itself wraps inside to last tab stop (r-2).
+  container.setAttribute('tabindex', '-1')
+  container.focus()
+  const shiftFromContainer = dispatchTab(container, true)
+  expect(shiftFromContainer.defaultPrevented).toBe(true)
+  expect(document.activeElement?.id).toBe('r-2')
+
+  // Forward Tab from last tab stop (r-2) wraps to first tab stop (t-pos, tabindex=2).
+  const wrapForward = dispatchTab(document.getElementById('r-2')!, false)
+  expect(wrapForward.defaultPrevented).toBe(true)
+  expect(document.activeElement?.id).toBe('t-pos')
+})
+
+it('does not restore focus when a non-top trap is deactivated out of order', async () => {
+  const trigger = createTrigger()
+  const outerActive = await import('vue').then((m) => m.ref(true))
+  const wrapper = mount(
+    {
+      render() {
+        return [
+          h(
+            PXFocusTrap,
+            { active: outerActive.value },
+            { default: () => h('button', { id: 'o-btn' }, 'Outer') },
+          ),
+          h(
+            PXFocusTrap,
+            { active: true },
+            { default: () => h('button', { id: 'i-btn' }, 'Inner') },
+          ),
+        ]
+      },
+    },
+    { attachTo: document.body },
+  )
+  cleanup.push(() => wrapper.unmount())
+  await nextTick()
+  expect(document.activeElement?.id).toBe('i-btn')
+
+  outerActive.value = false
+  await nextTick()
+  expect(document.activeElement?.id).toBe('i-btn')
+  expect(document.activeElement).not.toBe(trigger)
+})
