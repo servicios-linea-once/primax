@@ -1,6 +1,6 @@
 # HEAD.010 — Dismissable layer
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.009
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.009
 
 ## Objetivo y alcance
 Definir, implementar y verificar Dismissable layer.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/layers · commits 7929c0d, a7fad45, ccf160b · archivos: packages/ui/src/layers/PXDismissableLayer.ts, packages/ui/src/layers/safeTag.ts, packages/ui/tests/layers-dismissable.test.ts, packages/ui/tests/layers-ssr.test.ts · pruebas: 11/11 layers-dismissable + Node SSR + suite 218/218 + E2E Chromium 30/30 / Firefox 26/26 / WebKit 26/26 + pkg:check 🟢 (10 entrypoints) + check:bundle OK · revisión automatizada resuelta en ccf160b (hermanos sobre disableOutsidePointerEvents, resolvePt, UNSAFE_TAGS, Escape tras desmontar hijo) · slm no presente en Linux remoto · siguiente: HEAD.011 (cerrada en lote) → HEAD.015+.

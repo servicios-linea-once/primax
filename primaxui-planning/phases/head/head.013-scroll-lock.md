@@ -1,6 +1,6 @@
 # HEAD.013 — Scroll lock
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.012
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.012
 
 ## Objetivo y alcance
 Definir, implementar y verificar Scroll lock.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/layers · commits 9c913bf, a7fad45, ccf160b · archivos: packages/ui/src/layers/scrollLock.ts, packages/ui/src/components/dialog/PXDialog.vue, packages/ui/tests/layers-scroll-lock.test.ts, packages/ui/tests/layers-ssr.test.ts · pruebas: 7/7 layers-scroll-lock + Node SSR + suite 218/218 + E2E Chromium 30/30 / Firefox 26/26 / WebKit 26/26 + pkg:check 🟢 · revisión automatizada resuelta en ccf160b (resta de bordes horizontales en contenedores propios) · slm no presente en Linux remoto · siguiente: HEAD.014 (cerrada en lote) → HEAD.015+.

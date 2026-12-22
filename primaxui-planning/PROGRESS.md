@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 66 (21 CFG + 32 DS + 9 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 618. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/focus-keyboard` (`b46927a`).
+Plan: 700 fases, 310 componentes. Completadas: 71 (21 CFG + 32 DS + 14 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 613. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/layers` (`ccf160b`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -74,11 +74,11 @@ Plan: 700 fases, 310 componentes. Completadas: 66 (21 CFG + 32 DS + 9 HEAD + 3 M
 | HEAD.007 | COMPLETADA | Antigravity | `f3eb3f4`+`b46927a` (`feat/focus-keyboard`) · [Focus scope](phases/head/head.007-focus-scope.md) · `deps: [HEAD.006]` cerrada. `focus-scope.test.ts` (7/7). Pausa/reanudación en plantilla anidada, `mountAutoFocus`/`unmountAutoFocus` cancelables, foco en contenedor vacío y `wasTop`. |
 | HEAD.008 | COMPLETADA | Antigravity | `4f348b4`+`b46927a` (`feat/focus-keyboard`) · [Roving focus](phases/head/head.008-roving-focus.md) · `deps: [HEAD.007]` cerrada. `focus-roving.test.ts` (6/6, incl. hidratación multi-ítem sin warnings). Clave `Symbol`, orden DOM reactivo, emisión única, `dir="rtl"` heredado y `Alt+Arrow`. |
 | HEAD.009 | COMPLETADA | Antigravity | `3e2a3f8`+`b46927a` (`feat/focus-keyboard`) · [Keyboard navigation](phases/head/head.009-keyboard-navigation.md) · `deps: [HEAD.008]` cerrada. `focus-keyboard.test.ts` (6/6) + `focus-ssr.test.ts`. RTL, `loop`, `PageUp`/`PageDown`, typeahead (módulo negativo, espacios intermedios, timeout y modificadores). |
-| HEAD.010 | PENDIENTE | — | — |
-| HEAD.011 | PENDIENTE | — | — |
-| HEAD.012 | PENDIENTE | — | — |
-| HEAD.013 | PENDIENTE | — | — |
-| HEAD.014 | PENDIENTE | — | — |
+| HEAD.010 | COMPLETADA | Antigravity | `7929c0d`+`ccf160b` (`feat/layers`) · [Dismissable layer](phases/head/head.010-dismissable-layer.md) · `deps: [HEAD.009]` cerrada. `layers-dismissable.test.ts` (11/11) + `layers-ssr.test.ts`. Pila lógica top-down, `Escape` sin `isComposing`, hermanos sobre `disableOutsidePointerEvents`, `resolvePt` y `UNSAFE_TAGS`. |
+| HEAD.011 | COMPLETADA | Antigravity | `ca9e378`+`ccf160b` (`feat/layers`) · [Overlay](phases/head/head.011-overlay.md) · `deps: [HEAD.010]` cerrada. `layers-overlay.test.ts` (6/6) + `layers-ssr.test.ts`. Headless CSS-free, `role="presentation"`, `dismiss` directo, `lockScroll` dinámico, `resolvePt` y `UNSAFE_TAGS`. |
+| HEAD.012 | COMPLETADA | Antigravity | `6db9829`+`ccf160b` (`feat/layers`) · [Positioning](phases/head/head.012-positioning.md) · `deps: [HEAD.011]` cerrada. `layers-positioning.test.ts` (10/10) + `layers-ssr.test.ts`. Motor cero-deps (`flip`, `shift`, `offset`, `arrow`, `autoUpdate`), limpieza `--px-arrow-*` y sanitización de rects. |
+| HEAD.013 | COMPLETADA | Antigravity | `9c913bf`+`ccf160b` (`feat/layers`) · [Scroll lock](phases/head/head.013-scroll-lock.md) · `deps: [HEAD.012]` cerrada. `layers-scroll-lock.test.ts` (7/7) + `PXDialog.vue` (Chromium `30/30`, Firefox `26/26`, WebKit `26/26`). `WeakMap` ref-counted, resta de bordes horizontales e idempotencia. |
+| HEAD.014 | COMPLETADA | Antigravity | `8a5ecc1`+`ccf160b` (`feat/layers`) · [Outside interaction](phases/head/head.014-outside-interaction.md) · `deps: [HEAD.013]` cerrada. `layers-outside.test.ts` (8/8) + `layers-ssr.test.ts`. `composedPath()`, arrastre `click` (`detail: 1`), `pointercancel`, bypass teclado (`detail: 0`) y `focusOutside`. |
 | HEAD.015 | PENDIENTE | — | — |
 | HEAD.016 | PENDIENTE | — | — |
 | HEAD.017 | PENDIENTE | — | — |

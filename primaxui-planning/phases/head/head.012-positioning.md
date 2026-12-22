@@ -1,6 +1,6 @@
 # HEAD.012 — Positioning
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.011
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.011
 
 ## Objetivo y alcance
 Definir, implementar y verificar Positioning.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/layers · commits 6db9829, a7fad45, ccf160b · archivos: packages/ui/src/layers/positioning.ts, packages/ui/tests/layers-positioning.test.ts, packages/ui/tests/layers-ssr.test.ts · pruebas: 10/10 layers-positioning + Node SSR + suite 218/218 + pkg:check 🟢 · revisión automatizada resuelta en ccf160b (limpieza de --px-arrow-x/--px-arrow-y obsoletos, rects no finitos, cancelAnimationFrame, boundary Element, fallback sin RAF) · slm no presente en Linux remoto · siguiente: HEAD.013 (cerrada en lote) → HEAD.015+.

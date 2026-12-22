@@ -1,6 +1,6 @@
 # HEAD.011 — Overlay
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.010
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.010
 
 ## Objetivo y alcance
 Definir, implementar y verificar Overlay.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/layers · commits ca9e378, a7fad45, ccf160b · archivos: packages/ui/src/layers/PXOverlay.ts, packages/ui/src/layers/safeTag.ts, packages/ui/tests/layers-overlay.test.ts, packages/ui/tests/layers-ssr.test.ts · pruebas: 6/6 layers-overlay + Node SSR + suite 218/218 + E2E Chromium 30/30 / Firefox 26/26 / WebKit 26/26 + pkg:check 🟢 · revisión automatizada resuelta en ccf160b (resolvePt, UNSAFE_TAGS, lockScroll dinámico, atributo en unmount) · slm no presente en Linux remoto · siguiente: HEAD.012 (cerrada en lote) → HEAD.015+.
