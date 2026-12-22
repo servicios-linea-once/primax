@@ -165,11 +165,7 @@ function findZoneAtPoint(
   return null
 }
 
-function clampAxis(
-  dx: number,
-  dy: number,
-  axis: PXDragAxis,
-): PXDragPosition {
+function clampAxis(dx: number, dy: number, axis: PXDragAxis): PXDragPosition {
   return {
     x: axis === 'y' ? 0 : dx,
     y: axis === 'x' ? 0 : dy,
@@ -449,9 +445,7 @@ export function useDraggable<T = unknown>(
       isDragging.value = true
       isKeyboardDragging.value = true
       activeDragSession = session
-      const zones = getCompatibleZones(
-        currentPayload as PXDragPayload<unknown>,
-      )
+      const zones = getCompatibleZones(currentPayload as PXDragPayload<unknown>)
       setHoverZone(zones[0] ?? null)
       options.onDragStart?.(currentPayload)
       return
@@ -469,7 +463,7 @@ export function useDraggable<T = unknown>(
       return
     }
 
-    let stepIdx = 0
+    let stepIdx: number
     let dx = 0
     let dy = 0
     if (ke.key === 'ArrowRight') {

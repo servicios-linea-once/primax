@@ -20,6 +20,11 @@ import {
   type PXAnnouncePoliteness,
   type PXDirection,
 } from '@primaxui/ui/a11y'
+import {
+  createEventBus,
+  type PXDragAxis,
+  type PXEventBus,
+} from '@primaxui/ui/events'
 import type {
   PXPortalProps,
   PXPresenceProps,
@@ -103,5 +108,14 @@ void invalidDir
 // @ts-expect-error PXAnnouncePoliteness uses declared literal union.
 const invalidPoliteness: PXAnnouncePoliteness = 'loud'
 void invalidPoliteness
+const dragAxis: PXDragAxis = 'x'
+void dragAxis
+// @ts-expect-error PXDragAxis uses declared literal union.
+const invalidAxis: PXDragAxis = 'z'
+void invalidAxis
+const bus: PXEventBus<{ ready: boolean }> = createEventBus<{ ready: boolean }>()
+bus.emit('ready', true)
+// @ts-expect-error PXEventBus enforces payload type for declared events.
+bus.emit('ready', 'yes')
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

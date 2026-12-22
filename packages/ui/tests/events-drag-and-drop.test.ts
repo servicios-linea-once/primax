@@ -12,8 +12,7 @@ function pointerEvent(
     clientY?: number
   } = {},
 ): Event {
-  const Ctor =
-    typeof PointerEvent !== 'undefined' ? PointerEvent : MouseEvent
+  const Ctor = typeof PointerEvent !== 'undefined' ? PointerEvent : MouseEvent
   const ev = new Ctor(type, {
     bubbles: true,
     cancelable: true,
@@ -29,7 +28,13 @@ function pointerEvent(
   return ev
 }
 
-function mockRect(el: Element, left: number, top: number, w: number, h: number) {
+function mockRect(
+  el: Element,
+  left: number,
+  top: number,
+  w: number,
+  h: number,
+) {
   vi.spyOn(el, 'getBoundingClientRect').mockReturnValue({
     x: left,
     y: top,
@@ -74,18 +79,30 @@ describe('useDraggable and useDropZone (pointer)', () => {
     expect(onDragStart).not.toHaveBeenCalled()
 
     // Below threshold click does not start drag or fire onDragEnd
-    src.dispatchEvent(pointerEvent('pointerdown', { pointerId: 1, clientX: 10, clientY: 10 }))
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 12, clientY: 11 }))
-    window.dispatchEvent(pointerEvent('pointerup', { pointerId: 1, clientX: 12, clientY: 11 }))
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 10, clientY: 10 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 12, clientY: 11 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointerup', { pointerId: 1, clientX: 12, clientY: 11 }),
+    )
     expect(onDragStart).not.toHaveBeenCalled()
     expect(onDragEnd).not.toHaveBeenCalled()
 
     // Exceeds threshold; mismatched pointerId ignored; y delta clamped
-    src.dispatchEvent(pointerEvent('pointerdown', { pointerId: 1, clientX: 10, clientY: 20 }))
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 2, clientX: 100, clientY: 100 }))
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 10, clientY: 20 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 2, clientX: 100, clientY: 100 }),
+    )
     expect(drag.isDragging.value).toBe(false)
 
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 25, clientY: 60 }))
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 25, clientY: 60 }),
+    )
     expect(drag.isDragging.value).toBe(true)
     expect(drag.dragProps.value['data-px-dragging']).toBe('')
     expect(drag.delta.value).toEqual({ x: 15, y: 0 })
@@ -93,7 +110,9 @@ describe('useDraggable and useDropZone (pointer)', () => {
     expect(onDragStart).toHaveBeenCalledTimes(1)
     expect(onDragMove).toHaveBeenCalledTimes(1)
 
-    window.dispatchEvent(pointerEvent('pointerup', { pointerId: 1, clientX: 25, clientY: 60 }))
+    window.dispatchEvent(
+      pointerEvent('pointerup', { pointerId: 1, clientX: 25, clientY: 60 }),
+    )
     expect(drag.isDragging.value).toBe(false)
     expect(onDragEnd).toHaveBeenCalledWith(
       expect.objectContaining({ id: 'card-1', data: { label: 'Item' } }),
@@ -152,18 +171,26 @@ describe('useDraggable and useDropZone (pointer)', () => {
     })!
     await nextTick()
 
-    src.dispatchEvent(pointerEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 }))
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 10 }))
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 10 }),
+    )
     expect(drag.d.activeDropZoneId.value).toBe('back')
     expect(drag.back.isOver.value).toBe(true)
     expect(drag.back.dropZoneProps.value['data-px-drop-over']).toBe('')
 
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 80, clientY: 80 }))
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 80, clientY: 80 }),
+    )
     expect(drag.d.activeDropZoneId.value).toBe('front')
     expect(drag.back.isOver.value).toBe(false)
     expect(drag.front.isOver.value).toBe(true)
 
-    window.dispatchEvent(pointerEvent('pointerup', { pointerId: 1, clientX: 80, clientY: 80 }))
+    window.dispatchEvent(
+      pointerEvent('pointerup', { pointerId: 1, clientX: 80, clientY: 80 }),
+    )
     expect(drag.front.isOver.value).toBe(false)
     expect(log).toEqual([
       'enter:back',
@@ -184,7 +211,14 @@ describe('useDraggable and useDropZone (pointer)', () => {
 
     const { d } = scope.run(() => {
       useDropZone(zone, { id: 'z', onDragLeave })
-      return { d: useDraggable(src, { id: 'x', data: () => 'x', threshold: 0, onDragEnd }) }
+      return {
+        d: useDraggable(src, {
+          id: 'x',
+          data: () => 'x',
+          threshold: 0,
+          onDragEnd,
+        }),
+      }
     })!
     await nextTick()
 
@@ -193,22 +227,34 @@ describe('useDraggable and useDropZone (pointer)', () => {
     expect(onDragEnd).not.toHaveBeenCalled()
 
     // pointercancel
-    src.dispatchEvent(pointerEvent('pointerdown', { pointerId: 1, clientX: 5, clientY: 5 }))
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 10 }))
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 5, clientY: 5 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 10 }),
+    )
     window.dispatchEvent(pointerEvent('pointercancel', { pointerId: 1 }))
     expect(onDragLeave).toHaveBeenCalledTimes(1)
     expect(onDragEnd).toHaveBeenLastCalledWith(expect.anything(), null, true)
 
     // Escape
-    src.dispatchEvent(pointerEvent('pointerdown', { pointerId: 2, clientX: 5, clientY: 5 }))
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 2, clientX: 10, clientY: 10 }))
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 2, clientX: 5, clientY: 5 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 2, clientX: 10, clientY: 10 }),
+    )
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     expect(onDragLeave).toHaveBeenCalledTimes(2)
     expect(onDragEnd).toHaveBeenCalledTimes(2)
 
     // Scope unmount mid-drag
-    src.dispatchEvent(pointerEvent('pointerdown', { pointerId: 3, clientX: 5, clientY: 5 }))
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 3, clientX: 10, clientY: 10 }))
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 3, clientX: 5, clientY: 5 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 3, clientX: 10, clientY: 10 }),
+    )
     scope.stop()
     expect(onDragLeave).toHaveBeenCalledTimes(3)
     expect(onDragEnd).toHaveBeenCalledTimes(3)
@@ -237,8 +283,12 @@ describe('useDraggable and useDropZone (pointer)', () => {
     })!
     await nextTick()
 
-    src.dispatchEvent(pointerEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 }))
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 10 }))
+    src.dispatchEvent(
+      pointerEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 }),
+    )
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 10, clientY: 10 }),
+    )
     expect(d.activeDropZoneId.value).toBe('z1')
 
     z1Disabled.value = true
@@ -248,7 +298,9 @@ describe('useDraggable and useDropZone (pointer)', () => {
     expect(d.activeDropZoneId.value).toBeNull()
     expect(onLeave1).toHaveBeenCalledTimes(1)
 
-    window.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 220, clientY: 10 }))
+    window.dispatchEvent(
+      pointerEvent('pointermove', { pointerId: 1, clientX: 220, clientY: 10 }),
+    )
     expect(d.activeDropZoneId.value).toBe('z2')
     dz2.stop()
     expect(d.activeDropZoneId.value).toBeNull()
@@ -283,42 +335,94 @@ describe('useDraggable and useDropZone (keyboard)', () => {
     await nextTick()
 
     // Ignored when composing, modified, or inside editable child
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }))
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', ctrlKey: true, bubbles: true }))
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', isComposing: true, bubbles: true }))
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
+    )
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', ctrlKey: true, bubbles: true }),
+    )
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        isComposing: true,
+        bubbles: true,
+      }),
+    )
     expect(drag.isKeyboardDragging.value).toBe(false)
 
     // Start via Space
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }))
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
     expect(drag.isDragging.value).toBe(true)
     expect(drag.isKeyboardDragging.value).toBe(true)
     expect(drag.activeDropZoneId.value).toBe('z1')
 
     // ArrowRight cycles z1 -> z2
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }))
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
     expect(drag.activeDropZoneId.value).toBe('z2')
     expect(drag.position.value).toEqual({ x: 20, y: 0 })
 
     // ArrowLeft wraps back to z1
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }))
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowLeft',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
     expect(drag.activeDropZoneId.value).toBe('z1')
     expect(drag.position.value).toEqual({ x: 0, y: 0 })
 
     // ArrowDown moves z1 -> z2 along y
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }))
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowDown',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
     expect(drag.activeDropZoneId.value).toBe('z2')
     expect(drag.position.value).toEqual({ x: 0, y: 20 })
 
     // Enter drops on z2
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
     expect(drag.isDragging.value).toBe(false)
     expect(drag.isKeyboardDragging.value).toBe(false)
     expect(dropped).toEqual(['z2'])
     expect(onDragEnd).toHaveBeenCalledWith(expect.anything(), 'z2', false)
 
     // Escape cancels keyboard drag
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
-    src.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    src.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
     expect(drag.isDragging.value).toBe(false)
     expect(onDragEnd).toHaveBeenLastCalledWith(expect.anything(), null, true)
     scope.stop()

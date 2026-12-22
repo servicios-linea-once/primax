@@ -15,11 +15,26 @@ import {
   PXNamespaceProvider,
   PXVisuallyHidden,
 } from '@primaxui/ui/a11y'
+import {
+  useDraggable,
+  useDropZone,
+  useResizeObserver,
+} from '@primaxui/ui/events'
 
 const name = ref('')
 const open = ref(false)
 const rows = [{ id: 1, name: 'Elena' }]
 const columns = [{ key: 'name', label: 'Nombre' }] as const
+const dragRef = ref(null)
+const dropRef = ref(null)
+const { dragProps } = useDraggable(dragRef, {
+  id: 'ui-only-drag',
+  data: () => 'demo',
+})
+const { dropZoneProps } = useDropZone(dropRef, { id: 'ui-only-drop' })
+void useResizeObserver(dropRef, () => {})
+void dragProps
+void dropZoneProps
 void useSelection({ mode: () => 'single' })
 void computePositionFromRects(
   { x: 0, y: 0, width: 10, height: 10 },
@@ -67,6 +82,8 @@ void computePositionFromRects(
           :rows="rows"
           row-key="id"
         />
+        <div ref="dragRef" v-bind="dragProps">Arrastrar</div>
+        <div ref="dropRef" v-bind="dropZoneProps">Soltar aquí</div>
       </PXPrimitive>
     </PXDirectionProvider>
   </PXNamespaceProvider>

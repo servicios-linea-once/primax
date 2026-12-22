@@ -13,6 +13,7 @@ export default defineConfig({
         layers: 'src/layers/index.ts',
         state: 'src/state/index.ts',
         a11y: 'src/a11y/index.ts',
+        events: 'src/events/index.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

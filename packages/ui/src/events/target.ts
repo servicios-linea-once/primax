@@ -6,13 +6,11 @@ import {
   type MaybeRefOrGetter,
 } from 'vue'
 
-export type PXMaybeElement = Element | ComponentPublicInstance | null | undefined
+export type PXMaybeElement =
+  Element | ComponentPublicInstance | null | undefined
 
 export type PXMaybeEventTarget =
-  | EventTarget
-  | ComponentPublicInstance
-  | null
-  | undefined
+  EventTarget | ComponentPublicInstance | null | undefined
 
 function unwrapInstance(value: unknown): unknown {
   if (

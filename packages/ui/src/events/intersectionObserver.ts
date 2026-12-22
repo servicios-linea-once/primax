@@ -13,8 +13,10 @@ import {
   type PXMaybeElement,
 } from './target'
 
-export interface PXIntersectionObserverOptions
-  extends Omit<IntersectionObserverInit, 'root'> {
+export interface PXIntersectionObserverOptions extends Omit<
+  IntersectionObserverInit,
+  'root'
+> {
   root?: MaybeRefOrGetter<
     Element | Document | ComponentPublicInstance | null | undefined
   >
@@ -76,8 +78,7 @@ export function useIntersectionObserver(
 ): PXIntersectionObserverHandle {
   const isIntersecting = ref(false)
   const isSupported =
-    typeof window !== 'undefined' &&
-    typeof IntersectionObserver !== 'undefined'
+    typeof window !== 'undefined' && typeof IntersectionObserver !== 'undefined'
 
   if (!isSupported) {
     return {

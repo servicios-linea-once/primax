@@ -36,6 +36,10 @@
       "types": "./dist/a11y/index.d.ts",
       "import": "./dist/a11y.js"
     },
+    "./events": {
+      "types": "./dist/events/index.d.ts",
+      "import": "./dist/events.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

@@ -8,6 +8,7 @@ const publicEntrypoints = {
     './layers',
     './state',
     './a11y',
+    './events',
     '.',
     './headless',
     './style.css',
@@ -98,6 +99,19 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   ]) {
     assert.equal(a11y[name].name, name)
   }
+  const events = await import('@primaxui/ui/events')
+  for (const name of [
+    'composeEventHandlers',
+    'createEventBus',
+    'useEventListener',
+    'useResizeObserver',
+    'useIntersectionObserver',
+    'useMutationObserver',
+    'useDraggable',
+    'useDropZone',
+  ]) {
+    assert.equal(typeof events[name], 'function')
+  }
   async function collectCode(fileUrl, seen = new Set()) {
     if (seen.has(fileUrl.href)) return ''
     seen.add(fileUrl.href)
@@ -125,11 +139,15 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   const a11yCode = await collectCode(
     new URL(import.meta.resolve('@primaxui/ui/a11y')),
   )
+  const eventsCode = await collectCode(
+    new URL(import.meta.resolve('@primaxui/ui/events')),
+  )
   assert.ok(!headlessCode.includes('.css'))
   assert.ok(!focusCode.includes('.css'))
   assert.ok(!layersCode.includes('.css'))
   assert.ok(!stateCode.includes('.css'))
   assert.ok(!a11yCode.includes('.css'))
+  assert.ok(!eventsCode.includes('.css'))
   assert.ok(!/headless|focusManagement|PXFocus|PXRoving/.test(layersCode))
   assert.ok(
     !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable/.test(
@@ -139,6 +157,11 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   assert.ok(
     !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection/.test(
       a11yCode,
+    ),
+  )
+  assert.ok(
+    !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt/.test(
+      eventsCode,
     ),
   )
 })
