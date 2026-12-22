@@ -18,6 +18,7 @@ import {
 } from '../../internal/locale'
 import { useMotion } from '../../internal/motion'
 import { createPresence } from '../../internal/presence'
+import { getFocusableElements } from '../../focus/focusManagement'
 import PXButton from '../button/PXButton.vue'
 
 defineOptions({ name: 'PXDialog' })
@@ -78,10 +79,7 @@ watchPostEffect(() => {
     element.removeAttribute('inert')
     if (!element.open) element.showModal()
     if (!element.contains(document.activeElement)) {
-      const focusable = element.querySelector<HTMLElement>(
-        'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
-      )
-      focusable?.focus()
+      getFocusableElements(element)[0]?.focus()
     }
   } else {
     // Return focus immediately. Only the non-interactive visual layer exits.
