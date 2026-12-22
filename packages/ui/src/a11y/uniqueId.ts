@@ -12,7 +12,7 @@ export function usePXId(options: PXUniqueIdOptions = {}): ComputedRef<string> {
   return computed(() => {
     const explicit = options.id?.()?.trim()
     if (explicit) return explicit
-    const rawPrefix = options.prefix?.()
+    const rawPrefix = options.prefix?.()?.trim()
     const prefix = rawPrefix
       ? sanitizeNamespacePrefix(rawPrefix)
       : ns.prefix.value

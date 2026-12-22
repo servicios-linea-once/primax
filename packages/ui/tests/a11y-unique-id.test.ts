@@ -28,7 +28,13 @@ describe('usePXId and createIdGenerator', () => {
             h(
               PXNamespaceProvider,
               { prefix: 'Acme' },
-              { default: () => [h(Reader), h(Reader)] },
+              {
+                default: () => [
+                  h(Reader),
+                  h(Reader),
+                  h(Reader, { prefix: '   ' }),
+                ],
+              },
             ),
           ])
       },
@@ -41,7 +47,8 @@ describe('usePXId and createIdGenerator', () => {
     expect(ids[2]).toMatch(/^modal-.+/)
     expect(ids[3]).toMatch(/^acme-.+/)
     expect(ids[4]).toMatch(/^acme-.+/)
-    expect(new Set(ids).size).toBe(5)
+    expect(ids[5]).toMatch(/^acme-.+/)
+    expect(new Set(ids).size).toBe(6)
     wrapper.unmount()
   })
 

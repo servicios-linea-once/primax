@@ -43,8 +43,11 @@ export function usePXDirection(
   if (!override) return injected
   return computed<PXDirection>(() => {
     const raw = override()
-    if (typeof raw === 'string' && raw.trim().length > 0) {
-      return normalizeDirection(raw)
+    if (typeof raw === 'string') {
+      const normalized = raw.trim().toLowerCase()
+      if (normalized === 'ltr' || normalized === 'rtl') {
+        return normalized
+      }
     }
     return injected.value
   })

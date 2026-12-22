@@ -91,6 +91,48 @@ describe('createAnnouncer', () => {
       window.requestAnimationFrame = origRaf
     }
   })
+
+  it('keeps polite and assertive RAF, timers, and repeat tracking independent', () => {
+    vi.useFakeTimers()
+    const rafCallbacks: FrameRequestCallback[] = []
+    const origRaf = window.requestAnimationFrame
+    const origCancelRaf = window.cancelAnimationFrame
+    window.requestAnimationFrame = vi.fn((cb: FrameRequestCallback) => {
+      rafCallbacks.push(cb)
+      return rafCallbacks.length
+    })
+    window.cancelAnimationFrame = vi.fn()
+
+    try {
+      const ann = createAnnouncer({ clearDelayMs: 100 })
+      ann.announce('Guardado', 'polite')
+      ann.announce('Error critico', 'assertive')
+      expect(rafCallbacks).toHaveLength(2)
+
+      while (rafCallbacks.length) rafCallbacks.shift()?.(0)
+      const polite = document.querySelector('[data-px-live="polite"]')!
+      const assertive = document.querySelector('[data-px-live="assertive"]')!
+      expect(polite.textContent).toBe('Guardado')
+      expect(assertive.textContent).toBe('Error critico')
+
+      // Same text on assertive right after polite must NOT append NBSP on first assertive write
+      ann.announce('Listo', 'polite')
+      ann.announce('Listo', 'assertive')
+      while (rafCallbacks.length) rafCallbacks.shift()?.(16)
+      expect(polite.textContent).toBe('Listo')
+      expect(assertive.textContent).toBe('Listo')
+
+      vi.advanceTimersByTime(100)
+      expect(polite.textContent).toBe('')
+      expect(assertive.textContent).toBe('')
+
+      ann.destroy()
+    } finally {
+      window.requestAnimationFrame = origRaf
+      window.cancelAnimationFrame = origCancelRaf
+      vi.useRealTimers()
+    }
+  })
 })
 
 describe('useAnnouncer and PXLiveRegion', () => {

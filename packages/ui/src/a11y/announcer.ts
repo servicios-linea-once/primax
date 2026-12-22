@@ -26,25 +26,60 @@ function applyHiddenStyles(el: HTMLElement) {
   Object.assign(el.style, VISUALLY_HIDDEN_STYLE)
 }
 
+interface RegionState {
+  el: HTMLDivElement | null
+  lastRawMessage: string
+  useSuffix: boolean
+  pendingRaf: number | null
+  clearTimer: ReturnType<typeof setTimeout> | null
+}
+
+function createRegionState(): RegionState {
+  return {
+    el: null,
+    lastRawMessage: '',
+    useSuffix: false,
+    pendingRaf: null,
+    clearTimer: null,
+  }
+}
+
+function cancelRegionPending(state: RegionState) {
+  if (
+    state.pendingRaf !== null &&
+    typeof window !== 'undefined' &&
+    typeof window.cancelAnimationFrame === 'function'
+  ) {
+    window.cancelAnimationFrame(state.pendingRaf)
+    state.pendingRaf = null
+  }
+  if (state.clearTimer !== null) {
+    clearTimeout(state.clearTimer)
+    state.clearTimer = null
+  }
+}
+
 export function createAnnouncer(
   options: PXAnnouncerOptions = {},
 ): PXAnnouncerController {
   const defaultPoliteness: PXAnnouncePoliteness =
-    options.defaultPoliteness ?? 'polite'
-  let politeEl: HTMLDivElement | null = null
-  let assertiveEl: HTMLDivElement | null = null
-  let lastRawMessage = ''
-  let useSuffix = false
-  let pendingRaf: number | null = null
-  let clearTimer: ReturnType<typeof setTimeout> | null = null
+    options.defaultPoliteness === 'assertive' ? 'assertive' : 'polite'
+  const regions: Record<PXAnnouncePoliteness, RegionState> = {
+    polite: createRegionState(),
+    assertive: createRegionState(),
+  }
+  let latestMessage = ''
   let destroyed = false
 
   function ensureRegion(
     politeness: PXAnnouncePoliteness,
-  ): HTMLDivElement | null {
-    if (typeof document === 'undefined' || destroyed) return null
-    const existing = politeness === 'assertive' ? assertiveEl : politeEl
-    if (existing && existing.isConnected) return existing
+  ): { el: HTMLDivElement; state: RegionState } | null {
+    if (typeof document === 'undefined' || !document.body || destroyed) {
+      return null
+    }
+    const state = regions[politeness]
+    if (state.el && state.el.isConnected) return { el: state.el, state }
+    if (state.el) cancelRegionPending(state)
 
     const el = document.createElement('div')
     el.setAttribute('data-px-live', politeness)
@@ -53,25 +88,8 @@ export function createAnnouncer(
     el.setAttribute('aria-atomic', 'true')
     applyHiddenStyles(el)
     document.body.appendChild(el)
-
-    if (politeness === 'assertive') assertiveEl = el
-    else politeEl = el
-    return el
-  }
-
-  function cancelPending() {
-    if (
-      pendingRaf !== null &&
-      typeof window !== 'undefined' &&
-      typeof window.cancelAnimationFrame === 'function'
-    ) {
-      window.cancelAnimationFrame(pendingRaf)
-      pendingRaf = null
-    }
-    if (clearTimer !== null) {
-      clearTimeout(clearTimer)
-      clearTimer = null
-    }
+    state.el = el
+    return { el, state }
   }
 
   function announce(
@@ -82,24 +100,28 @@ export function createAnnouncer(
     const trimmed = message.trim()
     if (!trimmed) return
 
-    const el = ensureRegion(politeness)
-    if (!el) return
+    const level: PXAnnouncePoliteness =
+      politeness === 'assertive' ? 'assertive' : 'polite'
+    const resolved = ensureRegion(level)
+    if (!resolved) return
+    const { el, state } = resolved
 
-    cancelPending()
-    const isRepeat = trimmed === lastRawMessage
-    useSuffix = isRepeat ? !useSuffix : false
-    lastRawMessage = trimmed
-    const rendered = useSuffix ? `${trimmed}\u00A0` : trimmed
+    cancelRegionPending(state)
+    const isRepeat = trimmed === state.lastRawMessage
+    state.useSuffix = isRepeat ? !state.useSuffix : false
+    state.lastRawMessage = trimmed
+    latestMessage = trimmed
+    const rendered = state.useSuffix ? `${trimmed}\u00A0` : trimmed
     el.textContent = ''
 
     const write = () => {
-      pendingRaf = null
-      if (destroyed) return
+      state.pendingRaf = null
+      if (destroyed || state.el !== el) return
       el.textContent = rendered
       if (options.clearDelayMs && options.clearDelayMs > 0) {
-        clearTimer = setTimeout(() => {
-          clearTimer = null
-          if (!destroyed) el.textContent = ''
+        state.clearTimer = setTimeout(() => {
+          state.clearTimer = null
+          if (!destroyed && state.el === el) el.textContent = ''
         }, options.clearDelayMs)
       }
     }
@@ -108,26 +130,33 @@ export function createAnnouncer(
       typeof window !== 'undefined' &&
       typeof window.requestAnimationFrame === 'function'
     ) {
-      pendingRaf = window.requestAnimationFrame(write)
+      state.pendingRaf = window.requestAnimationFrame(write)
     } else {
       write()
     }
   }
 
   function clear() {
-    cancelPending()
-    if (politeEl) politeEl.textContent = ''
-    if (assertiveEl) assertiveEl.textContent = ''
+    for (const state of [regions.polite, regions.assertive]) {
+      cancelRegionPending(state)
+      if (state.el) state.el.textContent = ''
+      state.lastRawMessage = ''
+      state.useSuffix = false
+    }
+    latestMessage = ''
   }
 
   function destroy() {
     if (destroyed) return
     destroyed = true
-    cancelPending()
-    politeEl?.remove()
-    assertiveEl?.remove()
-    politeEl = null
-    assertiveEl = null
+    for (const state of [regions.polite, regions.assertive]) {
+      cancelRegionPending(state)
+      state.el?.remove()
+      state.el = null
+      state.lastRawMessage = ''
+      state.useSuffix = false
+    }
+    latestMessage = ''
   }
 
   return {
@@ -135,7 +164,7 @@ export function createAnnouncer(
     clear,
     destroy,
     get lastMessage() {
-      return lastRawMessage
+      return latestMessage
     },
   }
 }

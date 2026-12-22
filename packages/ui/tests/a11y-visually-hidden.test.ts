@@ -87,4 +87,29 @@ describe('PXVisuallyHidden', () => {
     expect(el.style.position).toBe('absolute')
     wrapper.unmount()
   })
+
+  it('resets focused state when focusable toggles true → false → true', async () => {
+    const wrapper = mount(PXVisuallyHidden, {
+      props: { as: 'div', focusable: true },
+      slots: {
+        default: () => h('button', { class: 'inner' }, 'Skip'),
+      },
+      attachTo: document.body,
+    })
+
+    const el = wrapper.element as HTMLElement
+    const inner = wrapper.find('.inner').element as HTMLElement
+    inner.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    await nextTick()
+    expect(el.style.position).toBe('')
+
+    await wrapper.setProps({ focusable: false })
+    await nextTick()
+    expect(el.style.position).toBe('absolute')
+
+    await wrapper.setProps({ focusable: true })
+    await nextTick()
+    expect(el.style.position).toBe('absolute')
+    wrapper.unmount()
+  })
 })

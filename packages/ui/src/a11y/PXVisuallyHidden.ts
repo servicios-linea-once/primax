@@ -1,4 +1,11 @@
-import { computed, defineComponent, h, ref, type CSSProperties } from 'vue'
+import {
+  computed,
+  defineComponent,
+  h,
+  ref,
+  watch,
+  type CSSProperties,
+} from 'vue'
 import { resolvePt } from '../internal/customization'
 
 export const VISUALLY_HIDDEN_STYLE: Readonly<CSSProperties> = Object.freeze({
@@ -43,6 +50,13 @@ export const PXVisuallyHidden = defineComponent({
     const focused = ref(false)
     const rootRef = ref<HTMLElement | null>(null)
     const tag = computed(() => resolveTag(props.as))
+
+    watch(
+      () => props.focusable,
+      (isFocusable) => {
+        if (!isFocusable) focused.value = false
+      },
+    )
 
     function onFocusin() {
       if (props.focusable) focused.value = true

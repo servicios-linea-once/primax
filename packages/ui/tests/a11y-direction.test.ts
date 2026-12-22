@@ -81,4 +81,37 @@ describe('providePXDirection, usePXDirection and PXDirectionProvider', () => {
     expect(tpl.find('.dir').text()).toBe('rtl')
     tpl.unmount()
   })
+
+  it('inherits parent direction when override is empty, auto, or invalid', () => {
+    const Reader = defineComponent({
+      props: { override: String },
+      setup(props) {
+        const dir = usePXDirection(() => props.override)
+        return () => h('span', dir.value)
+      },
+    })
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          providePXDirection(() => 'rtl')
+          return () =>
+            h('div', [
+              h(Reader, { override: '' }),
+              h(Reader, { override: '   ' }),
+              h(Reader, { override: 'auto' }),
+              h(Reader, { override: 'invalid' }),
+              h(Reader, { override: 'ltr' }),
+            ])
+        },
+      }),
+    )
+    expect(wrapper.findAll('span').map((s) => s.text())).toEqual([
+      'rtl',
+      'rtl',
+      'rtl',
+      'rtl',
+      'ltr',
+    ])
+    wrapper.unmount()
+  })
 })
