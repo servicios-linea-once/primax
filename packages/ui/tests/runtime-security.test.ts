@@ -48,9 +48,7 @@ describe('securityUtils', () => {
     expect(safeJsonParse('{bad json', { fallback: true })).toEqual({
       fallback: true,
     })
-    expect(
-      safeJsonParse(null as unknown as string, 'default'),
-    ).toBe('default')
+    expect(safeJsonParse(null as unknown as string, 'default')).toBe('default')
 
     const circular: Record<string, unknown> = {
       name: 'ok',

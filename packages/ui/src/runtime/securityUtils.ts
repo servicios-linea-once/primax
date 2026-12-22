@@ -28,7 +28,10 @@ function stripControlChars(value: string): string {
   return out
 }
 
-export function stripUnsafeKeys<T>(value: T, seen = new WeakMap<object, unknown>()): T {
+export function stripUnsafeKeys<T>(
+  value: T,
+  seen = new WeakMap<object, unknown>(),
+): T {
   if (value === null || typeof value !== 'object') return value
   if (value instanceof Date || value instanceof RegExp) return value
   if (seen.has(value)) return seen.get(value) as T

@@ -38,18 +38,22 @@ describe('responsiveEngine', () => {
   })
 
   it('cascades responsive values mobile-first preserving falsy values and guards prototype keys in class maps', () => {
-    expect(resolveResponsiveValue<number | boolean>({ base: 0, lg: false }, 'md')).toBe(0)
-    expect(resolveResponsiveValue<number | boolean>({ base: 0, lg: false }, 'xl')).toBe(false)
+    expect(
+      resolveResponsiveValue<number | boolean>({ base: 0, lg: false }, 'md'),
+    ).toBe(0)
+    expect(
+      resolveResponsiveValue<number | boolean>({ base: 0, lg: false }, 'xl'),
+    ).toBe(false)
     expect(resolveResponsiveValue('', 'lg')).toBe('')
     expect(resolveResponsiveValue({ sm: 'a' }, 'base')).toBeUndefined()
 
     const map = { sm: 'text-sm px-2', lg: 'text-lg px-4' }
-    expect(
-      resolveResponsiveClasses({ base: 'sm', lg: 'lg' }, map, 'sm'),
-    ).toBe('text-sm px-2 lg:text-lg lg:px-4')
-    expect(
-      resolveResponsiveClasses('toString' as 'sm', map, 'sm'),
-    ).toBe('text-sm px-2')
+    expect(resolveResponsiveClasses({ base: 'sm', lg: 'lg' }, map, 'sm')).toBe(
+      'text-sm px-2 lg:text-lg lg:px-4',
+    )
+    expect(resolveResponsiveClasses('toString' as 'sm', map, 'sm')).toBe(
+      'text-sm px-2',
+    )
   })
 
   it('creates an SSR-safe media matcher without implicitly touching window', () => {

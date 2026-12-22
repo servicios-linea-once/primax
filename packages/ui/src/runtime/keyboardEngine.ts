@@ -160,9 +160,7 @@ export function matchesKeyCombo(
   return eventToSignature(event) === normalized.signature
 }
 
-export function isEditableTarget(
-  target: PXKeyEventLike['target'],
-): boolean {
+export function isEditableTarget(target: PXKeyEventLike['target']): boolean {
   if (!target) return false
   if (target.isContentEditable) return true
   const tag = target.tagName?.toLowerCase()

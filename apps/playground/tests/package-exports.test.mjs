@@ -14,6 +14,7 @@ const publicEntrypoints = {
     './core',
     './data',
     './utils',
+    './runtime',
     '.',
     './headless',
     './style.css',
@@ -298,6 +299,42 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   assert.ok(
     !/from ['"]vue['"]|headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|useGestures|useVirtualList|createLayerManager|ariaHideOutside|createPrimaxConfig|createDataEngine|reducedMotion|customization|tailwind-variants/.test(
       utilsCode,
+    ),
+  )
+  const runtime = await import('@primaxui/ui/runtime')
+  for (const name of [
+    'isUnsafeObjectKey',
+    'stripUnsafeKeys',
+    'safeJsonParse',
+    'safeJsonStringify',
+    'escapeHtml',
+    'escapeAttr',
+    'sanitizeUrl',
+    'neutralizeFormula',
+    'normalizeKeyCombo',
+    'matchesKeyCombo',
+    'isEditableTarget',
+    'createKeyboardEngine',
+    'createStateStore',
+    'createStateMachine',
+    'exportToCsv',
+    'exportToTsv',
+    'exportToJson',
+    'resolveBreakpoint',
+    'isBreakpointAtLeast',
+    'resolveResponsiveValue',
+    'resolveResponsiveClasses',
+    'createMediaMatcher',
+  ]) {
+    assert.equal(typeof runtime[name], 'function')
+  }
+  const runtimeCode = await collectCode(
+    new URL(import.meta.resolve('@primaxui/ui/runtime')),
+  )
+  assert.ok(!runtimeCode.includes('.css'))
+  assert.ok(
+    !/from ['"]vue['"]|headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|useGestures|useVirtualList|createLayerManager|ariaHideOutside|createPrimaxConfig|createDataEngine|createSelectionEngine|reducedMotion|customization|tailwind-variants/.test(
+      runtimeCode,
     ),
   )
 })

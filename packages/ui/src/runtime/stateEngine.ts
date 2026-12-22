@@ -150,15 +150,13 @@ export function createStateMachine<
     (state: S, context: C, prevState: S, event: E | null) => void
   >()
 
-  function resolveTransition(
-    event: E,
-  ): PXTransition<S, E, C> | null {
+  function resolveTransition(event: E): PXTransition<S, E, C> | null {
     if (isUnsafeObjectKey(state) || isUnsafeObjectKey(event)) return null
     if (!Object.hasOwn(config.states, state)) return null
     const stateDef = config.states[state]
     const transitions = stateDef?.on
     if (!transitions || !Object.hasOwn(transitions, event)) return null
-    const raw = transitions[event]
+    const raw: PXTransition<S, E, C> | S | undefined = transitions[event]
     if (!raw) return null
     return typeof raw === 'string' ? { target: raw } : raw
   }
@@ -198,7 +196,10 @@ export function createStateMachine<
       }
     },
     reset: () => {
-      if (Object.is(state, config.initial) && Object.is(context, config.context)) {
+      if (
+        Object.is(state, config.initial) &&
+        Object.is(context, config.context)
+      ) {
         return
       }
       const prevState = state

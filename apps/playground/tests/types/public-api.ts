@@ -63,6 +63,14 @@ import {
   type PXCalendarDate,
   type PXEngineSelectionMode,
 } from '@primaxui/ui/utils'
+import {
+  createKeyboardEngine,
+  createStateStore,
+  exportToCsv,
+  resolveBreakpoint,
+  sanitizeUrl,
+  type PXRuntimeBreakpoint,
+} from '@primaxui/ui/runtime'
 import type { PXButtonProps } from '@primaxui/ui'
 import type { MotionSpec } from '@primaxui/motion'
 import { createMotionPlugin } from '@primaxui/motion/vue'
@@ -231,3 +239,17 @@ const calDate: PXCalendarDate | null = parseIsoDate('2026-12-22')
 void calDate
 // @ts-expect-error Numeric selection engine rejects string keys.
 selEngine.select('1')
+
+const kb = createKeyboardEngine({ platform: 'mac' })
+kb.dispatch({ key: 'k', metaKey: true })
+const rtStore = createStateStore({ initial: 0, historyLimit: 3 })
+rtStore.set(1)
+const csvOut: string = exportToCsv([{ id: 1 }])
+const bp: PXRuntimeBreakpoint = resolveBreakpoint(1024)
+const safeHref: string | null = sanitizeUrl('https://example.com')
+void csvOut
+void bp
+void safeHref
+// @ts-expect-error PXRuntimeBreakpoint uses declared literal union.
+const invalidBp: PXRuntimeBreakpoint = '3xl'
+void invalidBp

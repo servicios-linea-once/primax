@@ -24,6 +24,7 @@ import { useGestures, useVirtualList } from '@primaxui/ui/interactions'
 import { useA11yEngine, useLayer } from '@primaxui/ui/engine'
 import { createPrimaxConfig, createTokenEngine } from '@primaxui/ui/core'
 import { createLocaleEngine, createStorageEngine } from '@primaxui/ui/utils'
+import { createKeyboardEngine, sanitizeUrl } from '@primaxui/ui/runtime'
 
 const name = ref('')
 const open = ref(false)
@@ -48,6 +49,8 @@ void createPrimaxConfig()
 void createTokenEngine({ tokens: { color: { brand: '#0055ff' } } })
 void createLocaleEngine({ locale: 'es' })
 void createStorageEngine()
+void createKeyboardEngine()
+void sanitizeUrl('https://example.com')
 void virtualList
 void dragProps
 void dropZoneProps

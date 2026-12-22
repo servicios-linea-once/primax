@@ -120,29 +120,27 @@ describe('stateEngine', () => {
     expect(machine.send('toString' as 'FETCH')).toBe(false)
 
     // Allow guard using a fresh machine
-    const m2 = createStateMachine<
-      'idle' | 'open',
-      'TOGGLE',
-      { count: number }
-    >({
-      initial: 'idle',
-      context: { count: 0 },
-      states: {
-        idle: {
-          on: {
-            TOGGLE: {
-              target: 'open',
-              reduce: (ctx) => ({ count: ctx.count + 1 }),
+    const m2 = createStateMachine<'idle' | 'open', 'TOGGLE', { count: number }>(
+      {
+        initial: 'idle',
+        context: { count: 0 },
+        states: {
+          idle: {
+            on: {
+              TOGGLE: {
+                target: 'open',
+                reduce: (ctx) => ({ count: ctx.count + 1 }),
+              },
+            },
+          },
+          open: {
+            on: {
+              TOGGLE: 'idle',
             },
           },
         },
-        open: {
-          on: {
-            TOGGLE: 'idle',
-          },
-        },
       },
-    })
+    )
     const m2Events: string[] = []
     m2.subscribe((s, ctx) => m2Events.push(`${s}:${ctx.count}`))
     expect(m2.send('TOGGLE')).toBe(true)

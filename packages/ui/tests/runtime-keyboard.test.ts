@@ -21,9 +21,13 @@ describe('keyboardEngine', () => {
     expect(normalizeKeyCombo('Shift+Space').signature).toBe('shift+space')
 
     expect(
-      matchesKeyCombo({ key: 'k', metaKey: true, shiftKey: true }, 'Mod+Shift+K', {
-        platform: 'mac',
-      }),
+      matchesKeyCombo(
+        { key: 'k', metaKey: true, shiftKey: true },
+        'Mod+Shift+K',
+        {
+          platform: 'mac',
+        },
+      ),
     ).toBe(true)
     expect(
       matchesKeyCombo(
