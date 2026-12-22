@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 100. En curso: 16. Pendientes: 584. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ENG.007` en `feat/data-engines`.
+Plan: 700 fases, 310 componentes. Completadas: 101. En curso: 16. Pendientes: 583. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ENG.008` en `feat/data-engines`.
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -109,7 +109,7 @@ Plan: 700 fases, 310 componentes. Completadas: 100. En curso: 16. Pendientes: 58
 | ENG.005 | COMPLETADA | Antigravity | `dcb9420`+`eed0f37` (`feat/core`) · [Form engine](phases/eng/eng.005-form-engine.md) · `deps: [ENG.004]` cerrada. `core-form.test.ts` (3/3) + `core-ssr.test.ts`. `createFormEngine` (clonado/igualdad `Date`, abort en `reset()` mid-`validate`/`handleSubmit`, `activeSubmits` y guard `fieldGen`). |
 | ENG.006 | COMPLETADA | Codex | [Evidencia](phases/eng/eng.006-validation-standard-schema.md). Standard Schema v1 integrado por @primaxui/ui/core. Vitest: 8/8 (adaptador y formulario), incluida validación tardía tras reset. pnpm typecheck correcto. |
 | ENG.007 | COMPLETADA | Codex | [Evidencia](phases/eng/eng.007-data-engine.md). Índice local con copia superficial y claves tipadas. Vitest: 7/7, incluidas claves duplicadas, inválidas y ausentes. vue-tsc correcto. |
-| ENG.008 | PENDIENTE | — | [Plan propuesto](../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md). Implementación pendiente. |
+| ENG.008 | COMPLETADA | Codex | [Evidencia](phases/eng/eng.008-filter-engine.md). Filtros puros con combinación AND, cortocircuito y referencias de fila intactas. Vitest: 2/2 y vue-tsc correcto. |
 | ENG.009 | PENDIENTE | — | [Plan propuesto](../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md). Implementación pendiente. |
 | ENG.010 | PENDIENTE | — | [Plan propuesto](../docs/superpowers/plans/2026-12-22-primaxui-data-engines.md). Implementación pendiente. |
 | ENG.011 | PENDIENTE | — | — |

@@ -1,6 +1,6 @@
 # ENG.008 — Filter engine
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ENG.007
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ENG.007
 
 ## Objetivo y alcance
 Definir, implementar y verificar Filter engine.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+Codex · Rama `feat/data-engines`. Filtros puros con combinación AND, cortocircuito y referencias de fila intactas. Vitest: 2/2 y vue-tsc correcto. Revisión del diff y pruebas de fase realizadas. Siguiente fase: `ENG.009`. El commit de cierre contiene este checkpoint.

@@ -2,6 +2,7 @@
 
 ## Verificación de implementación · ENG.006–ENG.010
 
+- **ENG.008 completada.** Filtros puros con combinación AND, cortocircuito y referencias de fila intactas. Vitest: 2/2 y vue-tsc correcto. Siguiente fase: `ENG.009`.
 - **ENG.007 completada.** Índice local con copia superficial y claves tipadas. Vitest: 7/7, incluidas claves duplicadas, inválidas y ausentes. vue-tsc correcto. Siguiente fase: `ENG.008`.
 - **ENG.006 completada.** Standard Schema v1 integrado por @primaxui/ui/core. Vitest: 8/8 (adaptador y formulario), incluida validación tardía tras reset. pnpm typecheck correcto. Siguiente fase: `ENG.007`.
 
