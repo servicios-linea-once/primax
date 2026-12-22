@@ -50,6 +50,12 @@ const entries = [
     6 * 1024,
   ],
   [
+    'UI layers',
+    collectEntryChunks(join(root, 'packages/ui/dist/layers.js')),
+    16 * 1024,
+    5 * 1024,
+  ],
+  [
     'UI CSS',
     [readFileSync(join(root, 'packages/ui/dist/style.css'))],
     16 * 1024,

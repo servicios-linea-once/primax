@@ -251,19 +251,17 @@ export const PXDismissableLayer = defineComponent({
       removeEntry(entry)
     })
 
-    return () =>
-      h(
-        tag.value,
-        {
-          ...attrs,
-          ref: layerRef,
-          'data-px-layer': '',
-          'data-px-layer-active': isTopmost.value ? 'true' : undefined,
-          style: needsPointerAuto.value
-            ? [attrs.style, { pointerEvents: 'auto' }]
-            : attrs.style,
-        },
-        slots.default?.(),
-      )
+    return () => {
+      const mergedProps: Record<string, unknown> = {
+        ...attrs,
+        ref: layerRef,
+        'data-px-layer': '',
+        'data-px-layer-active': isTopmost.value ? 'true' : undefined,
+      }
+      if (needsPointerAuto.value) {
+        mergedProps.style = [attrs.style, { pointerEvents: 'auto' }]
+      }
+      return h(tag.value, mergedProps, slots.default?.())
+    }
   },
 })

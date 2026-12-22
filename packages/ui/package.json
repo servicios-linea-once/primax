@@ -24,6 +24,10 @@
       "types": "./dist/focus/index.d.ts",
       "import": "./dist/focus.js"
     },
+    "./layers": {
+      "types": "./dist/layers/index.d.ts",
+      "import": "./dist/layers.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

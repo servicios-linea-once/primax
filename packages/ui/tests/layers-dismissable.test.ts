@@ -125,7 +125,9 @@ describe('PXDismissableLayer', () => {
                   h(
                     PXDismissableLayer,
                     { class: 'child-layer', onDismiss: childDismiss },
-                    { default: () => h('button', { class: 'child-btn' }, 'ok') },
+                    {
+                      default: () => h('button', { class: 'child-btn' }, 'ok'),
+                    },
                   ),
                 ),
               ],

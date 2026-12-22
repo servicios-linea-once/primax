@@ -1,8 +1,7 @@
 export type PXPlacementSide = 'top' | 'right' | 'bottom' | 'left'
 export type PXPlacementAlign = 'start' | 'center' | 'end'
 export type PXPlacement =
-  | PXPlacementSide
-  | `${PXPlacementSide}-${'start' | 'end'}`
+  PXPlacementSide | `${PXPlacementSide}-${'start' | 'end'}`
 
 export interface PXPositionRect {
   x: number
@@ -23,8 +22,10 @@ export interface PXPositionOptions {
   boundary?: PXPositionRect
 }
 
-export interface PXElementPositionOptions
-  extends Omit<PXPositionOptions, 'boundary'> {
+export interface PXElementPositionOptions extends Omit<
+  PXPositionOptions,
+  'boundary'
+> {
   boundary?: Element | PXPositionRect
   apply?: boolean
 }
@@ -81,8 +82,8 @@ function computeBaseCoords(
   offset: number,
   crossOffset: number,
 ): { x: number; y: number } {
-  let x = anchor.x
-  let y = anchor.y
+  let x: number
+  let y: number
 
   if (side === 'top' || side === 'bottom') {
     y =
@@ -220,7 +221,10 @@ export function computePositionFromRects(
 
   if (arrowSize > 0) {
     if (side === 'top' || side === 'bottom') {
-      const maxX = Math.max(arrowPadding, floating.width - arrowSize - arrowPadding)
+      const maxX = Math.max(
+        arrowPadding,
+        floating.width - arrowSize - arrowPadding,
+      )
       const idealX = anchor.x + anchor.width / 2 - coords.x - arrowSize / 2
       result.arrow = { x: Math.min(Math.max(idealX, arrowPadding), maxX) }
     } else {
@@ -239,11 +243,18 @@ export function computePositionFromRects(
 function resolveBoundary(
   boundary: Element | PXPositionRect | undefined,
 ): PXPositionRect | undefined {
-  if (boundary && typeof Element !== 'undefined' && boundary instanceof Element) {
+  if (
+    boundary &&
+    typeof Element !== 'undefined' &&
+    boundary instanceof Element
+  ) {
     const r = boundary.getBoundingClientRect()
     return { x: r.left, y: r.top, width: r.width, height: r.height }
   }
-  if (boundary && !(typeof Element !== 'undefined' && boundary instanceof Element)) {
+  if (
+    boundary &&
+    !(typeof Element !== 'undefined' && boundary instanceof Element)
+  ) {
     return boundary as PXPositionRect
   }
   if (typeof window === 'undefined') return undefined
@@ -326,10 +337,7 @@ export function autoUpdatePosition(
 
   return () => {
     disposed = true
-    if (
-      rafId !== null &&
-      typeof window.cancelAnimationFrame === 'function'
-    ) {
+    if (rafId !== null && typeof window.cancelAnimationFrame === 'function') {
       window.cancelAnimationFrame(rafId)
       rafId = null
     }

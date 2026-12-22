@@ -10,6 +10,7 @@ export default defineConfig({
         index: 'src/index.ts',
         headless: 'src/headless/index.ts',
         focus: 'src/focus/index.ts',
+        layers: 'src/layers/index.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

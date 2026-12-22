@@ -5,6 +5,7 @@ import { test } from 'node:test'
 const publicEntrypoints = {
   '@primaxui/ui': [
     './focus',
+    './layers',
     '.',
     './headless',
     './style.css',
@@ -73,6 +74,10 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   ]) {
     assert.equal(focus[name].name, name)
   }
+  const layers = await import('@primaxui/ui/layers')
+  for (const name of ['PXDismissableLayer', 'PXOverlay']) {
+    assert.equal(layers[name].name, name)
+  }
   async function collectCode(fileUrl, seen = new Set()) {
     if (seen.has(fileUrl.href)) return ''
     seen.add(fileUrl.href)
@@ -91,6 +96,10 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   const focusCode = await collectCode(
     new URL(import.meta.resolve('@primaxui/ui/focus')),
   )
+  const layersCode = await collectCode(
+    new URL(import.meta.resolve('@primaxui/ui/layers')),
+  )
   assert.ok(!headlessCode.includes('.css'))
   assert.ok(!focusCode.includes('.css'))
+  assert.ok(!layersCode.includes('.css'))
 })

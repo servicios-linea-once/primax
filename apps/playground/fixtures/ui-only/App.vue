@@ -3,11 +3,20 @@ import { ref } from 'vue'
 import { PXButton, PXDialog, PXInput, PXTable } from '@primaxui/ui'
 import { PXFocusScope, PXRovingFocusGroup } from '@primaxui/ui/focus'
 import { PXPresence, PXPrimitive } from '@primaxui/ui/headless'
+import {
+  computePositionFromRects,
+  PXDismissableLayer,
+  PXOverlay,
+} from '@primaxui/ui/layers'
 
 const name = ref('')
 const open = ref(false)
 const rows = [{ id: 1, name: 'Elena' }]
 const columns = [{ key: 'name', label: 'Nombre' }] as const
+void computePositionFromRects(
+  { x: 0, y: 0, width: 10, height: 10 },
+  { width: 20, height: 20 },
+)
 </script>
 
 <template>
@@ -18,17 +27,20 @@ const columns = [{ key: 'name', label: 'Nombre' }] as const
         <PXButton @click="open = true">Revisar</PXButton>
       </PXRovingFocusGroup>
     </PXFocusScope>
-    <PXPresence :present="open">
-      <template #default="{ complete }">
-        <PXDialog
-          v-model="open"
-          title="Confirmación"
-          @update:model-value="(val) => !val && complete()"
-        >
-          {{ name }}
-        </PXDialog>
-      </template>
-    </PXPresence>
+    <PXOverlay :open="open" @dismiss="open = false" />
+    <PXDismissableLayer :active="open" @dismiss="open = false">
+      <PXPresence :present="open">
+        <template #default="{ complete }">
+          <PXDialog
+            v-model="open"
+            title="Confirmación"
+            @update:model-value="(val) => !val && complete()"
+          >
+            {{ name }}
+          </PXDialog>
+        </template>
+      </PXPresence>
+    </PXDismissableLayer>
     <PXTable
       caption="Participantes"
       :columns="columns"

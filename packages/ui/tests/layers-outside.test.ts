@@ -71,9 +71,9 @@ describe('createOutsideInteraction', () => {
     expect(onPointerDownOutside).toHaveBeenCalledTimes(1)
     expect(onInteractOutside).toHaveBeenCalledTimes(1)
     expect(onPointerDownOutside.mock.calls[0]?.[0]).toBeInstanceOf(CustomEvent)
-    expect(onPointerDownOutside.mock.calls[0]?.[0].detail.originalEvent.target).toBe(
-      outside,
-    )
+    expect(
+      onPointerDownOutside.mock.calls[0]?.[0].detail.originalEvent.target,
+    ).toBe(outside)
   })
 
   it('prevents onInteractOutside when onPointerDownOutside calls preventDefault', () => {

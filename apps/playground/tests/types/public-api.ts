@@ -3,6 +3,12 @@ import {
   type PXFocusScopeProps,
   type PXNavOrientation,
 } from '@primaxui/ui/focus'
+import {
+  computePositionFromRects,
+  type PXDismissableLayerProps,
+  type PXOverlayProps,
+  type PXPlacement,
+} from '@primaxui/ui/layers'
 import type {
   PXPortalProps,
   PXPresenceProps,
@@ -19,11 +25,24 @@ const portal = { to: 'body', defer: true } satisfies PXPortalProps
 const presence = { present: true, forceMount: false } satisfies PXPresenceProps
 const scope = { trapped: true, loop: true } satisfies PXFocusScopeProps
 const orientation: PXNavOrientation = 'horizontal'
+const layer = {
+  active: true,
+  disableOutsidePointerEvents: false,
+} satisfies PXDismissableLayerProps
+const overlay = { open: true, lockScroll: false } satisfies PXOverlayProps
+const placement: PXPlacement = 'bottom-start'
+computePositionFromRects(
+  { x: 0, y: 0, width: 20, height: 20 },
+  { width: 40, height: 40 },
+  { placement },
+)
 resolveNavigationIndex('ArrowRight', { currentIndex: 0, count: 3, orientation })
 void primitive
 void portal
 void presence
 void scope
+void layer
+void overlay
 const entrance = {
   version: 1,
   id: 'dialog',
@@ -50,5 +69,8 @@ void invalidPresence
 // @ts-expect-error PXNavOrientation uses declared literal union.
 const invalidOrientation: PXNavOrientation = 'diagonal'
 void invalidOrientation
+// @ts-expect-error PXPlacement uses declared literal union.
+const invalidPlacement: PXPlacement = 'center'
+void invalidPlacement
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

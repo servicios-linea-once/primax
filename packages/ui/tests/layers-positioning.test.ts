@@ -228,7 +228,8 @@ describe('computeElementPosition and autoUpdatePosition', () => {
       disconnect = disconnect
       unobserve() {}
     }
-    globalThis.ResizeObserver = FakeResizeObserver as unknown as typeof ResizeObserver
+    globalThis.ResizeObserver =
+      FakeResizeObserver as unknown as typeof ResizeObserver
     window.requestAnimationFrame = vi.fn((cb: FrameRequestCallback) => {
       rafCallbacks.push(cb)
       return rafCallbacks.length
