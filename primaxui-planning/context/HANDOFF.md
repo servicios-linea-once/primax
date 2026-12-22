@@ -1,5 +1,14 @@
 # Handoff
 
+## 22 de diciembre · DS.022, DS.023 y slots en PXButton (BASIC.006)
+
+- **CI previo:** corrida [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) (`ed0aa55`) **100 % verde en `ubuntu-latest`, `windows-latest` y `macos-latest`**.
+- **DS.022 (Compound variants):** añadidos `square`, `block` y `pill` con `compoundVariants` (`square + size`, `link + block`, `outline + neutral`) en `button.styles.ts` y `.px-button-pill` en `button.css`.
+- **DS.023 (Variantes responsive SSR-safe):** añadidos `PXBreakpoint`, `PXResponsive<T>` y `resolveResponsive()` en `packages/ui/src/internal/customization.ts`, integrados en `PXButton` (`size?: PXResponsive<PXSize>`).
+- **BASIC.006 (Slots):** añadidos `#leading` y `#trailing` en `PXButton.vue` (el spinner reemplaza `#leading` durante `loading`).
+- **Verificación local:** `format:check`, `lint`, `tokens:check`, `typecheck`, `pkg:check` (`publint --strict` + `attw` 🟢), `pnpm test` (**99/99**: `ui` 55, `motion` 28, `motion-presets` 16), `check:bundle` (UI JS `42 006 / 49 152 B` raw · `11 884 / 14 336 B` gzip; UI CSS `13 895 / 16 384 B` raw · `3 425 / 4 096 B` gzip; playground entry `109 328 / 118 784 B`; chunks `5 047 / 8 192 B`), `check:secrets` (`0` hallazgos) y **E2E 90/90** (**Chromium 30/30, Firefox 30/30, WebKit 30/30**).
+- Las **32/32** fases `DS` ya tienen implementación y pruebas locales; las únicas fases `CFG` con bloqueos externos/manuales son `CFG.002`, `003`, `018`, `021` y `024`.
+
 ## 22 de diciembre · Sistema de Diseño (DS) + Endurecimiento CFG y Arquitectura
 
 Se implementaron y verificaron conjuntamente las mejoras aprobadas de **Sistema de Diseño (`DS.001`–`DS.032`)** y **Configuración/Arquitectura (`CFG`)**:

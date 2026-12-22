@@ -11,7 +11,7 @@ Plan: 700 fases, 310 componentes. Completadas: 0. Fase inicial: CFG.001. Primax 
 | CFG.001 | EN_CURSO | Codex | [Alcance y ADR](phases/cfg/cfg.001-alcance-y-adr.md) · Arquitectura Vue y Vite alineada. 86 unitarias (Vitest 4.1.12), ESLint 10, Chromium/Firefox 30/30. |
 | CFG.002 | EN_CURSO | Codex | [Inventario y avisos](DEPENDENCY_INVENTORY.md) · 485 entradas (368 manifiestos, 3 MPL-2.0 dev-only). npm `@primaxui/*` devuelve 404. Pendientes registros oficiales de marca y org npm. |
 | CFG.003 | EN_CURSO | Codex | [Referencias y procedencia](UPSTREAM_REFERENCES.md) · Archivo histórico `CheckboxRowSelectionDoc.vue` (PrimeVue 4.5.3) verificado HTTP 200. Pendiente cierre de CFG.002. |
-| CFG.004 | EN_CURSO | Codex | Matriz Windows, Ubuntu y macOS. Corrida `50991433514`: macOS y Windows OK; Ubuntu pasó E2E. Pendiente nueva corrida en verde. |
+| CFG.004 | EN_CURSO | Codex | Matriz Windows, Ubuntu y macOS en verde en CI ([`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411)). |
 | CFG.005 | EN_CURSO | Codex | Commit raíz `a663c54` publicado en `origin/main` (sin ramas ni etiquetas extra). Pendiente cierre formal. |
 | CFG.006 | EN_CURSO | Codex | Cinco proyectos, política de scripts y lockfile actualizado (485 entradas) verificados con supply-chain policies. |
 | CFG.007 | EN_CURSO | Codex | `turbo@2.11.17` ejecutado: 4/4 build (10,5 s) y hit `FULL TURBO` (56 ms) usando el binario nativo de pnpm. |
@@ -23,10 +23,10 @@ Plan: 700 fases, 310 componentes. Completadas: 0. Fase inicial: CFG.001. Primax 
 | CFG.013 | EN_CURSO | Codex | [Tailwind Variants](phases/cfg/cfg.013-tailwind-variants.md) · 147 combinaciones verificadas. |
 | CFG.014 | EN_CURSO | Codex | [Namespace PX y exportaciones](phases/cfg/cfg.014-namespace-px-y-exports.md) · Entradas públicas y nombres PX verificados. |
 | CFG.015 | EN_CURSO | Codex | [ESLint y formato](phases/cfg/cfg.015-eslint-y-formato.md) · `eslint@10.17.0` OK y `prettier --write` aplicado (`format:check` en verde y en CI). |
-| CFG.016 | EN_CURSO | Codex | [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: **96/96** pruebas OK (UI 96,5 %, Presets 100 %, Motion 87,95 %). |
+| CFG.016 | EN_CURSO | Codex | [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: **99/99** pruebas OK (UI 55, Motion 28, Presets 16). |
 | CFG.017 | EN_CURSO | Codex | [Playwright y navegadores](phases/cfg/cfg.017-playwright-y-navegadores.md) · `1.66.1` + fix foco WebKit en `PXDialog.vue`: **Chromium 30/30, Firefox 30/30, WebKit 30/30**. |
 | CFG.018 | EN_CURSO | Codex | [Storybook y axe](phases/cfg/cfg.018-storybook-y-axe-core.md) · `storybook@11.0.7` build OK con `addon-a11y`. Pendiente inspección interactiva y lector de pantalla. |
-| CFG.019 | EN_CURSO | Codex | [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions fijadas por SHA (`checkout@v7.0.1`, `setup-node@v7.2.0`, `pnpm/action-setup@v6.1.1`), caché pnpm, `tokens:check`, `format:check` y `pkg:check`. |
+| CFG.019 | EN_CURSO | Codex | [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions fijadas por SHA, caché pnpm, `tokens:check`, `format:check` y `pkg:check`. Corrida [`51032179411`](https://github.com/servicios-linea-once/primax/actions/runs/51032179411) en verde (3 SO). |
 | CFG.020 | EN_CURSO | Codex | [Secretos y dependencias](phases/cfg/cfg.020-escaneo-secretos-y-dependencias.md) · Escaneo ampliado (`0` hallazgos). `pnpm audit --audit-level high`: `0` críticas, `0` altas, `3` moderadas. |
 | CFG.021 | EN_CURSO | Codex | [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md) · `DEPENDENCY_LICENSES.json` (539 paquetes) y `sbom.cdx.json` (543 componentes) actualizados. |
 | CFG.022 | EN_CURSO | Codex | [Changesets y distribución](phases/cfg/cfg.022-changesets-y-publicaci-n.md) · `@changesets/cli@3.2.0` OK + plantilla manual `release.yml` con OIDC Trusted Publishing. |
@@ -54,8 +54,8 @@ Plan: 700 fases, 310 componentes. Completadas: 0. Fase inicial: CFG.001. Primax 
 | DS.019 | EN_CURSO | Codex | 5 densidades (`dense`, `compact`, `default`, `comfortable`, `spacious`) con `--px-density-scale` scoped. |
 | DS.020 | EN_CURSO | Codex | Sombras (`none`, `xs`, `sm`, `md`, `lg`, `xl`) en tokens DTCG. |
 | DS.021 | EN_CURSO | Codex | Estados interactivos, foco y bloqueo nativo verificados en 3 motores. |
-| DS.022 | PENDIENTE | — | — |
-| DS.023 | PENDIENTE | — | — |
+| DS.022 | EN_CURSO | Codex | `compoundVariants` (`square + size`, `link + block`, `outline + neutral`) y `pill` verificados. |
+| DS.023 | EN_CURSO | Codex | `PXResponsive<T>` y `resolveResponsive` SSR-safe integrados en `PXButton` y verificados. |
 | DS.024 | EN_CURSO | Codex | Slots `ui` tipados en `PXButton`, `PXInput`, `PXDialog` y `PXTable`. |
 | DS.025 | EN_CURSO | Codex | Pass-through `pt` sanitizado (`resolvePt`) con protección de atributos de seguridad. |
 | DS.026 | EN_CURSO | Codex | Modo claro dual (`[data-px-theme='light']`, `.light`, `light-dark()`). |
@@ -171,7 +171,7 @@ Plan: 700 fases, 310 componentes. Completadas: 0. Fase inicial: CFG.001. Primax 
 | BASIC.003 | PENDIENTE | — | — |
 | BASIC.004 | PENDIENTE | — | — |
 | BASIC.005 | PENDIENTE | — | — |
-| BASIC.006 | EN_CURSO | Codex | Botón y enlace nativos. 14 pruebas de PXButton. Plan docs/plans/BASIC.006.md. |
+| BASIC.006 | EN_CURSO | Codex | Botón y enlace nativos, slots `#leading`/`#trailing` (spinner reemplaza `#leading` en carga), `square`/`block`/`pill`, `size` responsive. |
 | BASIC.007 | PENDIENTE | — | — |
 | BASIC.008 | PENDIENTE | — | — |
 | BASIC.009 | PENDIENTE | — | — |

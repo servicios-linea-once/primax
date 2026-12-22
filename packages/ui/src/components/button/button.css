@@ -23,6 +23,10 @@
   opacity: 0.6;
 }
 
+.px-button-pill {
+  border-radius: var(--px-radius-full);
+}
+
 .px-button-solid,
 .px-button-gradient {
   background-color: var(--px-tone);

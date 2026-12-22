@@ -9,10 +9,15 @@ import {
   PXTable,
   providePXLocale,
   resolveGradient,
+  resolveResponsive,
 } from '../src'
+import {
+  buttonSizeClasses,
+  resolveButtonClasses,
+} from '../src/components/button/button.styles'
 import { resolvePt } from '../src/internal/customization'
 
-describe('Design System contracts (DS.016, DS.017, DS.024, DS.025, DS.030)', () => {
+describe('Design System contracts (DS.016, DS.017, DS.022-DS.025, DS.030)', () => {
   it('sanitizes unsafe pass-through attributes and preserves reserved attrs', () => {
     const clean = resolvePt(
       {
@@ -160,5 +165,69 @@ describe('Design System contracts (DS.016, DS.017, DS.024, DS.025, DS.030)', () 
       wrapper.get('thead input[type="checkbox"]').attributes('aria-label'),
     ).toBe('Select all rows across all pages')
     expect(wrapper.get('tbody [role="status"]').text()).toBe('Nothing yet')
+  })
+
+  it('applies compound variants cleanly (square, block link, pill) (DS.022)', () => {
+    const square = new Set(
+      resolveButtonClasses({ size: 'lg', square: true, pill: true }).split(
+        /\s+/,
+      ),
+    )
+    expect(square).toContain('aspect-square')
+    expect(square).toContain('px-0')
+    expect(square).toContain('px-button-pill')
+
+    const blockLink = new Set(
+      resolveButtonClasses({ variant: 'link', block: true }).split(/\s+/),
+    )
+    expect(blockLink).toContain('w-full')
+    expect(blockLink).toContain('justify-start')
+    expect(blockLink).toContain('px-0')
+  })
+
+  it('resolves SSR-safe responsive variants with safe fallback on invalid input (DS.023)', () => {
+    expect(
+      resolveResponsive(
+        { base: 'sm', md: 'lg', xl: 'xl' },
+        buttonSizeClasses,
+        'md',
+      ),
+    ).toBe(
+      'min-h-(--px-control-sm) px-3 text-sm md:min-h-(--px-control-lg) md:px-5 md:text-base xl:min-h-(--px-control-xl) xl:px-6 xl:text-base',
+    )
+    expect(resolveResponsive({}, buttonSizeClasses, 'md')).toBe(
+      buttonSizeClasses.md,
+    )
+    const wrapper = mount(PXButton, {
+      props: { size: { base: 'sm', lg: 'xl' } },
+      slots: { default: 'Responsive' },
+    })
+    expect(wrapper.classes()).toContain('min-h-(--px-control-sm)')
+    expect(wrapper.classes()).toContain('lg:min-h-(--px-control-xl)')
+  })
+
+  it('renders leading and trailing slots and replaces leading with spinner while loading (BASIC.006)', async () => {
+    const wrapper = mount(PXButton, {
+      props: {
+        loading: false,
+        ui: { leading: 'slot-lead', trailing: 'slot-trail' },
+      },
+      slots: {
+        leading: '←',
+        default: 'Guardar',
+        trailing: '→',
+      },
+    })
+    expect(wrapper.get('.slot-lead').text()).toBe('←')
+    expect(wrapper.get('.slot-trail').text()).toBe('→')
+    expect(wrapper.text()).toContain('Guardar')
+
+    await wrapper.setProps({ loading: true })
+    expect(wrapper.find('.slot-lead').exists()).toBe(false)
+    expect(wrapper.get('[aria-hidden="true"]').classes()).toContain(
+      'motion-safe:animate-spin',
+    )
+    expect(wrapper.get('.slot-trail').text()).toBe('→')
+    expect(wrapper.text()).toContain('Guardar')
   })
 })

@@ -3,7 +3,7 @@ import { computed, useAttrs } from 'vue'
 import { mergeClass, resolvePt } from '../../internal/customization'
 import { resolveGradient } from '../../internal/gradient'
 import { useMotion } from '../../internal/motion'
-import { buttonStyles } from './button.styles'
+import { resolveButtonClasses } from './button.styles'
 import type { PXButtonProps } from './button.types'
 
 defineOptions({ name: 'PXButton', inheritAttrs: false })
@@ -55,7 +55,9 @@ const rootPt = computed(() =>
   ]),
 )
 const spinnerPt = computed(() => resolvePt(props.pt?.spinner))
+const leadingPt = computed(() => resolvePt(props.pt?.leading))
 const labelPt = computed(() => resolvePt(props.pt?.label))
+const trailingPt = computed(() => resolvePt(props.pt?.trailing))
 const rootStyle = computed(() => {
   const existing = (attrs.style ?? rootPt.value.style) as
     Record<string, string> | string | undefined
@@ -86,10 +88,13 @@ function guardActivation(event: MouseEvent) {
     :style="rootStyle"
     :class="
       mergeClass(
-        buttonStyles({
+        resolveButtonClasses({
           variant,
           size,
           color: color ?? (variant === 'outline' ? undefined : 'primary'),
+          square: props.square,
+          block: props.block,
+          pill: props.pill,
         }),
         gradientMeta.animated && 'px-button-gradient-animated',
         props.ui?.root,
@@ -112,11 +117,38 @@ function guardActivation(event: MouseEvent) {
       "
     />
     <span
+      v-else-if="$slots.leading"
+      v-bind="leadingPt"
+      :class="
+        mergeClass(
+          'inline-flex shrink-0 items-center',
+          props.ui?.leading,
+          leadingPt.class,
+        )
+      "
+    >
+      <slot name="leading" />
+    </span>
+    <span
       v-if="props.ui?.label || props.pt?.label"
       v-bind="labelPt"
       :class="mergeClass(props.ui?.label, labelPt.class)"
-      ><slot
-    /></span>
+    >
+      <slot />
+    </span>
     <slot v-else />
+    <span
+      v-if="$slots.trailing"
+      v-bind="trailingPt"
+      :class="
+        mergeClass(
+          'inline-flex shrink-0 items-center',
+          props.ui?.trailing,
+          trailingPt.class,
+        )
+      "
+    >
+      <slot name="trailing" />
+    </span>
   </component>
 </template>

@@ -8,7 +8,13 @@ export {
   type PXLocaleCode,
   type PXLocaleMessages,
 } from './internal/locale'
-export type { PXPassThroughAttrs, PXSize } from './internal/customization'
+export {
+  resolveResponsive,
+  type PXBreakpoint,
+  type PXPassThroughAttrs,
+  type PXResponsive,
+  type PXSize,
+} from './internal/customization'
 export { default as PXDialog } from './components/dialog/PXDialog.vue'
 export { default as PXTable } from './components/table/PXTable.vue'
 export { default as PXInput } from './components/input/PXInput.vue'
