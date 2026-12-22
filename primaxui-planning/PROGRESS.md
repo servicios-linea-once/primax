@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 103. En curso: 16. Pendientes: 581. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ENG.010` en `feat/data-engines`.
+Plan: 700 fases, 310 componentes. Completadas: 108. En curso: 16. Pendientes: 576. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ENG.015` en `feat/utils` (`a967cdf`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -112,11 +112,11 @@ Plan: 700 fases, 310 componentes. Completadas: 103. En curso: 16. Pendientes: 58
 | ENG.008 | COMPLETADA | Codex | [Evidencia](phases/eng/eng.008-filter-engine.md). Filtros puros con combinación AND, cortocircuito y referencias de fila intactas. Vitest: 2/2 y vue-tsc correcto. |
 | ENG.009 | COMPLETADA | Codex | [Evidencia](phases/eng/eng.009-sorting-engine.md). Ordenación estable por criterios, con rechazo de comparadores no finitos. Vitest: 6/6, con regresión de filas `undefined` en `0e17e06`. vue-tsc correcto. |
 | ENG.010 | COMPLETADA | Codex | [Evidencia](phases/eng/eng.010-pagination-engine.md). Paginación y entrada ESM @primaxui/ui/data verificadas. Vitest: 9/9 de fase, 395/395 global. Tarballs y E2E: 30/30 con Chromium del sistema. Ver el relevo para la matriz de plataformas. |
-| ENG.011 | PENDIENTE | — | — |
-| ENG.012 | PENDIENTE | — | — |
-| ENG.013 | PENDIENTE | — | — |
-| ENG.014 | PENDIENTE | — | — |
-| ENG.015 | PENDIENTE | — | — |
+| ENG.011 | COMPLETADA | Antigravity | `e8850d8`+`a967cdf` (`feat/utils`) · [Selection engine](phases/eng/eng.011-selection-engine.md) · `deps: [ENG.010]` cerrada. `utils-selection.test.ts` (2/2, `@vitest-environment node`). `createSelectionEngine` (`single`/`multiple`, `disallowEmpty`, `disabled`, `selectAll` en orden del llamador, `selectRange`). |
+| ENG.012 | COMPLETADA | Antigravity | `e8850d8`+`a967cdf` (`feat/utils`) · [Calendar engine](phases/eng/eng.012-calendar-engine.md) · `deps: [ENG.011]` cerrada. `utils-calendar.test.ts` (3/3, `@vitest-environment node`). Tuplas UTC `{ year, month, day }`, bisiestos, `min`/`max`, `weekStartsOn`, grid 42 celdas y `createUtcDate` para años `0..99`. |
+| ENG.013 | COMPLETADA | Antigravity | `8d85ba8`+`a967cdf` (`feat/utils`) · [Locale engine](phases/eng/eng.013-locale-engine.md) · `deps: [ENG.012]` cerrada. `utils-locale.test.ts` (2/2, `@vitest-environment node`). `createLocaleEngine` (catálogos seguros, interpolación `Object.hasOwn`, `Intl` con fallback; `formatDate(new Date(NaN))` devuelve `'Invalid Date'`). |
+| ENG.014 | COMPLETADA | Antigravity | `8d85ba8`+`a967cdf` (`feat/utils`) · [Pass through engine](phases/eng/eng.014-pass-through-engine.md) · `deps: [ENG.013]` cerrada. `utils-pass-through.test.ts` (3/3, `@vitest-environment node`). `resolvePassThrough`, `mergePassThrough`, `resolvePassThroughSlots` (`Object.hasOwn` en `reservedMap`, bloqueo de attrs/URLs/handlers string y claves de prototipo). |
+| ENG.015 | COMPLETADA | Antigravity | `9664f08`+`e666647`+`a967cdf` (`feat/utils`) · [Storage engine](phases/eng/eng.015-storage-engine.md) · `deps: [ENG.014]` cerrada. `utils-storage.test.ts` (2/2, `@vitest-environment node`) + `@primaxui/ui/utils` (`12 131 / 16 384 B` raw · `3 953 / 5 120 B` gzip, `pkg:check` 18 entrypoints, `pnpm test` 407/407, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `e666647`). |
 | ENG.016 | PENDIENTE | — | — |
 | ENG.017 | PENDIENTE | — | — |
 | ENG.018 | PENDIENTE | — | — |
