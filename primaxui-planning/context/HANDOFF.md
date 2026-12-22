@@ -1,5 +1,17 @@
 # Handoff
 
+## 22 de diciembre · `HEAD.001`–`HEAD.004` (`@primaxui/ui/headless`) en `feat/headless-base`
+
+- **Plan Superpowers ejecutado (Native + TDD + revisor independiente):** [spec](../../docs/superpowers/specs/2026-12-22-primaxui-headless-base-design.md) · [plan](../../docs/superpowers/plans/2026-12-22-primaxui-headless-base.md). Rama `feat/headless-base` (base `b5324d0`, pendiente de integración en `main` tras confirmación del usuario).
+- **Commits:** `b8af637` (spec/plan), `1a53ded` (`PXSlot`), `2f05126` (`PXPrimitive`), `9166512` (`PXPortal`), `c7540f4` (`PXPresence`), `3a81d3b` (export `@primaxui/ui/headless`), `27d0180` (pase único de correcciones tras revisión independiente).
+- **Revisión independiente y correcciones (`27d0180`, RED→GREEN):**
+  - **Críticos corregidos:** sanitización `resolvePt` + listeners `/^on[^a-z]/` (`on:custom`/`on-kebab`/lowercase `onclick`/`innerHTML`/`javascript:`) en `PXSlot` y `PXPrimitive`; propagación de `patchFlag`/`key` vía `cloneVNode({ ...first, props: null }, merged, true)`; `{ flush: 'sync' }` en `PXPresence` contra reapertura rápida en el mismo tick.
+  - **Importantes corregidos:** parser de `style` seguro para `url("data:...;...")`, `undefined` y claves camel/kebab; `Teleport` persistente con `defer: true` y re-resolución en `nextTick` en `PXPortal`; conteo transitivo de chunks compartidos en `scripts/check-bundle.mjs` y `package-exports.test.mjs`; cobertura de `@primaxui/ui/headless` en `public-api.ts`, `fixtures/ui-only/App.vue` y `ci.yml`; pruebas SSR reales en entorno `node` (`headless-ssr.test.ts`); `forceMount: true→false` en `PXPresence`; y `:as="null"` en `PXPrimitive`.
+- **Verificación (`27d0180`):** `format:check`, `lint`, `typecheck`, `pnpm test` (**141/141**: `ui` 93, `motion` 32, `motion-presets` 16), `pkg:check` (`publint --strict` + `attw` 🟢 en los 8 entrypoints), `check:bundle` transitivo (`UI JavaScript`: `42 120 / 49 152 B` · `12 231 / 14 336 B` gzip; `UI headless`: `7 789 / 8 192 B` · `2 930 / 3 072 B` gzip; `UI CSS`: `13 895 / 16 384 B`; playground entry `109 328 / 118 784 B`; chunks `5 047 / 8 192 B`), `check:secrets` (`883` objetos, `0` hallazgos), **E2E 30/30 Chromium**, y ambos consumidores CI desde tarball (`consumer` + `ui-only`) OK (`vue-tsc` + `vite build`).
+- **Estado del plan (700 fases):** **61 `COMPLETADA`** (`21 CFG + 32 DS + 4 HEAD + 3 MOT + 1 PRE`), **16 `EN_CURSO`**, **623 `PENDIENTE`**.
+- **Minors diferidos (registrados en ledger):** forwarding de template `ref` hacia DOM real (revisar en `HEAD.005`–`007`); `VALID_TAG_RE` permite `script`/`style`/`iframe`/`object` (decisión de alcance público); `PXPortal` sin `inheritAttrs: false` ni `SVGElement` en `to`; `PXPresence` `SlotsType` ensancha return type a `any`; nombre del chunk compartido `presence-*.js` incluye `resolvePt`/`resolveResponsive`; clonación de nodos `Text` no vacíos.
+- **Siguiente paso:** integrar `feat/headless-base` en `main` cuando el usuario confirme (y verificar CI 3 SO), luego planificar `HEAD.005`–`HEAD.009` (foco y navegación por teclado) o `ICON.001`+.
+
 ## 22 de diciembre · Cobertura Motion al 96,41 % y cierre de MOT.001–003 y PRE.001
 
 - **CI confirmado:** corrida [`51049493180`](https://github.com/servicios-linea-once/primax/actions/runs/51049493180) (`e81af1f`) **100 % verde en `ubuntu-latest`, `windows-latest` y `macos-latest`**.

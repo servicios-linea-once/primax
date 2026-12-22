@@ -1,6 +1,6 @@
 # HEAD.001 — Primitive
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: DS.032
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: DS.032
 
 ## Objetivo y alcance
 Definir, implementar y verificar Primitive.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama `feat/headless-base` · commits `2f05126`, `3a81d3b`, `27d0180` · archivos: `packages/ui/src/headless/PXPrimitive.ts`, `packages/ui/tests/headless-primitive.test.ts`, `packages/ui/tests/headless-ssr.test.ts` · pruebas: 11/11 `headless-primitive.test.ts` + Node SSR + suite 141/141 + E2E 30/30 Chromium + `pkg:check` 🟢 + `check:bundle` OK + tarballs CI (`consumer` + `ui-only`) OK · revisión independiente realizada (hallazgos críticos e importantes corregidos en `27d0180`; minors diferidos en `HANDOFF.md`) · `slm` no presente en entorno Linux remoto · siguiente: `HEAD.002` (cerrada en mismo lote) → `HEAD.005`+.

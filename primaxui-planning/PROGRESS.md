@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 57 (21 CFG + 32 DS + 3 MOT + 1 PRE). En curso: 17 (4 CFG con bloqueos externos/manuales, 6 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 626. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Cierre técnico formal verificado (CI [`51049493180`](https://github.com/servicios-linea-once/primax/actions/runs/51049493180) verde 3 SO).
+Plan: 700 fases, 310 componentes. Completadas: 61 (21 CFG + 32 DS + 4 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 623. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/headless-base` (`27d0180`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -65,10 +65,10 @@ Plan: 700 fases, 310 componentes. Completadas: 57 (21 CFG + 32 DS + 3 MOT + 1 PR
 | DS.030 | COMPLETADA | Antigravity | `c97139b` · i18n sin dependencias (`es`/`en`, `providePXLocale`, `locale`, `messages`, `Intl.Collator` reactivo). *(Deps lineales CFG abiertas).* |
 | DS.031 | COMPLETADA | Antigravity | `c97139b` · [Piloto Vue](MOTION_VUE_QA.md) · `reduced-motion` en Motion y degradados animados. *(Deps lineales CFG abiertas).* |
 | DS.032 | COMPLETADA | Antigravity | `c97139b` · Core CSS liviano (`tokens.generated.css` `4 561 B`; UI CSS `13 895 B` / gzip `3 425 B`) + `palettes.css` (`13 782 B`) opcional separado. *(Deps lineales CFG abiertas).* |
-| HEAD.001 | PENDIENTE | — | — |
-| HEAD.002 | PENDIENTE | — | — |
-| HEAD.003 | PENDIENTE | — | — |
-| HEAD.004 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
+| HEAD.001 | COMPLETADA | Antigravity | `2f05126`+`27d0180` (`feat/headless-base`) · [PXPrimitive](phases/head/head.001-primitive.md) · `deps: [DS.032]` cerrada. `headless-primitive.test.ts` (11/11) + `headless-ssr.test.ts` (Node SSR). `as` validado + fallback `null`/inválidos, void tags, `asChild` y `resolvePt`. |
+| HEAD.002 | COMPLETADA | Antigravity | `1a53ded`+`27d0180` (`feat/headless-base`) · [PXSlot](phases/head/head.002-slot.md) · `deps: [HEAD.001]` cerrada. `headless-slot.test.ts` (11/11) + `headless-ssr.test.ts`. Fusión `class`/`style` (data-URI safe, camel/kebab), chaining `on*` (`/^on[^a-z]/`), `resolvePt`, `patchFlag`/`key` y hermanos. |
+| HEAD.003 | COMPLETADA | Antigravity | `9166512`+`27d0180` (`feat/headless-base`) · [PXPortal](phases/head/head.003-portal.md) · `deps: [HEAD.002]` cerrada. `headless-portal.test.ts` (7/7) + `headless-ssr.test.ts`. `Teleport` persistente (`defer: true`), preservación de estado, selector tardío/ausente/malformado. |
+| HEAD.004 | COMPLETADA | Antigravity | `c7540f4`+`27d0180` (`feat/headless-base`) · [PXPresence](phases/head/head.004-presence.md) · `deps: [HEAD.003]` cerrada. `headless-presence.test.ts` (8/8) + `headless-ssr.test.ts`. Reutiliza `createPresence`, `{ flush: 'sync' }` contra reapertura en el mismo tick, `forceMount: true→false` y `afterLeave` único. |
 | HEAD.005 | PENDIENTE | — | — |
 | HEAD.006 | PENDIENTE | — | — |
 | HEAD.007 | PENDIENTE | — | — |

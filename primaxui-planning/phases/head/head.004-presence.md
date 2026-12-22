@@ -2,7 +2,7 @@
 
 **Piloto Vue** · Requisitos del piloto — CFG.009. [Plan de ejecución](../../../docs/superpowers/plans/2026-12-12-primax-motion-vue.md#head-004) · [ADR-0002](../../decisions/ADR-0002.md).
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.003
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.003
 
 ## Objetivo y alcance
 Definir, implementar y verificar Presence.
@@ -27,4 +27,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama `feat/headless-base` · commits `c7540f4`, `3a81d3b`, `27d0180` · archivos: `packages/ui/src/headless/PXPresence.ts`, `packages/ui/tests/headless-presence.test.ts`, `packages/ui/tests/headless-ssr.test.ts` · pruebas: 8/8 `headless-presence.test.ts` + Node SSR + suite 141/141 + E2E 30/30 Chromium + `pkg:check` 🟢 + `check:bundle` OK + tarballs CI OK · revisión independiente realizada (`{ flush: 'sync' }` para reapertura en mismo tick y `forceMount: true→false` corregidos en `27d0180`) · `slm` no presente en entorno Linux remoto · siguiente: `HEAD.005`+.

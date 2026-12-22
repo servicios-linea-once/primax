@@ -1,6 +1,6 @@
 # HEAD.002 — Slot
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.001
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.001
 
 ## Objetivo y alcance
 Definir, implementar y verificar Slot.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama `feat/headless-base` · commits `1a53ded`, `3a81d3b`, `27d0180` · archivos: `packages/ui/src/headless/PXSlot.ts`, `packages/ui/tests/headless-slot.test.ts`, `packages/ui/tests/headless-ssr.test.ts` · pruebas: 11/11 `headless-slot.test.ts` + Node SSR + suite 141/141 + E2E 30/30 Chromium + `pkg:check` 🟢 + `check:bundle` OK + tarballs CI OK · revisión independiente realizada (sanitización `resolvePt`, `/^on[^a-z]/`, parser `style` y `patchFlag`/`key` corregidos en `27d0180`) · `slm` no presente en entorno Linux remoto · siguiente: `HEAD.003` (cerrada en mismo lote) → `HEAD.005`+.
