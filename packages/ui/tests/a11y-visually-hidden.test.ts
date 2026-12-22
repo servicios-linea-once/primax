@@ -78,7 +78,10 @@ describe('PXVisuallyHidden', () => {
 
     // Moving focus outside re-hides
     skip2.dispatchEvent(
-      new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }),
+      new FocusEvent('focusout', {
+        bubbles: true,
+        relatedTarget: document.body,
+      }),
     )
     await nextTick()
     expect(el.style.position).toBe('absolute')

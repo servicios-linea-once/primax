@@ -15,6 +15,11 @@ import {
   type PXFormControlOptions,
   type PXSelectionMode,
 } from '@primaxui/ui/state'
+import {
+  sanitizeNamespacePrefix,
+  type PXAnnouncePoliteness,
+  type PXDirection,
+} from '@primaxui/ui/a11y'
 import type {
   PXPortalProps,
   PXPresenceProps,
@@ -38,8 +43,11 @@ const layer = {
 const overlay = { open: true, lockScroll: false } satisfies PXOverlayProps
 const placement: PXPlacement = 'bottom-start'
 const mode: PXSelectionMode = 'multiple'
+const dir: PXDirection = 'rtl'
+const politeness: PXAnnouncePoliteness = 'polite'
 const disclosureOpts = { defaultOpen: false } satisfies PXDisclosureOptions
 const controlOpts = { id: () => 'demo' } satisfies PXFormControlOptions
+sanitizeNamespacePrefix('Acme')
 useSelection({ mode: () => mode })
 computePositionFromRects(
   { x: 0, y: 0, width: 20, height: 20 },
@@ -53,6 +61,8 @@ void presence
 void scope
 void layer
 void overlay
+void dir
+void politeness
 void disclosureOpts
 void controlOpts
 const entrance = {
@@ -87,5 +97,11 @@ void invalidPlacement
 // @ts-expect-error PXSelectionMode uses declared literal union.
 const invalidMode: PXSelectionMode = 'range'
 void invalidMode
+// @ts-expect-error PXDirection uses declared literal union.
+const invalidDir: PXDirection = 'auto'
+void invalidDir
+// @ts-expect-error PXAnnouncePoliteness uses declared literal union.
+const invalidPoliteness: PXAnnouncePoliteness = 'loud'
+void invalidPoliteness
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

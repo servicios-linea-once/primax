@@ -32,6 +32,10 @@
       "types": "./dist/state/index.d.ts",
       "import": "./dist/state.js"
     },
+    "./a11y": {
+      "types": "./dist/a11y/index.d.ts",
+      "import": "./dist/a11y.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

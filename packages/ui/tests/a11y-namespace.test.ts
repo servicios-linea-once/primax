@@ -41,7 +41,8 @@ describe('providePXNamespace, usePXNamespace and PXNamespaceProvider', () => {
     const Reader = defineComponent({
       setup() {
         const ns = usePXNamespace()
-        return () => h('span', { class: ns.cls('card', 'title') }, ns.prefix.value)
+        return () =>
+          h('span', { class: ns.cls('card', 'title') }, ns.prefix.value)
       },
     })
 

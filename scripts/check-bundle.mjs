@@ -62,6 +62,12 @@ const entries = [
     4 * 1024,
   ],
   [
+    'UI a11y',
+    collectEntryChunks(join(root, 'packages/ui/dist/a11y.js')),
+    12 * 1024,
+    4 * 1024,
+  ],
+  [
     'UI CSS',
     [readFileSync(join(root, 'packages/ui/dist/style.css'))],
     16 * 1024,

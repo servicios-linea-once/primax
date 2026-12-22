@@ -9,6 +9,12 @@ import {
   PXOverlay,
 } from '@primaxui/ui/layers'
 import { PXDisclosure, PXFormControl, useSelection } from '@primaxui/ui/state'
+import {
+  PXDirectionProvider,
+  PXLiveRegion,
+  PXNamespaceProvider,
+  PXVisuallyHidden,
+} from '@primaxui/ui/a11y'
 
 const name = ref('')
 const open = ref(false)
@@ -22,38 +28,46 @@ void computePositionFromRects(
 </script>
 
 <template>
-  <PXPrimitive as="main">
-    <PXFocusScope>
-      <PXRovingFocusGroup>
-        <PXFormControl id="ui-only-name">
-          <PXInput v-model="name" label="Nombre" />
-        </PXFormControl>
-        <PXDisclosure :open="open" @open-change="open = $event">
-          <template #default="{ triggerProps }">
-            <PXButton v-bind="triggerProps">Revisar</PXButton>
-          </template>
-        </PXDisclosure>
-      </PXRovingFocusGroup>
-    </PXFocusScope>
-    <PXOverlay :open="open" @dismiss="open = false" />
-    <PXDismissableLayer :active="open" @dismiss="open = false">
-      <PXPresence :present="open">
-        <template #default="{ complete }">
-          <PXDialog
-            v-model="open"
-            title="Confirmación"
-            @update:model-value="(val) => !val && complete()"
-          >
-            {{ name }}
-          </PXDialog>
-        </template>
-      </PXPresence>
-    </PXDismissableLayer>
-    <PXTable
-      caption="Participantes"
-      :columns="columns"
-      :rows="rows"
-      row-key="id"
-    />
-  </PXPrimitive>
+  <PXNamespaceProvider prefix="px">
+    <PXDirectionProvider dir="ltr">
+      <PXPrimitive as="main">
+        <PXVisuallyHidden as="a" focusable href="#ui-only-name"
+          >Saltar al campo</PXVisuallyHidden
+        >
+        <PXLiveRegion :message="open ? 'Diálogo abierto' : ''" />
+        <PXFocusScope>
+          <PXRovingFocusGroup>
+            <PXFormControl id="ui-only-name">
+              <PXInput v-model="name" label="Nombre" />
+            </PXFormControl>
+            <PXDisclosure :open="open" @open-change="open = $event">
+              <template #default="{ triggerProps }">
+                <PXButton v-bind="triggerProps">Revisar</PXButton>
+              </template>
+            </PXDisclosure>
+          </PXRovingFocusGroup>
+        </PXFocusScope>
+        <PXOverlay :open="open" @dismiss="open = false" />
+        <PXDismissableLayer :active="open" @dismiss="open = false">
+          <PXPresence :present="open">
+            <template #default="{ complete }">
+              <PXDialog
+                v-model="open"
+                title="Confirmación"
+                @update:model-value="(val) => !val && complete()"
+              >
+                {{ name }}
+              </PXDialog>
+            </template>
+          </PXPresence>
+        </PXDismissableLayer>
+        <PXTable
+          caption="Participantes"
+          :columns="columns"
+          :rows="rows"
+          row-key="id"
+        />
+      </PXPrimitive>
+    </PXDirectionProvider>
+  </PXNamespaceProvider>
 </template>

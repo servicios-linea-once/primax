@@ -7,6 +7,7 @@ const publicEntrypoints = {
     './focus',
     './layers',
     './state',
+    './a11y',
     '.',
     './headless',
     './style.css',
@@ -88,6 +89,15 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   ]) {
     assert.equal(state[name].name, name)
   }
+  const a11y = await import('@primaxui/ui/a11y')
+  for (const name of [
+    'PXNamespaceProvider',
+    'PXDirectionProvider',
+    'PXVisuallyHidden',
+    'PXLiveRegion',
+  ]) {
+    assert.equal(a11y[name].name, name)
+  }
   async function collectCode(fileUrl, seen = new Set()) {
     if (seen.has(fileUrl.href)) return ''
     seen.add(fileUrl.href)
@@ -112,14 +122,23 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   const stateCode = await collectCode(
     new URL(import.meta.resolve('@primaxui/ui/state')),
   )
+  const a11yCode = await collectCode(
+    new URL(import.meta.resolve('@primaxui/ui/a11y')),
+  )
   assert.ok(!headlessCode.includes('.css'))
   assert.ok(!focusCode.includes('.css'))
   assert.ok(!layersCode.includes('.css'))
   assert.ok(!stateCode.includes('.css'))
+  assert.ok(!a11yCode.includes('.css'))
   assert.ok(!/headless|focusManagement|PXFocus|PXRoving/.test(layersCode))
   assert.ok(
     !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable/.test(
       stateCode,
+    ),
+  )
+  assert.ok(
+    !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection/.test(
+      a11yCode,
     ),
   )
 })

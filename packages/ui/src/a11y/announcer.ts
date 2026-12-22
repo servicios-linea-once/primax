@@ -23,11 +23,7 @@ export interface PXAnnouncerController {
 }
 
 function applyHiddenStyles(el: HTMLElement) {
-  for (const [key, value] of Object.entries(VISUALLY_HIDDEN_STYLE)) {
-    if (value !== undefined) {
-      el.style[key as keyof CSSStyleDeclaration] = String(value) as never
-    }
-  }
+  Object.assign(el.style, VISUALLY_HIDDEN_STYLE)
 }
 
 export function createAnnouncer(
@@ -43,7 +39,9 @@ export function createAnnouncer(
   let clearTimer: ReturnType<typeof setTimeout> | null = null
   let destroyed = false
 
-  function ensureRegion(politeness: PXAnnouncePoliteness): HTMLDivElement | null {
+  function ensureRegion(
+    politeness: PXAnnouncePoliteness,
+  ): HTMLDivElement | null {
     if (typeof document === 'undefined' || destroyed) return null
     const existing = politeness === 'assertive' ? assertiveEl : politeEl
     if (existing && existing.isConnected) return existing

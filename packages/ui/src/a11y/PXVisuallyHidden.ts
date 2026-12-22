@@ -1,10 +1,4 @@
-import {
-  computed,
-  defineComponent,
-  h,
-  ref,
-  type CSSProperties,
-} from 'vue'
+import { computed, defineComponent, h, ref, type CSSProperties } from 'vue'
 import { resolvePt } from '../internal/customization'
 
 export const VISUALLY_HIDDEN_STYLE: Readonly<CSSProperties> = Object.freeze({
