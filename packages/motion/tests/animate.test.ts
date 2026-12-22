@@ -116,7 +116,7 @@ it('cleans CSS keyframes after delay, pause, reverse, seek and resume', () => {
 it('falls back to a CSS transition if the browser rejects WAAPI and restores the previous transition', () => {
   const el = target()
   el.animate = vi.fn(() => { throw new DOMException('Unsupported effect', 'NotSupportedError') })
-  el.style.transition = 'color 1s ease'
+  el.style.transition = 'color 1s ease-in'
   const done = vi.fn()
   const handle = animate(el, fade, spec, done)
   expect(el.style.transition).toContain('opacity')
@@ -128,7 +128,7 @@ it('falls back to a CSS transition if the browser rejects WAAPI and restores the
   handle.resume()
   vi.advanceTimersByTime(80)
   expect(done).toHaveBeenCalledOnce()
-  expect(el.style.transition).toBe('color 1s ease')
+  expect(el.style.transition).toBe('color 1s ease-in')
   expect(el.style.getPropertyPriority('opacity')).toBe('important')
 })
 

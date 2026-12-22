@@ -44,6 +44,7 @@ dist/
 dist-ssr/
 build/
 coverage/
+storybook-static/
 *.local
 .vite/
 .cache/

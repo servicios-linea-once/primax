@@ -8,31 +8,31 @@ Plan: 700 fases, 310 componentes. Completadas: 0. Fase inicial: CFG.001. Primax 
 
 | ID | Estado | Agente | Commit / evidencia |
 |---|---|---|---|
-| CFG.001 | EN_CURSO | Codex | [Alcance y ADR](phases/cfg/cfg.001-alcance-y-adr.md) · Arquitectura alineada con Vue y Vite. Compilación, tipos, 80 unitarias y 24 en Chrome correctas. Git pendiente. |
-| CFG.002 | EN_CURSO | Codex | [Inventario y avisos](DEPENDENCY_INVENTORY.md) · Inventario de 232 entradas, revisión de tres tarballs y política MIT. Titular MIT confirmado y LICENSE verificado. Búsqueda mundial preliminar registrada. Pendientes consultas registrales, npm y evidencia completa. |
-| CFG.003 | EN_CURSO | Codex | [Referencias y procedencia](UPSTREAM_REFERENCES.md) · Inventario y control local. Pendientes revisión de fuente histórica de DataTable, cierre de CFG.002 y Git. |
-| CFG.004 | EN_CURSO | Codex | Matriz Windows, Ubuntu y macOS configurada. Windows local pasó 80 unitarias y 24 en Chrome. CI y Git pendientes. |
-| CFG.005 | EN_CURSO | Codex | Bundle 4f415d5 verificado y ensayo de referencias aprobado. Reinicio real pendiente por solo lectura y acceso a origin. |
-| CFG.006 | EN_CURSO | Codex | Cinco proyectos, política de scripts explícita y control negativo del lockfile verificado. Instalación congelada completa y Git pendientes. |
-| CFG.007 | EN_CURSO | Codex | Configuración propuesta en turbo.json y grafo verificado estáticamente. Instalación y pruebas de caché pendientes por DNS del registro. |
-| CFG.008 | EN_CURSO | Codex | [Contratos estrictos de TypeScript](phases/cfg/cfg.008-typescript-strict.md) · Workspace y consumidor de tarballs verificados. Pendientes cierre general y Git. |
-| CFG.009 | EN_CURSO | Codex | [Vue y compilación](phases/cfg/cfg.009-vue-3-y-compilaci-n.md) · Tarball de UI verificado en consumidor Vite aislado, con tipos, CSS y teclado. CI y Git pendientes. |
-| CFG.010 | EN_CURSO | Codex | [Adaptador Vite](phases/cfg/cfg.010-adaptador-vite.md) · Raíz y subdirectorio comprobados. 25 pruebas en Chrome. CI y Git pendientes. |
-| CFG.011 | EN_CURSO | Codex | [Nuxt y SSR](phases/cfg/cfg.011-adaptador-nuxt-y-ssr.md) · SSR e hidratación Vue comprobados. Receta Nuxt 4 documentada. Ejecución de Nuxt y Git pendientes. |
-| CFG.012 | EN_CURSO | Codex | [Tailwind CSS 4](phases/cfg/cfg.012-tailwind-css-4.md). Detección acotada, CSS estático, control en Chrome y tamaño medido. CI y Git pendientes. |
-| CFG.013 | EN_CURSO | Codex | [Tailwind Variants](phases/cfg/cfg.013-tailwind-variants.md). 147 combinaciones de clases y controles de claves públicas verificados. CI y Git pendientes. |
-| CFG.014 | EN_CURSO | Codex | [Namespace PX y exportaciones](phases/cfg/cfg.014-namespace-px-y-exports.md). Nombres estables y pruebas de entradas públicas. CI y Git pendientes. |
-| CFG.015 | EN_CURSO | Codex | [ESLint y formato](phases/cfg/cfg.015-eslint-y-formato.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.016 | EN_CURSO | Codex | [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.017 | EN_CURSO | Codex | [Playwright y navegadores](phases/cfg/cfg.017-playwright-y-navegadores.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.018 | EN_CURSO | Codex | [Storybook y axe](phases/cfg/cfg.018-storybook-y-axe-core.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.019 | EN_CURSO | Codex | [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.020 | EN_CURSO | Codex | [Secretos y dependencias](phases/cfg/cfg.020-escaneo-secretos-y-dependencias.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.021 | EN_CURSO | Codex | [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.022 | EN_CURSO | Codex | [Changesets y distribución](phases/cfg/cfg.022-changesets-y-publicaci-n.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.023 | EN_CURSO | Codex | [Política de dependencias y tamaño](phases/cfg/cfg.023-pol-tica-de-dependencias-y-presupuesto-bundle.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.024 | EN_CURSO | Codex | [Memoria y coordinación](phases/cfg/cfg.024-memoria-agentes-y-concurrencia.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
-| CFG.025 | EN_CURSO | Codex | [Referencias y paridad funcional](phases/cfg/cfg.025-fork-nuxt-ui-de-referencia-y-pruebas-de-paridad.md). Ver [evidencias y pendientes](CFG_VERIFICACION.md). |
+| CFG.001 | EN_CURSO | Codex | [Alcance y ADR](phases/cfg/cfg.001-alcance-y-adr.md) · Arquitectura Vue y Vite alineada. 86 unitarias (Vitest 4.1.12), ESLint 10, Chromium/Firefox 30/30. |
+| CFG.002 | EN_CURSO | Codex | [Inventario y avisos](DEPENDENCY_INVENTORY.md) · 485 entradas (368 manifiestos, 3 MPL-2.0 dev-only). npm `@primaxui/*` devuelve 404. Pendientes registros oficiales de marca y org npm. |
+| CFG.003 | EN_CURSO | Codex | [Referencias y procedencia](UPSTREAM_REFERENCES.md) · Archivo histórico `CheckboxRowSelectionDoc.vue` (PrimeVue 4.5.3) verificado HTTP 200. Pendiente cierre de CFG.002. |
+| CFG.004 | EN_CURSO | Codex | Matriz Windows, Ubuntu y macOS. Corrida `50991433514`: macOS y Windows OK; Ubuntu pasó E2E. Pendiente nueva corrida en verde. |
+| CFG.005 | EN_CURSO | Codex | Commit raíz `a663c54` publicado en `origin/main` (sin ramas ni etiquetas extra). Pendiente cierre formal. |
+| CFG.006 | EN_CURSO | Codex | Cinco proyectos, política de scripts y lockfile actualizado (485 entradas) verificados con supply-chain policies. |
+| CFG.007 | EN_CURSO | Codex | `turbo@2.11.17` ejecutado: 4/4 build (10,5 s) y hit `FULL TURBO` (56 ms) usando el binario nativo de pnpm. |
+| CFG.008 | EN_CURSO | Codex | [Contratos estrictos de TypeScript](phases/cfg/cfg.008-typescript-strict.md) · Workspace y consumidor verificados. |
+| CFG.009 | EN_CURSO | Codex | [Vue y compilación](phases/cfg/cfg.009-vue-3-y-compilaci-n.md) · Tarballs verificados en Vite y Nuxt 4.7.1. |
+| CFG.010 | EN_CURSO | Codex | [Adaptador Vite](phases/cfg/cfg.010-adaptador-vite.md) · Raíz y subdirectorio verificados en Chromium y Firefox (30/30). |
+| CFG.011 | EN_CURSO | Codex | [Nuxt y SSR](phases/cfg/cfg.011-adaptador-nuxt-y-ssr.md) · Build y SSR real verificados con Nuxt `4.7.1` / Nitro `2.14.0` usando tarballs (`PXButton`, `PXInput`, `PXTable`, CSS OK). |
+| CFG.012 | EN_CURSO | Codex | [Tailwind CSS 4](phases/cfg/cfg.012-tailwind-css-4.md) · CSS distribuido (8 931 B) verificado en Vite y Nuxt 4.7.1. |
+| CFG.013 | EN_CURSO | Codex | [Tailwind Variants](phases/cfg/cfg.013-tailwind-variants.md) · 147 combinaciones verificadas. |
+| CFG.014 | EN_CURSO | Codex | [Namespace PX y exportaciones](phases/cfg/cfg.014-namespace-px-y-exports.md) · Entradas públicas y nombres PX verificados. |
+| CFG.015 | EN_CURSO | Codex | [ESLint y formato](phases/cfg/cfg.015-eslint-y-formato.md) · `eslint@10.17.0` OK (0 errores). `prettier@3.10.3` instalado (43 archivos pendientes de formateo). |
+| CFG.016 | EN_CURSO | Codex | [Vitest y cobertura](phases/cfg/cfg.016-vitest-y-cobertura.md) · `vitest@4.1.12` + v8: UI 96,5 %, Presets 100 %, Motion 87,95 % (`vue.ts` 63,15 %). |
+| CFG.017 | EN_CURSO | Codex | [Playwright y navegadores](phases/cfg/cfg.017-playwright-y-navegadores.md) · `1.66.1`: Chromium 30/30, Firefox 30/30, WebKit 29/30 (`playground.test.mjs:421`). |
+| CFG.018 | EN_CURSO | Codex | [Storybook y axe](phases/cfg/cfg.018-storybook-y-axe-core.md) · `storybook@11.0.7` build OK con `addon-a11y`. Pendiente inspección interactiva y lector de pantalla. |
+| CFG.019 | EN_CURSO | Codex | [CI GitHub Actions](phases/cfg/cfg.019-ci-github-actions.md) · Actions Node 24 (`checkout@v7`, `setup-node@v7`, `pnpm/action-setup@v6`), `ubuntu-latest` y `pnpm lint` añadidos. Pendiente corrida final. |
+| CFG.020 | EN_CURSO | Codex | [Secretos y dependencias](phases/cfg/cfg.020-escaneo-secretos-y-dependencias.md) · 0 secretos (926 árbol / 854 historial). `pnpm audit --audit-level high`: 0 críticas, 0 altas, 3 moderadas. |
+| CFG.021 | EN_CURSO | Codex | [SBOM y avisos](phases/cfg/cfg.021-sbom-y-avisos-legales.md) · SBOM regenerado (489 componentes) y validado contra CycloneDX 1.6 JSON Schema (`valid: true`). |
+| CFG.022 | EN_CURSO | Codex | [Changesets y distribución](phases/cfg/cfg.022-changesets-y-publicaci-n.md) · `@changesets/cli@3.2.0` instalado; `changeset status` OK. |
+| CFG.023 | EN_CURSO | Codex | [Política de dependencias y tamaño](phases/cfg/cfg.023-pol-tica-de-dependencias-y-presupuesto-bundle.md) · `check:bundle` OK en los 4 presupuestos. |
+| CFG.024 | EN_CURSO | Codex | [Memoria y coordinación](phases/cfg/cfg.024-memoria-agentes-y-concurrencia.md) · `PROGRESS`/`HANDOFF` actualizados. `slm` no presente en entorno Linux remoto. |
+| CFG.025 | EN_CURSO | Codex | [Referencias y paridad funcional](phases/cfg/cfg.025-fork-nuxt-ui-de-referencia-y-pruebas-de-paridad.md) · PrimeVue `4.5.3` `CheckboxRowSelectionDoc.vue` verificado HTTP 200. |
 | DS.001 | EN_CURSO | Codex | Primera escala de espaciado, radios y tonos índigo. |
 | DS.002 | EN_CURSO | Codex | Siete colores semánticos en claro y oscuro. |
 | DS.003 | EN_CURSO | Codex | Personalización de botón, campo, diálogo y tabla. |

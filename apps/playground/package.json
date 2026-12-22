@@ -9,14 +9,17 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@primaxui/ui": "workspace:*",
-    "vue": "^3.5.0",
     "@primaxui/motion": "workspace:*",
-    "@primaxui/motion-presets": "workspace:*"
+    "@primaxui/motion-presets": "workspace:*",
+    "@primaxui/ui": "workspace:*",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "11.0.7",
+    "@storybook/vue3-vite": "11.0.7",
     "@vitejs/plugin-vue": "^6.0.0",
-    "playwright-core": "1.60.0",
+    "playwright-core": "1.66.1",
+    "storybook": "11.0.7",
     "typescript": "~5.9.3",
     "vite": "^7.0.0",
     "vue-tsc": "^3.0.0"

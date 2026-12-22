@@ -58,17 +58,18 @@ export function createMotionPlugin(options: MotionOptions): Plugin {
           frames = frames.map((frame, i) => ({ ...frame, ...scale[i] }))
         }
         let completed = false
-        let handle: MotionHandle | undefined
-        handle = animate(el, frames, {
+        const current: { handle?: MotionHandle } = {}
+        const handle = animate(el, frames, {
           version: 1, id: effect, target: el.localName, recipe: effect === 'scale' ? 'scale' : 'fade',
           trigger: el.localName === 'button' ? 'press' : enter ? 'enter' : 'leave',
           durationMs: policy.durationMs, delayMs: 0, easing: 'ease-out', reduced: 'static',
         }, () => {
           if (completed) return
           completed = true
-          if (handle) active.delete(handle)
+          if (current.handle) active.delete(current.handle)
           done?.()
         })
+        current.handle = handle
         if (!completed) active.add(handle)
         return handle
       },

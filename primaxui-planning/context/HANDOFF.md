@@ -1,5 +1,16 @@
 # Handoff
 
+## 22 de diciembre · CFG.001–CFG.025 · Actualización de herramientas, auditoría y pruebas
+
+Se completó la instalación y verificación de las herramientas pendientes en Linux x64 (`Node v22.23.5`, `pnpm 12.15.0`): `vitest@4.1.12`, `@vitest/coverage-v8@4.1.12`, `jsdom@31.3.0`, `playwright-core@1.66.1`, `eslint@10.17.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.77.0`, `eslint-plugin-vue@10.14.0`, `globals@17.15.1`, `prettier@3.10.3`, `turbo@2.11.17`, `@changesets/cli@3.2.0`, `storybook@11.0.7`, `@storybook/vue3-vite@11.0.7` y `@storybook/addon-a11y@11.0.7`.
+
+- **Seguridad y audit (`CFG.020`):** `pnpm audit --audit-level high` pasó con código 0 (**0 críticas, 0 altas, 3 moderadas** en `minimatch`/`glob` vía `@vue/test-utils > js-beautify`). Secretos: 0 hallazgos (`926` árbol / `854` historial).
+- **Calidad (`CFG.015`, `CFG.016`, `CFG.018`, `CFG.007`, `CFG.022`):** ESLint 10 (`0` errores), Prettier baseline (`43` archivos), cobertura v8 (`ui` 96,5 %, `motion-presets` 100 %, `motion` 87,95 %), Turbo (`FULL TURBO` en 56 ms), `changeset status` OK y `storybook build` OK.
+- **Cross-browser (`CFG.017`) y SSR (`CFG.011`):** Chromium 161 **30/30**, Firefox 162 **30/30**, WebKit 27.2 **29/30** (foco tras reapertura rápida sin WAAPI en `playground.test.mjs:421`). Nuxt `4.7.1` + Nitro `2.14.0` build y SSR verificados con tarballs (`PXButton`, `PXInput`, `PXTable`, CSS OK).
+- **SBOM y referencias (`CFG.021`, `CFG.003`, `CFG.025`):** `DEPENDENCY_LICENSES.json` (485 paquetes) y `sbom.cdx.json` (489 componentes) validados contra CycloneDX `1.6` JSON Schema (`valid: true`). PrimeVue `4.5.3` `CheckboxRowSelectionDoc.vue` verificado HTTP 200.
+- **CI (`CFG.019`):** `ci.yml` actualizado a `actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`, `ubuntu-latest` y paso `pnpm lint`.
+- **Pendientes externos:** registros oficiales de marca (OMPI/TMview/USPTO/Indecopi), propiedad de la org `@primaxui` en npm (los paquetes dan 404), revisión interactiva de Storybook + lector de pantalla, caso de foco de WebKit y `slm` local.
+
 ## CFG · Reintento de pendientes
 
 Chrome volvió a pasar las 26 comprobaciones y los cuatro controles de exportaciones. Edge no inició la sesión de Playwright. Se incorporó la selección de motor y un escaneo de las referencias Git locales. El ensayo con un token ficticio retirado confirmó la detección histórica. Siguen bloqueados DNS de npm y GitHub, la escritura Git y el daemon de memoria. [Pasos y comandos de cierre](../CFG_PASOS_PENDIENTES.md)

@@ -25,4 +25,8 @@ export default defineConfig(
     files: ['**/*.mjs', '**/*.config.ts', '**/tests/**/*.{ts,mjs}', '**/.storybook/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
+  {
+    files: ['apps/playground/tests/motion-profile.mjs', 'apps/playground/tests/playground.test.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
 )

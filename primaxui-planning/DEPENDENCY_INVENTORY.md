@@ -18,11 +18,15 @@ El paquete incluye [avisos de Tailwind CSS y Tailwind Variants](../packages/ui/T
 
 ## Auditoría local CFG.002
 
-El [inventario de declaraciones de licencia](DEPENDENCY_LICENSES.json) registra las 232 entradas de paquetes de la sección del workspace en el lockfile. Hay 162 manifiestos observados localmente y 70 entradas sin evidencia local, incluidas variantes de plataforma. Las declaraciones y nombres de archivo son evidencia inicial. La clasificación pendiente indica que falta verificar la función o distribución de la entrada.
+El [inventario de declaraciones de licencia](DEPENDENCY_LICENSES.json) se actualizó el 22 de diciembre de 2026 tras incorporar las herramientas de calidad y actualizar `vitest`, `jsdom` y `playwright-core`: registra **485** paquetes externos del workspace (**368** manifiestos observados localmente y **117** entradas no instaladas en Linux x64, incluidas variantes de plataforma). La distribución de licencias detectada es: `MIT` (304), `Apache-2.0` (18), `ISC` (15), `BSD-2-Clause` (10), `BlueOak-1.0.0` (8), `BSD-3-Clause` (7), `MPL-2.0` (3, **solo desarrollo/build**: `axe-core@4.14.1`, `lightningcss@1.33.0`, `lightningcss-linux-x64-gnu@1.33.0`), `0BSD` (1), `(MIT OR CC0-1.0)` (1), objeto legado `MIT` (`config-chain`, 1) y `UNKNOWN` (117 no instalados localmente).
 
-Se generaron los tres tarballs privados y se revisó su contenido. UI incluye THIRD_PARTY_NOTICES.md con los textos de Tailwind CSS 4.3.5 y Tailwind Variants 3.3.1, cotejados con los paquetes instalados. El manifiesto de UI y la configuración de Vite identifican Vue como dependencia aportada por el consumidor y externa al bundle. Los tres tarballs contienen el mismo LICENSE MIT, declaran MIT y conservan `private: true`. Se verificaron todos los archivos de exportación. La instalación congelada reconoció el lockfile y falló durante la consulta de metadatos por DNS del registro.
+Herramientas añadidas/actualizadas (versiones exactas): `vitest@4.1.12`, `@vitest/coverage-v8@4.1.12`, `jsdom@31.3.0`, `playwright-core@1.66.1`, `eslint@10.17.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.77.0`, `eslint-plugin-vue@10.14.0`, `globals@17.15.1`, `prettier@3.10.3`, `turbo@2.11.17`, `@changesets/cli@3.2.0`, `storybook@11.0.7`, `@storybook/vue3-vite@11.0.7` y `@storybook/addon-a11y@11.0.7`.
 
-### Tarballs verificados
+`pnpm audit --audit-level high` pasó con código 0: **0 críticas, 0 altas, 3 moderadas** (`minimatch`/`glob` vía `@vue/test-utils > js-beautify`).
+
+Se generaron los tres tarballs privados y se verificaron en la prueba SSR aislada con Nuxt `4.7.1`. UI incluye `THIRD_PARTY_NOTICES.md` y declara Vue como peerDependency externa al bundle. Los tres tarballs contienen `LICENSE` MIT y conservan `private: true`.
+
+### Tarballs verificados previamente (12 dic)
 
 - `primaxui-motion-0.0.0.tgz` · SHA-256 `a3b0ee1155db6d0f7b49ff4c003927abe3785389c7f617399a7273ca4b3e0d6b`
 - `primaxui-motion-presets-0.0.0.tgz` · SHA-256 `6451927f22820fa36ca98b36c07c977491dcf55d376e84d6d9d16b75aab873d7`
@@ -30,7 +34,7 @@ Se generaron los tres tarballs privados y se revisó su contenido. UI incluye TH
 
 ## Nombre y marca
 
-La consulta `npm view @primaxui/ui name` falló por DNS. La disponibilidad de npm sigue sin verificar. El alcance confirmado para la revisión de marca es mundial. Se documentó la búsqueda preliminar, los antecedentes de PRIMAX y los registros que quedan por consultar. [Búsqueda mundial de marca](TRADEMARK_SEARCH.md).
+Consultas directas al registro npm el 22 de diciembre de 2026: `@primaxui/ui`, `@primaxui/motion` y `@primaxui/motion-presets` devolvieron **HTTP 404** (no publicados). La verificación de propiedad/disponibilidad de la organización `@primaxui` requiere sesión en npmjs. El alcance confirmado para la revisión de marca es mundial. Se documentó la búsqueda preliminar, los antecedentes de PRIMAX y los registros oficiales que requieren verificación manual por antibot. [Búsqueda mundial de marca](TRADEMARK_SEARCH.md).
 
 ## Dependencias candidatas
 Obligatorias aprobadas a nivel de diseño: Vue, TypeScript, Tailwind CSS y Tailwind Variants; pnpm para desarrollo. Fijar versiones y verificar licencia en CFG.
