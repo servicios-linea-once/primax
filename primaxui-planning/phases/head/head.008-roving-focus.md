@@ -1,6 +1,6 @@
 # HEAD.008 — Roving focus
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.007
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.007
 
 ## Objetivo y alcance
 Definir, implementar y verificar Roving focus.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/focus-keyboard · commits 4f348b4, 8f4be7b, b46927a · archivos: packages/ui/src/focus/PXRovingFocus.ts, packages/ui/tests/focus-roving.test.ts, packages/ui/tests/focus-ssr.test.ts · pruebas: 6/6 focus-roving (incl. hidratación multi-ítem sin warnings) + Node SSR + suite 174/174 + E2E 90/90 + pkg:check 🟢 · revisión independiente (orderVersion DOM, Symbol key, emisión única, dir=rtl heredado, Alt+Arrow) resuelta en b46927a · slm no presente en Linux remoto · siguiente: HEAD.009 (cerrada en lote) → HEAD.010+.

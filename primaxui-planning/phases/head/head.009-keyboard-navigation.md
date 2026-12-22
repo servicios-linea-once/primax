@@ -1,6 +1,6 @@
 # HEAD.009 — Keyboard navigation
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.008
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.008
 
 ## Objetivo y alcance
 Definir, implementar y verificar Keyboard navigation.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/focus-keyboard · commits 3e2a3f8, 8f4be7b, b46927a · archivos: packages/ui/src/focus/keyboardNavigation.ts, packages/ui/tests/focus-keyboard.test.ts, packages/ui/tests/focus-ssr.test.ts · pruebas: 6/6 focus-keyboard + Node SSR + suite 174/174 + E2E 90/90 + pkg:check 🟢 · revisión independiente (módulo negativo y espacio intermedio en typeahead) resuelta en b46927a · slm no presente en Linux remoto · siguiente: HEAD.010+.

@@ -1,6 +1,6 @@
 # HEAD.005 — Focus management
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.004
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.004
 
 ## Objetivo y alcance
 Definir, implementar y verificar Focus management.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/focus-keyboard · commits 438152f, 8f4be7b, b46927a · archivos: packages/ui/src/focus/focusManagement.ts, packages/ui/src/components/dialog/PXDialog.vue, packages/ui/tests/focus-management.test.ts, packages/ui/tests/focus-ssr.test.ts · pruebas: 5/5 focus-management + Node SSR + suite 174/174 + E2E 90/90 (Chromium/Firefox/WebKit) + pkg:check 🟢 + check:bundle OK · revisión independiente resuelta en b46927a · slm no presente en Linux remoto · siguiente: HEAD.006 (cerrada en lote) → HEAD.010+.

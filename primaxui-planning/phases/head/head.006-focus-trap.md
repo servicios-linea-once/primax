@@ -1,6 +1,6 @@
 # HEAD.006 — Focus trap
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.005
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.005
 
 ## Objetivo y alcance
 Definir, implementar y verificar Focus trap.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/focus-keyboard · commits b08c393, 8f4be7b, b46927a · archivos: packages/ui/src/focus/PXFocusTrap.ts, packages/ui/tests/focus-trap.test.ts, packages/ui/tests/focus-ssr.test.ts · pruebas: 8/8 focus-trap + Node SSR + suite 174/174 + E2E 90/90 + pkg:check 🟢 · revisión independiente (anidamiento en plantilla, wasTop, Ctrl+Tab, container Shift+Tab, tabindex positivo, radios) resuelta en b46927a · slm no presente en Linux remoto · siguiente: HEAD.007 (cerrada en lote) → HEAD.010+.

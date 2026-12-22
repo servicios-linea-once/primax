@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 61 (21 CFG + 32 DS + 4 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 623. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/headless-base` (`27d0180`).
+Plan: 700 fases, 310 componentes. Completadas: 66 (21 CFG + 32 DS + 9 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 618. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/focus-keyboard` (`b46927a`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -69,11 +69,11 @@ Plan: 700 fases, 310 componentes. Completadas: 61 (21 CFG + 32 DS + 4 HEAD + 3 M
 | HEAD.002 | COMPLETADA | Antigravity | `1a53ded`+`27d0180` (`feat/headless-base`) · [PXSlot](phases/head/head.002-slot.md) · `deps: [HEAD.001]` cerrada. `headless-slot.test.ts` (11/11) + `headless-ssr.test.ts`. Fusión `class`/`style` (data-URI safe, camel/kebab), chaining `on*` (`/^on[^a-z]/`), `resolvePt`, `patchFlag`/`key` y hermanos. |
 | HEAD.003 | COMPLETADA | Antigravity | `9166512`+`27d0180` (`feat/headless-base`) · [PXPortal](phases/head/head.003-portal.md) · `deps: [HEAD.002]` cerrada. `headless-portal.test.ts` (7/7) + `headless-ssr.test.ts`. `Teleport` persistente (`defer: true`), preservación de estado, selector tardío/ausente/malformado. |
 | HEAD.004 | COMPLETADA | Antigravity | `c7540f4`+`27d0180` (`feat/headless-base`) · [PXPresence](phases/head/head.004-presence.md) · `deps: [HEAD.003]` cerrada. `headless-presence.test.ts` (8/8) + `headless-ssr.test.ts`. Reutiliza `createPresence`, `{ flush: 'sync' }` contra reapertura en el mismo tick, `forceMount: true→false` y `afterLeave` único. |
-| HEAD.005 | PENDIENTE | — | — |
-| HEAD.006 | PENDIENTE | — | — |
-| HEAD.007 | PENDIENTE | — | — |
-| HEAD.008 | PENDIENTE | — | — |
-| HEAD.009 | PENDIENTE | — | — |
+| HEAD.005 | COMPLETADA | Antigravity | `438152f`+`b46927a` (`feat/focus-keyboard`) · [Focus management](phases/head/head.005-focus-management.md) · `deps: [HEAD.004]` cerrada. `focus-management.test.ts` (5/5) + `PXDialog.vue` refactorizado (`90/90` E2E 3 motores). `FOCUSABLE_SELECTOR`, `<details>` cerrado, `<summary>`, `contenteditable`, `tabindex` y `restoreFocus`. |
+| HEAD.006 | COMPLETADA | Antigravity | `b08c393`+`b46927a` (`feat/focus-keyboard`) · [Focus trap](phases/head/head.006-focus-trap.md) · `deps: [HEAD.005]` cerrada. `focus-trap.test.ts` (8/8). Pila anidada top-down/bottom-up, `wasTop`, `Ctrl+Tab`, `container` `Shift+Tab`, `tabindex` positivo y radios con nombre. |
+| HEAD.007 | COMPLETADA | Antigravity | `f3eb3f4`+`b46927a` (`feat/focus-keyboard`) · [Focus scope](phases/head/head.007-focus-scope.md) · `deps: [HEAD.006]` cerrada. `focus-scope.test.ts` (7/7). Pausa/reanudación en plantilla anidada, `mountAutoFocus`/`unmountAutoFocus` cancelables, foco en contenedor vacío y `wasTop`. |
+| HEAD.008 | COMPLETADA | Antigravity | `4f348b4`+`b46927a` (`feat/focus-keyboard`) · [Roving focus](phases/head/head.008-roving-focus.md) · `deps: [HEAD.007]` cerrada. `focus-roving.test.ts` (6/6, incl. hidratación multi-ítem sin warnings). Clave `Symbol`, orden DOM reactivo, emisión única, `dir="rtl"` heredado y `Alt+Arrow`. |
+| HEAD.009 | COMPLETADA | Antigravity | `3e2a3f8`+`b46927a` (`feat/focus-keyboard`) · [Keyboard navigation](phases/head/head.009-keyboard-navigation.md) · `deps: [HEAD.008]` cerrada. `focus-keyboard.test.ts` (6/6) + `focus-ssr.test.ts`. RTL, `loop`, `PageUp`/`PageDown`, typeahead (módulo negativo, espacios intermedios, timeout y modificadores). |
 | HEAD.010 | PENDIENTE | — | — |
 | HEAD.011 | PENDIENTE | — | — |
 | HEAD.012 | PENDIENTE | — | — |
