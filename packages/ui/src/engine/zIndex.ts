@@ -77,7 +77,7 @@ export function createZIndexManager(
   function allocate(rawId: string, level: PXLayerLevel = 'base'): number {
     const id = rawId.trim()
     if (!id) return 0
-    const safeLevel = level in bases ? level : 'base'
+    const safeLevel = Object.hasOwn(bases, level) ? level : 'base'
     const existing = entries.get(id)
     if (existing && existing.level === safeLevel) return existing.value
     if (existing) entries.delete(id)
@@ -131,7 +131,7 @@ export function createZIndexManager(
     bringToFront,
     get: (id) => entries.get(id.trim())?.value,
     getLevel: (id) => entries.get(id.trim())?.level,
-    getBase: (level) => bases[level in bases ? level : 'base'],
+    getBase: (level) => bases[Object.hasOwn(bases, level) ? level : 'base'],
     list,
     findCollisions,
     reset: () => entries.clear(),

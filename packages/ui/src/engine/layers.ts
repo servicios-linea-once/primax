@@ -375,7 +375,7 @@ export function useLayer(
         modal: Boolean(toValue(options.modal)),
         element: target ? resolveDomElement(target) : null,
       }
-      if (!registered) {
+      if (!registered || !manager!.get(id)) {
         manager!.register(payload)
         registered = true
       } else {

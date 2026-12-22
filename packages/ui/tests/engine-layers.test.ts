@@ -53,13 +53,20 @@ describe('createLayerManager', () => {
       parentId: 'child',
     })
 
-    // Self-reference and 2-node cycle are ignored
+    // Self-reference, 3-node cycle, and cycle preserving non-null parentId
     expect(mgr.update('root', { parentId: 'root' })?.parentId).toBeNull()
     expect(mgr.update('root', { parentId: 'grand' })?.parentId).toBeNull()
+    expect(mgr.update('child', { parentId: 'grand' })?.parentId).toBe('root')
     expect(mgr.getDescendants('root').map((l) => l.id)).toEqual([
       'child',
       'grand',
     ])
+
+    // Forward-referenced cycle via register() is rejected
+    const fwd = createLayerManager()
+    fwd.register({ id: 'a', level: 'overlay', parentId: 'b' })
+    fwd.register({ id: 'b', level: 'modal', parentId: 'a' })
+    expect(fwd.get('b')?.parentId).toBeNull()
 
     // Unregistering child reparents grand to root (no dangling parentId)
     expect(mgr.unregister('child')).toBe(true)
@@ -135,6 +142,31 @@ describe('providePXLayerManager / useLayer', () => {
     wrapper.unmount()
     expect(custom.layers.value).toEqual([])
     expect(layer.record.value).toBeNull()
+  })
+
+  it('re-registers after external clear/unregister, tracks reactive parentId, and stops directly', async () => {
+    const custom = createLayerManager()
+    const parentId = ref<string | null>('p1')
+    const level = ref<'dropdown' | 'modal'>('dropdown')
+    const scope = effectScope()
+    const layer = scope.run(() =>
+      useLayer(null, { id: 'resilient', level, parentId, manager: custom }),
+    )!
+
+    expect(custom.get('resilient')?.parentId).toBe('p1')
+    parentId.value = 'p2'
+    await nextTick()
+    expect(custom.get('resilient')?.parentId).toBe('p2')
+
+    custom.clear()
+    expect(custom.get('resilient')).toBeUndefined()
+    level.value = 'modal'
+    await nextTick()
+    expect(custom.get('resilient')?.level).toBe('modal')
+
+    layer.stop()
+    expect(custom.layers.value).toEqual([])
+    scope.stop()
   })
 
   it('cleans up when effectScope stops', () => {

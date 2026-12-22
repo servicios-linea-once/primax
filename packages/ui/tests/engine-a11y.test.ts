@@ -97,6 +97,35 @@ describe('ariaHideOutside', () => {
     expect(other.hasAttribute('inert')).toBe(true)
     onlyInert()
   })
+
+  it('preserves nested live regions inside non-target containers and treats root target as no-op', () => {
+    const app = document.createElement('div')
+    const main = document.createElement('main')
+    const nestedLive = document.createElement('div')
+    nestedLive.setAttribute('aria-live', 'polite')
+    const nestedPxWrap = document.createElement('div')
+    const nestedPxLive = document.createElement('div')
+    nestedPxLive.setAttribute('data-px-live-region', '')
+    nestedPxWrap.append(nestedPxLive)
+    app.append(main, nestedLive, nestedPxWrap)
+
+    const modal = document.createElement('div')
+    document.body.append(app, modal)
+
+    const restore = ariaHideOutside([modal])
+    expect(app.hasAttribute('aria-hidden')).toBe(false)
+    expect(app.hasAttribute('inert')).toBe(false)
+    expect(main.getAttribute('aria-hidden')).toBe('true')
+    expect(nestedLive.hasAttribute('aria-hidden')).toBe(false)
+    expect(nestedPxWrap.hasAttribute('aria-hidden')).toBe(false)
+    expect(nestedPxLive.hasAttribute('aria-hidden')).toBe(false)
+    restore()
+
+    const rootRestore = ariaHideOutside([document.body])
+    expect(app.hasAttribute('aria-hidden')).toBe(false)
+    expect(modal.hasAttribute('aria-hidden')).toBe(false)
+    rootRestore()
+  })
 })
 
 describe('resolveAccessibleName and checkA11yBasics', () => {
@@ -157,6 +186,24 @@ describe('resolveAccessibleName and checkA11yBasics', () => {
     expect(codes).toContain('input-label')
     expect(codes).toContain('img-alt')
     expect(issues).toHaveLength(4)
+  })
+
+  it('scopes lookups to detached subtrees and ignores option text inside wrapping labels', () => {
+    const detached = document.createElement('div')
+    detached.innerHTML = `
+      <label for="d-inp">Nombre</label>
+      <input id="d-inp" />
+      <label id="unlabeled-wrap"><select id="sel"><option>Perú</option><option>Chile</option></select></label>
+      <label id="labeled-wrap">País <select id="sel-ok"><option>Perú</option></select></label>
+    `
+    expect(resolveAccessibleName(detached.querySelector('#sel')!)).toBe('')
+    expect(resolveAccessibleName(detached.querySelector('#sel-ok')!)).toBe(
+      'País',
+    )
+    const issues = checkA11yBasics(detached)
+    expect(issues).toHaveLength(1)
+    expect(issues[0]?.code).toBe('input-label')
+    expect(issues[0]?.element.id).toBe('sel')
   })
 })
 

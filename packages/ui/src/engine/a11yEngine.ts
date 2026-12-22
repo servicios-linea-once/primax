@@ -142,14 +142,23 @@ export function ariaHideOutside(
 
   const targetSet = new Set<Element>()
   const ancestors = new Set<Element>()
-  for (const t of targets) {
-    if (!t || t === root) continue
-    targetSet.add(t)
-    let cursor = t.parentElement
+  const addAncestors = (el: Element) => {
+    let cursor = el.parentElement
     while (cursor && cursor !== root) {
       ancestors.add(cursor)
       cursor = cursor.parentElement
     }
+  }
+  for (const t of targets) {
+    if (!t) continue
+    if (t === root) return () => {}
+    targetSet.add(t)
+    addAncestors(t)
+  }
+  for (const live of root.querySelectorAll(
+    '[aria-live], [data-px-live-region]',
+  )) {
+    addAncestors(live)
   }
 
   const affected: Array<{
@@ -184,25 +193,43 @@ export function ariaHideOutside(
   }
 }
 
+function escapeId(id: string): string {
+  return typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
+    ? CSS.escape(id)
+    : id.replace(/([^\w-])/g, '\\$1')
+}
+
 function getElementByIdInRoot(
-  root: Document | Element,
+  root: Document | Element | ShadowRoot,
   id: string,
 ): Element | null {
   if ('getElementById' in root && typeof root.getElementById === 'function') {
     return root.getElementById(id)
   }
-  const escaped =
-    typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
-      ? CSS.escape(id)
-      : id.replace(/([^\w-])/g, '\\$1')
-  return root.querySelector(`#${escaped}`)
+  return root.querySelector(`#${escapeId(id)}`)
+}
+
+function readLabelText(label: Element): string {
+  const clone = label.cloneNode(true) as Element
+  for (const ctrl of clone.querySelectorAll('input, select, textarea')) {
+    ctrl.remove()
+  }
+  return (clone.textContent ?? '').replace(/\s+/g, ' ').trim()
 }
 
 export function resolveAccessibleName(
   el: Element,
-  root?: Document | Element,
+  root?: Document | Element | ShadowRoot,
 ): string {
-  const scope = root ?? el.ownerDocument ?? null
+  const nodeRoot = el.getRootNode()
+  const scope =
+    root ??
+    (nodeRoot instanceof Element ||
+    (typeof Document !== 'undefined' && nodeRoot instanceof Document) ||
+    (typeof ShadowRoot !== 'undefined' && nodeRoot instanceof ShadowRoot)
+      ? nodeRoot
+      : el.ownerDocument) ??
+    null
 
   const labelledBy = el.getAttribute('aria-labelledby')
   if (labelledBy && scope) {
@@ -223,17 +250,13 @@ export function resolveAccessibleName(
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') {
     const id = el.getAttribute('id')
     if (id && scope) {
-      const escaped =
-        typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
-          ? CSS.escape(id)
-          : id.replace(/([^\w-])/g, '\\$1')
-      const lbl = scope.querySelector(`label[for="${escaped}"]`)
-      const txt = lbl?.textContent?.trim()
+      const lbl = scope.querySelector(`label[for="${escapeId(id)}"]`)
+      const txt = lbl ? readLabelText(lbl) : ''
       if (txt) return txt
     }
     const parentLabel = el.closest('label')
     if (parentLabel) {
-      const txt = parentLabel.textContent?.trim()
+      const txt = readLabelText(parentLabel)
       if (txt) return txt
     }
   }
@@ -243,7 +266,10 @@ export function resolveAccessibleName(
     if (alt) return alt
   }
 
-  const text = el.textContent?.trim()
+  const text =
+    tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA'
+      ? ''
+      : (el.textContent?.trim() ?? '')
   if (text) return text
 
   return el.getAttribute('title')?.trim() ?? ''
@@ -260,7 +286,9 @@ export function checkA11yBasics(root?: Element | null): PXA11yIssue[] {
 
   const issues: PXA11yIssue[] = []
   const seenIds = new Set<string>()
-  const docRoot = container.ownerDocument ?? document
+  const docRoot = container.isConnected
+    ? (container.getRootNode() as Document | Element | ShadowRoot)
+    : container
 
   for (const el of container.querySelectorAll('[id]')) {
     const id = el.getAttribute('id')?.trim()

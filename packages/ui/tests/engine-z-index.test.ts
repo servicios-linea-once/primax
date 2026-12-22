@@ -85,5 +85,8 @@ describe('createZIndexManager', () => {
     expect(mgr.allocate('m2', 'modal')).toBe(501) // step fallback 1
     expect(mgr.allocate('p1', 'popover')).toBe(500)
     expect(mgr.findCollisions()).toEqual([{ value: 500, ids: ['m1', 'p1'] }])
+    expect(mgr.getBase('toString' as PXLayerLevel)).toBe(0)
+    expect(mgr.allocate('proto', 'constructor' as PXLayerLevel)).toBe(0)
+    expect(mgr.getLevel('proto')).toBe('base')
   })
 })
