@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 86 (21 CFG + 32 DS + 29 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 598. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/events` (`5b3456b`).
+Plan: 700 fases, 310 componentes. Completadas: 90 (21 CFG + 32 DS + 33 HEAD + 3 MOT + 1 PRE). En curso: 16 (4 CFG con bloqueos externos/manuales, 5 piloto UI/headless, 7 piloto Primax Motion). Pendientes: 594. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último bloque cerrado en rama `feat/interactions` (`47ce33d`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -94,10 +94,10 @@ Plan: 700 fases, 310 componentes. Completadas: 86 (21 CFG + 32 DS + 29 HEAD + 3 
 | HEAD.027 | COMPLETADA | Antigravity | `417cdca`+`5b3456b` (`feat/events`) · [Intersection observer](phases/head/head.027-intersection-observer.md) · `deps: [HEAD.026]` cerrada. `events-intersection-observer.test.ts` (6/6) + `events-ssr.test.ts`. `DOMException` `SyntaxError`, `Set` multi-target parcial, `once` por target y `onCleanup` antes de `observe()`. |
 | HEAD.028 | COMPLETADA | Antigravity | `e37a7c3`+`5b3456b` (`feat/events`) · [Mutation observer](phases/head/head.028-mutation-observer.md) · `deps: [HEAD.027]` cerrada. `events-mutation-observer.test.ts` (4/4) + `events-ssr.test.ts`. Normalización de opciones, `takeRecords()` y `onCleanup` antes de `observe()`. |
 | HEAD.029 | COMPLETADA | Antigravity | `2ece6ae`+`5b3456b` (`feat/events`) · [Drag and drop](phases/head/head.029-drag-and-drop.md) · `deps: [HEAD.028]` cerrada. `events-drag-and-drop.test.ts` (11/11) + `events-ssr.test.ts`. Pointer Events + teclado, `resetState` previo a callbacks, guard SSR `useDropZone`, disable dinámico y `Escape` global. |
-| HEAD.030 | PENDIENTE | — | — |
-| HEAD.031 | PENDIENTE | — | — |
-| HEAD.032 | PENDIENTE | — | — |
-| HEAD.033 | PENDIENTE | — | — |
+| HEAD.030 | COMPLETADA | Antigravity | `3c97d29`+`47ce33d` (`feat/interactions`) · [Virtualization](phases/head/head.030-virtualization.md) · `deps: [HEAD.029]` cerrada. `interactions-virtualization.test.ts` (6/6) + `interactions-ssr.test.ts` (2/2). `computeVirtualRange`, `useVirtualList` 1D (vertical/horizontal, `overscan`, `measureElement` validado, `onScroll` al montar/cambiar `containerRef` y `align: 'auto'` para ítems > viewport). |
+| HEAD.031 | COMPLETADA | Antigravity | `26eae12`+`47ce33d` (`feat/interactions`) · [Gestures](phases/head/head.031-gestures.md) · `deps: [HEAD.030]` cerrada. `interactions-gestures.test.ts` (6/6) + `interactions-ssr.test.ts`. `useGestures` (`tap`, `double-tap`, `long-press`, `pan`, `swipe`, `pinch`), `endPan` desde `startPinch`, guard `gen`, limpieza y `watch(disabled)`. |
+| HEAD.032 | COMPLETADA | Antigravity | `1a48103`+`47ce33d` (`feat/interactions`) · [Touch](phases/head/head.032-touch.md) · `deps: [HEAD.031]` cerrada. `interactions-touch.test.ts` (4/4) + `interactions-ssr.test.ts`. `computeTouchMetrics`, `useTouch` (`baseIds` ante cambio de par/orden, `resetAndCancel` en `onCleanup` y guard `isDisabled` en `onTouchEnd`). |
+| HEAD.033 | COMPLETADA | Antigravity | `bf85763`+`47ce33d` (`feat/interactions`) · [Pointer](phases/head/head.033-pointer.md) · `deps: [HEAD.032]` cerrada. `interactions-pointer.test.ts` (7/7) + `interactions-ssr.test.ts`. `normalizePointerType`, `usePointer` (`cancelAll` en `onCleanup`, guard `isDisabled`, liberación de captura previa y `buildNextSample`). |
 | HEAD.034 | EN_CURSO | Codex | [Piloto Vue](MOTION_VUE_QA.md) · Verificación local, sin commit. |
 | HEAD.035 | PENDIENTE | — | — |
 | HEAD.036 | PENDIENTE | — | — |

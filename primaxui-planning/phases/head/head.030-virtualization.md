@@ -1,6 +1,6 @@
 # HEAD.030 — Virtualization
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: HEAD.029
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: HEAD.029
 
 ## Objetivo y alcance
 Definir, implementar y verificar Virtualization.
@@ -25,4 +25,4 @@ Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación
 - [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+2026-12-22 · Antigravity · rama feat/interactions · commits 3c97d29, 86c17ee, 47ce33d · archivos: packages/ui/src/interactions/virtualization.ts, packages/ui/tests/interactions-virtualization.test.ts, packages/ui/tests/interactions-ssr.test.ts · pruebas: 6/6 interactions-virtualization + 2/2 Node SSR + suite 332/332 + pkg:check 🟢 (14 entrypoints) + check:bundle UI interactions 16 098/16 384 B (gzip 5 007/5 120 B) + E2E Chromium 30/30, Firefox 26/26, WebKit 26/26 (tarball OK en 86c17ee) · revisión automatizada resuelta en 47ce33d (onScroll al montar/cambiar containerRef, validación entera/rango en measureElement y align 'auto' para ítems > viewport) · slm no presente en Linux remoto · siguiente: HEAD.031 (en el mismo bloque; HEAD.034 EN_CURSO, luego HEAD.035+).
