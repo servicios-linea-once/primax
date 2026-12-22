@@ -9,8 +9,7 @@ function pointerEv(
   clientY: number,
   pointerId = 1,
 ): Event {
-  const Ctor =
-    typeof PointerEvent !== 'undefined' ? PointerEvent : MouseEvent
+  const Ctor = typeof PointerEvent !== 'undefined' ? PointerEvent : MouseEvent
   const ev = new Ctor(type, {
     bubbles: true,
     cancelable: true,

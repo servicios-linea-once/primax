@@ -1,5 +1,9 @@
 import { ref, type MaybeRefOrGetter, type Ref } from 'vue'
-import { isFiniteNumber, registerCleanup, type PXInteractionTarget } from './dom'
+import {
+  isFiniteNumber,
+  registerCleanup,
+  type PXInteractionTarget,
+} from './dom'
 import { usePointer, type PXPointerSample } from './pointer'
 import { useTouch, type PXPinchState } from './touch'
 

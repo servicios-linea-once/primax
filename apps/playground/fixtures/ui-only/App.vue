@@ -20,6 +20,7 @@ import {
   useDropZone,
   useResizeObserver,
 } from '@primaxui/ui/events'
+import { useGestures, useVirtualList } from '@primaxui/ui/interactions'
 
 const name = ref('')
 const open = ref(false)
@@ -33,6 +34,12 @@ const { dragProps } = useDraggable(dragRef, {
 })
 const { dropZoneProps } = useDropZone(dropRef, { id: 'ui-only-drop' })
 void useResizeObserver(dropRef, () => {})
+void useGestures(dragRef, {})
+const virtualList = useVirtualList(rows, {
+  estimateSize: 36,
+  initialViewportSize: 72,
+})
+void virtualList
 void dragProps
 void dropZoneProps
 void useSelection({ mode: () => 'single' })

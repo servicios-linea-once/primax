@@ -7,10 +7,7 @@ import {
 } from 'vue'
 
 export type PXInteractionTarget =
-  | Element
-  | ComponentPublicInstance
-  | null
-  | undefined
+  Element | ComponentPublicInstance | null | undefined
 
 export function resolveDomElement(
   source: MaybeRefOrGetter<PXInteractionTarget>,

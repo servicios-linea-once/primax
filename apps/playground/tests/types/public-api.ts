@@ -25,6 +25,11 @@ import {
   type PXDragAxis,
   type PXEventBus,
 } from '@primaxui/ui/events'
+import {
+  normalizePointerType,
+  type PXPointerKind,
+  type PXSwipeDirection,
+} from '@primaxui/ui/interactions'
 import type {
   PXPortalProps,
   PXPresenceProps,
@@ -117,5 +122,15 @@ const bus: PXEventBus<{ ready: boolean }> = createEventBus<{ ready: boolean }>()
 bus.emit('ready', true)
 // @ts-expect-error PXEventBus enforces payload type for declared events.
 bus.emit('ready', 'yes')
+const pointerKind: PXPointerKind = normalizePointerType('pen')
+void pointerKind
+// @ts-expect-error PXPointerKind uses declared literal union.
+const invalidPointerKind: PXPointerKind = 'stylus'
+void invalidPointerKind
+const swipeDir: PXSwipeDirection = 'left'
+void swipeDir
+// @ts-expect-error PXSwipeDirection uses declared literal union.
+const invalidSwipeDir: PXSwipeDirection = 'diagonal'
+void invalidSwipeDir
 // @ts-expect-error Motion profile names use the declared literal union.
 profile('unknown')

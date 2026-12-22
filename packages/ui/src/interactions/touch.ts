@@ -133,7 +133,10 @@ export function useTouch(
     baseAngle = null
     pinch.value = null
     isTouching.value = false
-    options.onCancel?.(snapshot, event ?? (new Event('touchcancel') as TouchEvent))
+    options.onCancel?.(
+      snapshot,
+      event ?? (new Event('touchcancel') as TouchEvent),
+    )
   }
 
   function onTouchStart(ev: Event) {

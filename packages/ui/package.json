@@ -40,6 +40,10 @@
       "types": "./dist/events/index.d.ts",
       "import": "./dist/events.js"
     },
+    "./interactions": {
+      "types": "./dist/interactions/index.d.ts",
+      "import": "./dist/interactions.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

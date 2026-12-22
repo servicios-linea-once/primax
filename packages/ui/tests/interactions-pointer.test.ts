@@ -17,8 +17,7 @@ function makePointerEvent(
     isPrimary?: boolean
   } = {},
 ): Event {
-  const Ctor =
-    typeof PointerEvent !== 'undefined' ? PointerEvent : MouseEvent
+  const Ctor = typeof PointerEvent !== 'undefined' ? PointerEvent : MouseEvent
   const ev = new Ctor(type, {
     bubbles: true,
     cancelable: true,
@@ -72,9 +71,7 @@ describe('usePointer', () => {
     const onUp = vi.fn()
     const scope = effectScope()
 
-    const ptr = scope.run(() =>
-      usePointer(el, { onDown, onMove, onUp }),
-    )!
+    const ptr = scope.run(() => usePointer(el, { onDown, onMove, onUp }))!
     await nextTick()
 
     // Non-primary ignored by default
@@ -138,9 +135,7 @@ describe('usePointer', () => {
   it('uses sentinel -1 for missing pointerId without colliding with pointerId 1', async () => {
     const el = document.createElement('div')
     const scope = effectScope()
-    const ptr = scope.run(() =>
-      usePointer(el, { primaryOnly: false }),
-    )!
+    const ptr = scope.run(() => usePointer(el, { primaryOnly: false }))!
     await nextTick()
 
     el.dispatchEvent(
@@ -170,9 +165,7 @@ describe('usePointer', () => {
     const onDown = vi.fn()
     const onUp = vi.fn()
     const scope = effectScope()
-    scope.run(() =>
-      usePointer(el, { capture: true, onDown, onUp }),
-    )
+    scope.run(() => usePointer(el, { capture: true, onDown, onUp }))
     await nextTick()
 
     el.dispatchEvent(makePointerEvent('pointerdown', { pointerId: 7 }))
@@ -189,9 +182,7 @@ describe('usePointer', () => {
     const disabled = ref(false)
     const onCancel = vi.fn()
     const scope = effectScope()
-    const ptr = scope.run(() =>
-      usePointer(el, { disabled, onCancel }),
-    )!
+    const ptr = scope.run(() => usePointer(el, { disabled, onCancel }))!
     await nextTick()
 
     // pointercancel

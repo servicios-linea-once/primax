@@ -259,7 +259,10 @@ export function useVirtualList<T>(
   function scrollToIndex(index: number, align: PXVirtualAlign = 'auto') {
     const list = toValue(items)
     if (list.length === 0 || !isFiniteNumber(index)) return
-    const clampedIndex = Math.min(list.length - 1, Math.max(0, Math.floor(index)))
+    const clampedIndex = Math.min(
+      list.length - 1,
+      Math.max(0, Math.floor(index)),
+    )
     let start = 0
     for (let i = 0; i < clampedIndex; i++) {
       start += itemSizeAt(i, options.estimateSize, measuredSizes.value)

@@ -33,20 +33,22 @@ describe('useTouch', () => {
     const onEnd = vi.fn()
     const scope = effectScope()
 
-    const touch = scope.run(() =>
-      useTouch(el, { onStart, onMove, onEnd }),
-    )!
+    const touch = scope.run(() => useTouch(el, { onStart, onMove, onEnd }))!
     await nextTick()
 
     el.dispatchEvent(
-      makeTouchEvent('touchstart', [{ identifier: 1, clientX: 10, clientY: 20 }]),
+      makeTouchEvent('touchstart', [
+        { identifier: 1, clientX: 10, clientY: 20 },
+      ]),
     )
     expect(touch.isTouching.value).toBe(true)
     expect(touch.pinch.value).toBeNull()
     expect(onStart).toHaveBeenCalledTimes(1)
 
     el.dispatchEvent(
-      makeTouchEvent('touchmove', [{ identifier: 1, clientX: 15, clientY: 25 }]),
+      makeTouchEvent('touchmove', [
+        { identifier: 1, clientX: 15, clientY: 25 },
+      ]),
     )
     expect(touch.pinch.value).toBeNull()
     expect(onMove).toHaveBeenLastCalledWith(
