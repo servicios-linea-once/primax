@@ -2,7 +2,7 @@
 
 ## 23 de diciembre · ICON.026 en `feat/icons-lazy`
 
-**Implementada y en curso.** El usuario autorizó avanzar sobre `047217c` con ICON.025 aún abierta. La rama local incluye la [especificación](../../docs/superpowers/specs/2026-12-23-primaxui-icons-lazy-design.md) de `5c2c39f`, el [plan](../../docs/superpowers/plans/2026-12-23-primaxui-icons-lazy.md) de `29f2fad` y la reserva `da5ed4f`. De las 700 fases, 133 figuran como `COMPLETADA`, 22 como `EN_CURSO` y 545 como `PENDIENTE`.
+**Implementada y en curso.** El usuario autorizó avanzar sobre `047217c` antes del cierre de ICON.025. La rama local incluye la [especificación](../../docs/superpowers/specs/2026-12-23-primaxui-icons-lazy-design.md) de `5c2c39f`, el [plan](../../docs/superpowers/plans/2026-12-23-primaxui-icons-lazy.md) de `29f2fad` y la reserva `da5ed4f`. De las 700 fases, 138 figuran como `COMPLETADA`, 17 como `EN_CURSO` y 545 como `PENDIENTE`.
 
 ### Implementación y pruebas
 
@@ -20,11 +20,11 @@
 
 ### Para retomar
 
-Las descargas de Firefox y WebKit devolvieron HTTP 403. Los dos comandos de prueba se detuvieron antes de abrir el navegador por falta de ejecutables. Repetir los comandos del relevo anterior sobre el código de cada entrega con Firefox 1589 y WebKit 2413 disponibles. Cerrar primero ICON.021–025 y después ICON.026 con sus evidencias. Si se conservan las demás filas de esta rama, el cierre de las seis fases dejará 139 completadas, 16 en curso y 545 pendientes. Confirmar la integración antes de publicar la rama y mantener ICON.027 pendiente.
+Registrar el cierre de ICON.026 con la evidencia del PR #2. Las cinco fases anteriores ya están cerradas.
 
-## 23 de diciembre · `ICON.021`–`ICON.025` implementadas, pendientes de Firefox y WebKit
+## 23 de diciembre · Cierre de ICON.021–ICON.025
 
-**Estado de las 700 fases** — 133 `COMPLETADA`, 21 `EN_CURSO`, 546 `PENDIENTE`. Las cinco fases permanecen en curso. El último cierre es `ICON.020`. El merge `5873c65` integró `feat/icons-tooling` (`0a2ce05`) en `main` sobre `8f84def`. Sin publicación en npm.
+El merge `5873c65` integró los proveedores, las colecciones y la configuración en `main`. El [trabajo de Linux](https://github.com/servicios-linea-once/primax/actions/runs/51342765771/job/158617988989) del PR #2 completó las pruebas pendientes de Firefox y WebKit sobre `9322c15`, que incluye esas cinco fases y la carga diferida. El código de las cinco fases pasó también las pruebas de regresión de iconos. Las descargas locales seguían bloqueadas por HTTP 403.
 
 ### Cambios y revisión
 
@@ -34,7 +34,7 @@ Las descargas de Firefox y WebKit devolvieron HTTP 403. Los dos comandos de prue
 - `5224e56` exporta las funciones y tipos desde `@primaxui/ui/icons`, ajusta el presupuesto y actualiza los consumidores de prueba. Se conserva la comprobación de que el código distribuido de iconos carece de CSS y de la API de inserción de HTML.
 - La revisión automatizada independiente de solo lectura sobre `8f84def..5224e56` encontró 0 hallazgos críticos y 3 importantes. `9fc52e9` corrige los tres con pruebas de regresión. Se cancelan los cuerpos descartados o detenidos por tiempo, se rechazan escapes CSS en SVG y se validan las definiciones antes de elegir un fallback. También se normalizan los identificadores, se admite `@` dentro de la ruta y se rechazan cuerpos SVG vacíos.
 
-Tras el merge `5873c65` se repitieron `pnpm test` (484/484), `pnpm test:e2e` (30/30 con Chromium local) y `pnpm check:bundle` (dentro del presupuesto). Los dos motores pendientes siguen sin poder descargarse por HTTP 403.
+Tras el merge `5873c65` se repitieron `pnpm test` (484/484), `pnpm test:e2e` (30/30 con Chromium local) y `pnpm check:bundle` (dentro del presupuesto).
 
 ### Evidencia de `9fc52e9`
 
@@ -44,19 +44,6 @@ Tras el merge `5873c65` se repitieron `pnpm test` (484/484), `pnpm test:e2e` (30
 - `UI icons` ocupa 54 998 de 57 344 B sin comprimir y 14 417 de 16 384 B con gzip.
 - `pnpm test:e2e` pasó 30/30 (4 de exportaciones y 26 del playground) con Chromium 156.0.8078.79 de Debian. Se seleccionó el navegador local para esta ejecución porque la descarga de la revisión de Playwright estaba bloqueada.
 - Prueba de instalación offline de tarballs según `.github/workflows/ci.yml` satisfactoria. `consumer` pasó 4/4 de exportaciones, tipos y build. `ui-only` pasó tipos y build.
-
-### Para completar el cierre
-
-Los dos comandos de navegador fallaron al iniciar porque faltan Firefox 1589 y WebKit 2413. Las descargas oficiales devolvieron HTTP 403 para `cdn.playwright.dev` y `playwright.download.prss.microsoft.com`. También se bloqueó la descarga de capas de la imagen oficial de Microsoft. En un entorno con los navegadores instalados o con acceso a sus distribuciones, ejecutar sobre el mismo código:
-
-```sh
-pnpm --filter @primaxui/playground exec playwright-core install firefox webkit
-pnpm build
-PX_BROWSER_ENGINE=firefox pnpm --filter @primaxui/playground exec node --test tests/playground.test.mjs
-PX_BROWSER_ENGINE=webkit pnpm --filter @primaxui/playground exec node --test tests/playground.test.mjs
-```
-
-Tras verificar ambos motores, actualizar las cinco fichas y el progreso a 138 completadas, 16 en curso y 546 pendientes. Registrar el cierre con `docs(icons): cerrar formalmente ICON.021-ICON.025`. Antes de iniciar `ICON.026` (lazy loading), aclarar las decisiones necesarias con el usuario y preparar el plan con Superpowers.
 
 ## 22 de diciembre · `ICON.016`–`ICON.020` (`@primaxui/ui/icons` proveedores npm, Iconify opcional, sprite, CSS e icon fonts) en `feat/icons-advanced`
 
