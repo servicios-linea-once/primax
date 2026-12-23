@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 133. En curso: 21. Pendientes: 546. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.020` en `feat/icons-advanced` (`26587ba`). `ICON.021`–`ICON.025` implementadas en `feat/icons-tooling` con [verificación pendiente en Firefox y WebKit](context/HANDOFF.md).
+Plan: 700 fases, 310 componentes. Completadas: 133. En curso: 21. Pendientes: 546. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.020` en `feat/icons-advanced` (`26587ba`). `ICON.021`–`ICON.025` integradas en `main` (`5873c65`) con [verificación pendiente en Firefox y WebKit](context/HANDOFF.md).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 

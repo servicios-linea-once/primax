@@ -2,7 +2,7 @@
 
 ## 23 de diciembre · `ICON.021`–`ICON.025` implementadas, pendientes de Firefox y WebKit
 
-**Estado de las 700 fases** — 133 `COMPLETADA`, 21 `EN_CURSO`, 546 `PENDIENTE`. Las cinco fases permanecen en curso. El último cierre es `ICON.020`. Rama local `feat/icons-tooling`, base `8f84def`. Sin integración en `main` ni publicación en npm.
+**Estado de las 700 fases** — 133 `COMPLETADA`, 21 `EN_CURSO`, 546 `PENDIENTE`. Las cinco fases permanecen en curso. El último cierre es `ICON.020`. El merge `5873c65` integró `feat/icons-tooling` (`0a2ce05`) en `main` sobre `8f84def`. Sin publicación en npm.
 
 ### Cambios y revisión
 
@@ -11,6 +11,8 @@
 - `e662ed6` incorpora colecciones, selección predeterminada y configuración global e individual. En empates de prioridad se consulta primero el registro más reciente.
 - `5224e56` exporta las funciones y tipos desde `@primaxui/ui/icons`, ajusta el presupuesto y actualiza los consumidores de prueba. Se conserva la comprobación de que el código distribuido de iconos carece de CSS y de la API de inserción de HTML.
 - La revisión automatizada independiente de solo lectura sobre `8f84def..5224e56` encontró 0 hallazgos críticos y 3 importantes. `9fc52e9` corrige los tres con pruebas de regresión. Se cancelan los cuerpos descartados o detenidos por tiempo, se rechazan escapes CSS en SVG y se validan las definiciones antes de elegir un fallback. También se normalizan los identificadores, se admite `@` dentro de la ruta y se rechazan cuerpos SVG vacíos.
+
+Tras el merge `5873c65` se repitieron `pnpm test` (484/484), `pnpm test:e2e` (30/30 con Chromium local) y `pnpm check:bundle` (dentro del presupuesto). Los dos motores pendientes siguen sin poder descargarse por HTTP 403.
 
 ### Evidencia de `9fc52e9`
 
@@ -32,7 +34,7 @@ PX_BROWSER_ENGINE=firefox pnpm --filter @primaxui/playground exec node --test te
 PX_BROWSER_ENGINE=webkit pnpm --filter @primaxui/playground exec node --test tests/playground.test.mjs
 ```
 
-Tras verificar ambos motores, actualizar las cinco fichas y el progreso a 138 completadas, 16 en curso y 546 pendientes. Registrar el cierre con `docs(icons): cerrar formalmente ICON.021-ICON.025` y consultar cómo integrar la rama. Antes de iniciar `ICON.026` (lazy loading), aclarar las decisiones necesarias con el usuario y preparar el plan con Superpowers.
+Tras verificar ambos motores, actualizar las cinco fichas y el progreso a 138 completadas, 16 en curso y 546 pendientes. Registrar el cierre con `docs(icons): cerrar formalmente ICON.021-ICON.025`. Antes de iniciar `ICON.026` (lazy loading), aclarar las decisiones necesarias con el usuario y preparar el plan con Superpowers.
 
 ## 22 de diciembre · `ICON.016`–`ICON.020` (`@primaxui/ui/icons` proveedores npm, Iconify opcional, sprite, CSS e icon fonts) en `feat/icons-advanced`
 
