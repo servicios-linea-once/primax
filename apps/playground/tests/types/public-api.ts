@@ -78,10 +78,16 @@ import {
   createIconContext,
   createIconLoader,
   createIconRegistry,
+  createIconTheme,
+  createLocalSvgProvider,
+  createVueIconProvider,
   parseIconName,
   registerFallbackIcons,
   registerSemanticAliases,
+  resolveIconA11y,
+  sanitizeSvg,
   type PXIconFormat,
+  type PXIconTheme,
 } from '@primaxui/ui/icons'
 import type { PXButtonProps } from '@primaxui/ui'
 import type { MotionSpec } from '@primaxui/motion'
@@ -273,6 +279,18 @@ const iconCache = createIconCache({ maxEntries: 32 })
 const iconLoader = createIconLoader(iconCtx, { cache: iconCache })
 registerFallbackIcons(iconCtx.registry)
 registerSemanticAliases(iconCtx.registry)
+const iconTheme: Readonly<PXIconTheme> = createIconTheme({ size: 'lg' })
+const iconA11y = resolveIconA11y({ label: 'Guardar' })
+const iconClean = sanitizeSvg('<path d="M1 1"/>')
+const iconLocalSvg = createLocalSvgProvider({
+  collection: 'demo',
+  icons: { dot: iconClean },
+})
+const iconVue = createVueIconProvider({ collection: 'vue-demo', icons: {} })
+void iconTheme
+void iconA11y
+void iconLocalSvg
+void iconVue
 void iconLoader
 void iconRef
 void iconFmt

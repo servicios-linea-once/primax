@@ -76,3 +76,44 @@ export {
   parseSvgNodes,
   type PXSvgNodeDescriptor,
 } from './renderer'
+
+export {
+  DEFAULT_ICON_VIEW_BOX,
+  decodeHtmlEntities,
+  sanitizeViewBox,
+  isSafeSpriteHref,
+  sanitizeSvg,
+  extractSvgBodyAndViewBox,
+  type PXExtractSvgOptions,
+} from './sanitizeSvg'
+
+export {
+  DEFAULT_ICON_THEME,
+  createIconTheme,
+  mergeIconThemes,
+  resolveIconThemeVars,
+  resolveIconThemeStyle,
+  type PXIconTheme,
+} from './theme'
+
+export {
+  createIconTitleId,
+  resolveIconA11y,
+  type PXIconA11yOptions,
+  type PXIconA11yAttrs,
+  type PXIconA11yResolution,
+} from './a11y'
+
+export {
+  createLocalSvgProvider,
+  type PXLocalSvgSource,
+  type PXLocalSvgProviderOptions,
+} from './localSvgProvider'
+
+export {
+  isVueComponentObject,
+  createVueIconProvider,
+  type PXVueIconComponent,
+  type PXVueIconSource,
+  type PXVueIconProviderOptions,
+} from './vueProvider'

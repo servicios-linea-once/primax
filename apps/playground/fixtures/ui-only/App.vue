@@ -29,7 +29,10 @@ import {
   PXIcon,
   PXIconProvider,
   createIconContext,
+  createIconTheme,
+  createLocalSvgProvider,
   registerFallbackIcons,
+  sanitizeSvg,
 } from '@primaxui/ui/icons'
 
 const name = ref('')
@@ -59,6 +62,11 @@ void createKeyboardEngine()
 void sanitizeUrl('https://example.com')
 const uiIconCtx = createIconContext()
 registerFallbackIcons(uiIconCtx.registry)
+void createIconTheme({ size: 'md' })
+void createLocalSvgProvider({
+  collection: 'ui-demo',
+  icons: { dot: sanitizeSvg('<circle cx="12" cy="12" r="3"/>') },
+})
 void PXIconProvider
 void PXIcon
 void virtualList
