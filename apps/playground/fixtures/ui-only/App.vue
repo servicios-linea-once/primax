@@ -33,6 +33,13 @@ import {
   createIconFontProvider,
   createIconTheme,
   createIconifyProvider,
+  createRemoteIconProvider,
+  createCustomIconProvider,
+  createMultiCollectionManager,
+  resolveDefaultCollection,
+  resolveDefaultIcon,
+  createGlobalIconConfig,
+  resolveIconOptions,
   createLocalSvgProvider,
   createNpmPackageProvider,
   createSvgSprite,
@@ -74,6 +81,20 @@ void createLocalSvgProvider({
 })
 void createNpmPackageProvider({ collection: 'npm-ui', icons: {} })
 void createIconifyProvider({ collections: {} })
+const collections = createMultiCollectionManager([
+  {
+    id: 'remote',
+    adapter: createRemoteIconProvider({ baseUrl: 'https://icons.example' }),
+  },
+  { id: 'local', adapter: createCustomIconProvider({ name: 'local' }) },
+])
+void resolveIconOptions(
+  createGlobalIconConfig({
+    defaultCollection: resolveDefaultCollection(collections.list(), 'local'),
+    fallback: resolveDefaultIcon(['local:dot']),
+  }),
+)
+
 void createSvgSprite({ dot: '<circle cx="12" cy="12" r="3"/>' })
 void createCssIconProvider({ prefix: 'i-px-' })
 void createIconFontProvider({ glyphs: { star: '★' } })
