@@ -3,6 +3,7 @@ import {
   defineComponent,
   onMounted,
   shallowRef,
+  watch,
   h,
   type Component,
   type PropType,
@@ -14,8 +15,8 @@ import {
   type PXIconSize,
 } from './contracts'
 import { resolveIconA11y } from './a11y'
-import { createIconLoader } from './loader'
-import { usePXIcons } from './provider'
+import { createIconLoader, type PXIconLoader } from './loader'
+import { usePXIcons, type PXIconContext } from './provider'
 
 import {
   DEFAULT_ICON_VIEW_BOX,
@@ -76,6 +77,17 @@ function renderSvgNodes(nodes: readonly PXSvgNodeDescriptor[]): VNode[] {
   )
 }
 
+const loaders = new WeakMap<PXIconContext, PXIconLoader>()
+
+function loaderFor(context: PXIconContext) {
+  let loader = loaders.get(context)
+  if (!loader) {
+    loader = createIconLoader(context)
+    loaders.set(context, loader)
+  }
+  return loader
+}
+
 export const PXIcon = defineComponent({
   name: 'PXIcon',
   inheritAttrs: false,
@@ -130,14 +142,34 @@ export const PXIcon = defineComponent({
     const loaded = shallowRef<PXIconDefinition | null>(null)
     const resolve = () =>
       context.resolve(props.name, { fallback: props.fallback })
-    onMounted(async () => {
-      if (!props.lazy || typeof props.name !== 'string') return
-      const sync = resolve()
-      if (!sync.ref.valid || (sync.found && sync.source !== 'fallback')) return
-      const result = await createIconLoader(context).load(props.name, {
-        fallback: null,
-      })
-      loaded.value = result.definition
+
+    onMounted(() => {
+      watch(
+        () =>
+          props.lazy && typeof props.name === 'string' ? props.name : null,
+        async (name, _, onCleanup) => {
+          loaded.value = null
+          if (!name) return
+          const sync = resolve()
+          if (!sync.ref.valid || (sync.found && sync.source !== 'fallback'))
+            return
+
+          // Invalidate this consumer only. Other icons may share the request.
+          let active = true
+          onCleanup(() => {
+            active = false
+          })
+          try {
+            const result = await loaderFor(context).load(name, {
+              fallback: null,
+            })
+            if (active) loaded.value = result.definition
+          } catch {
+            // Keep the synchronous fallback on failure.
+          }
+        },
+        { immediate: true },
+      )
     })
 
     return () => {
