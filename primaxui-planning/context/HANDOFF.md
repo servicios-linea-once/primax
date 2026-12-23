@@ -1,5 +1,39 @@
 # Handoff
 
+## 23 de diciembre · `ICON.021`–`ICON.025` implementadas, pendientes de Firefox y WebKit
+
+**Estado de las 700 fases** — 133 `COMPLETADA`, 21 `EN_CURSO`, 546 `PENDIENTE`. Las cinco fases permanecen en curso. El último cierre es `ICON.020`. Rama local `feat/icons-tooling`, base `8f84def`. Sin integración en `main` ni publicación en npm.
+
+### Cambios y revisión
+
+- `bdcd6e9` contiene la [especificación](../../docs/superpowers/specs/2026-12-22-primaxui-icons-tooling-design.md) y el [plan aprobado](../../docs/superpowers/plans/2026-12-22-primaxui-icons-tooling.md). Se ejecutó TDD con pruebas en Node.
+- `4fa06e2` incorpora los proveedores remoto y personalizado. El consumidor debe controlar `baseUrl` y el transporte. Sin lista explícita se admite únicamente el origen base. La resolución remota requiere `fetch` inyectado.
+- `e662ed6` incorpora colecciones, selección predeterminada y configuración global e individual. En empates de prioridad se consulta primero el registro más reciente.
+- `5224e56` exporta las funciones y tipos desde `@primaxui/ui/icons`, ajusta el presupuesto y actualiza los consumidores de prueba. Se conserva la comprobación de que el código distribuido de iconos carece de CSS y de la API de inserción de HTML.
+- La revisión automatizada independiente de solo lectura sobre `8f84def..5224e56` encontró 0 hallazgos críticos y 3 importantes. `9fc52e9` corrige los tres con pruebas de regresión. Se cancelan los cuerpos descartados o detenidos por tiempo, se rechazan escapes CSS en SVG y se validan las definiciones antes de elegir un fallback. También se normalizan los identificadores, se admite `@` dentro de la ruta y se rechazan cuerpos SVG vacíos.
+
+### Evidencia de `9fc52e9`
+
+- Node 24.22.3, pnpm 12.15.0, Vitest 4.1.12, Playwright Core 1.66.1. Código propio MIT, sin cambios en dependencias, lockfile ni avisos de terceros.
+- Pasaron Prettier, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm pkg:check` (20 entradas ESM y bundler), `pnpm check:bundle` y `pnpm check:secrets` (1 082 objetos de texto, 0 hallazgos).
+- `pnpm test` pasó 484/484 en 99 archivos. UI 436/436, Motion 32/32 y Motion Presets 16/16. El total incluye 13 pruebas de proveedores y 10 de colecciones y configuración.
+- `UI icons` ocupa 54 998 de 57 344 B sin comprimir y 14 417 de 16 384 B con gzip.
+- `pnpm test:e2e` pasó 30/30 (4 de exportaciones y 26 del playground) con Chromium 156.0.8078.79 de Debian. Se seleccionó el navegador local para esta ejecución porque la descarga de la revisión de Playwright estaba bloqueada.
+- Prueba de instalación offline de tarballs según `.github/workflows/ci.yml` satisfactoria. `consumer` pasó 4/4 de exportaciones, tipos y build. `ui-only` pasó tipos y build.
+
+### Para completar el cierre
+
+Los dos comandos de navegador fallaron al iniciar porque faltan Firefox 1589 y WebKit 2413. Las descargas oficiales devolvieron HTTP 403 para `cdn.playwright.dev` y `playwright.download.prss.microsoft.com`. También se bloqueó la descarga de capas de la imagen oficial de Microsoft. En un entorno con los navegadores instalados o con acceso a sus distribuciones, ejecutar sobre el mismo código:
+
+```sh
+pnpm --filter @primaxui/playground exec playwright-core install firefox webkit
+pnpm build
+PX_BROWSER_ENGINE=firefox pnpm --filter @primaxui/playground exec node --test tests/playground.test.mjs
+PX_BROWSER_ENGINE=webkit pnpm --filter @primaxui/playground exec node --test tests/playground.test.mjs
+```
+
+Tras verificar ambos motores, actualizar las cinco fichas y el progreso a 138 completadas, 16 en curso y 546 pendientes. Registrar el cierre con `docs(icons): cerrar formalmente ICON.021-ICON.025` y consultar cómo integrar la rama. Antes de iniciar `ICON.026` (lazy loading), aclarar las decisiones necesarias con el usuario y preparar el plan con Superpowers.
+
 ## 22 de diciembre · `ICON.016`–`ICON.020` (`@primaxui/ui/icons` proveedores npm, Iconify opcional, sprite, CSS e icon fonts) en `feat/icons-advanced`
 
 - **CI previo (`main` `cb6f5e4`):** corrida [`51216215895`](https://github.com/servicios-linea-once/primax/actions/runs/51216215895) — `ubuntu-latest` **success** (23/23), `windows-latest` **success** (23/23), `macos-latest` **cancelled** sin ejecutar pasos (`steps: 0`; conclusión global `failure`).
