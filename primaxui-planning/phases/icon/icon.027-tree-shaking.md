@@ -1,6 +1,6 @@
 # ICON.027 — Tree shaking
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ICON.026
+Estado: EN_CURSO · Origen: Diseño propio · Dependencias: ICON.026
 
 ## Objetivo y alcance
 Definir, implementar y verificar Tree shaking.
