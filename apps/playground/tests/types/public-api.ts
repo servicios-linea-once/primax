@@ -74,12 +74,18 @@ import {
 import {
   PXIcon,
   PXIconProvider,
+  createCssIconProvider,
   createIconCache,
   createIconContext,
+  createIconFontProvider,
   createIconLoader,
   createIconRegistry,
   createIconTheme,
+  createIconifyProvider,
   createLocalSvgProvider,
+  createNpmPackageProvider,
+  createSpriteIconProvider,
+  createSvgSprite,
   createVueIconProvider,
   parseIconName,
   registerFallbackIcons,
@@ -287,6 +293,21 @@ const iconLocalSvg = createLocalSvgProvider({
   icons: { dot: iconClean },
 })
 const iconVue = createVueIconProvider({ collection: 'vue-demo', icons: {} })
+const iconNpm = createNpmPackageProvider({ collection: 'npm-demo', icons: {} })
+const iconIconify = createIconifyProvider({ collections: {} })
+const iconSprite = createSvgSprite({ dot: iconClean })
+const iconSpriteAdapter = createSpriteIconProvider({
+  baseHref: '',
+  prefix: 'px-',
+  icons: iconSprite.ids,
+})
+const iconCss = createCssIconProvider({ prefix: 'i-px-' })
+const iconFont = createIconFontProvider({ glyphs: { star: '★' } })
+void iconNpm
+void iconIconify
+void iconSpriteAdapter
+void iconCss
+void iconFont
 void iconTheme
 void iconA11y
 void iconLocalSvg

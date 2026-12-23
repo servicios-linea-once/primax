@@ -28,9 +28,14 @@ import { createKeyboardEngine, sanitizeUrl } from '@primaxui/ui/runtime'
 import {
   PXIcon,
   PXIconProvider,
+  createCssIconProvider,
   createIconContext,
+  createIconFontProvider,
   createIconTheme,
+  createIconifyProvider,
   createLocalSvgProvider,
+  createNpmPackageProvider,
+  createSvgSprite,
   registerFallbackIcons,
   sanitizeSvg,
 } from '@primaxui/ui/icons'
@@ -67,6 +72,11 @@ void createLocalSvgProvider({
   collection: 'ui-demo',
   icons: { dot: sanitizeSvg('<circle cx="12" cy="12" r="3"/>') },
 })
+void createNpmPackageProvider({ collection: 'npm-ui', icons: {} })
+void createIconifyProvider({ collections: {} })
+void createSvgSprite({ dot: '<circle cx="12" cy="12" r="3"/>' })
+void createCssIconProvider({ prefix: 'i-px-' })
+void createIconFontProvider({ glyphs: { star: '★' } })
 void PXIconProvider
 void PXIcon
 void virtualList
