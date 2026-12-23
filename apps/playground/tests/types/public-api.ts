@@ -72,10 +72,15 @@ import {
   type PXRuntimeBreakpoint,
 } from '@primaxui/ui/runtime'
 import {
+  PXIcon,
   PXIconProvider,
+  createIconCache,
   createIconContext,
+  createIconLoader,
   createIconRegistry,
   parseIconName,
+  registerFallbackIcons,
+  registerSemanticAliases,
   type PXIconFormat,
 } from '@primaxui/ui/icons'
 import type { PXButtonProps } from '@primaxui/ui'
@@ -264,10 +269,15 @@ void invalidBp
 const iconCtx = createIconContext({ registry: createIconRegistry() })
 const iconRef = parseIconName('lucide:check')
 const iconFmt: PXIconFormat = 'svg'
-void iconCtx
+const iconCache = createIconCache({ maxEntries: 32 })
+const iconLoader = createIconLoader(iconCtx, { cache: iconCache })
+registerFallbackIcons(iconCtx.registry)
+registerSemanticAliases(iconCtx.registry)
+void iconLoader
 void iconRef
 void iconFmt
 void PXIconProvider
+void PXIcon
 // @ts-expect-error PXIconFormat uses declared literal union.
 const invalidIconFmt: PXIconFormat = 'png'
 void invalidIconFmt

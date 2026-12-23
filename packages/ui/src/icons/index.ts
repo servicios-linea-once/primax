@@ -43,3 +43,36 @@ export {
   type PXIconProviderOptions,
   type PXIconContext,
 } from './provider'
+
+export {
+  createIconCache,
+  type PXIconCacheOptions,
+  type PXIconCache,
+} from './cache'
+
+export {
+  createIconLoader,
+  type PXIconLoaderOptions,
+  type PXIconLoader,
+} from './loader'
+
+export {
+  SEMANTIC_ICON_ALIASES,
+  createSemanticAliases,
+  registerSemanticAliases,
+} from './aliases'
+
+export {
+  FALLBACK_ICONS,
+  DEFAULT_FALLBACK_ICON,
+  registerFallbackIcons,
+  createFallbackAdapter,
+} from './fallback'
+
+export {
+  ICON_SIZE_MAP,
+  PXIcon,
+  resolveIconSize,
+  parseSvgNodes,
+  type PXSvgNodeDescriptor,
+} from './renderer'
