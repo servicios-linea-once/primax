@@ -1,6 +1,6 @@
 # ICON.026 — Lazy loading
 
-Estado: EN_CURSO · Origen: Diseño propio · Dependencias: ICON.025
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ICON.025
 
 ## Objetivo y alcance
 
@@ -16,9 +16,9 @@ El ejemplo completo está en [el consumidor aislado](../../../apps/playground/fi
 
 ## Checkpoint
 
-- [x] Codex reservó la fase en `da5ed4f` sobre `feat/icons-lazy` con autorización para avanzar mientras ICON.025 continúa abierta. Diseño propio MIT, sin cambios de dependencias ni avisos.
+- [x] Codex reservó la fase en `da5ed4f` sobre `feat/icons-lazy` con autorización para avanzar mientras ICON.025 estaba abierta. Diseño propio MIT, sin cambios de dependencias ni avisos.
 - [x] `78527e8` y `96142df` implementan el contrato en `packages/ui/src/icons/renderer.ts` reutilizando `createIconLoader` y el renderizador existente.
 - [x] `371735a` verifica el tipo booleano y el consumidor del paquete. `5e768ca` corrige el hallazgo de la revisión independiente sobre respuestas inválidas. La caché permite reintentar al reactivar la prop.
 - [x] Ejecutar `pnpm --filter @primaxui/ui exec vitest run tests/icons-renderer.test.ts tests/icons-lazy.test.ts tests/icons-cache-loader.test.ts` (18/18). El [relevo](../../context/HANDOFF.md) detalla la verificación global.
-- [ ] Verificar Firefox y WebKit, confirmar el cierre de ICON.025 y registrar el cierre formal de ICON.026 antes de avanzar a ICON.027.
+- [x] ICON.025 cerrada en `c744efe`. [Firefox y WebKit pasaron en Linux](https://github.com/servicios-linea-once/primax/actions/runs/51342765771/job/158617988989) sobre `9322c15`. Siguiente fase: ICON.027.
 - Para revertir el código, usar `git revert` sobre `5e768ca`, `371735a`, `96142df` y `78527e8` en ese orden y repetir la suite.

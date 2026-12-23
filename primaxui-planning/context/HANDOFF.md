@@ -1,8 +1,15 @@
 # Handoff
 
-## 23 de diciembre · ICON.026 en `feat/icons-lazy`
+## 23 de diciembre · Cierre de ICON.026 en el [PR #2](https://github.com/servicios-linea-once/primax/pull/2)
 
-**Implementada y en curso.** El usuario autorizó avanzar sobre `047217c` antes del cierre de ICON.025. La rama local incluye la [especificación](../../docs/superpowers/specs/2026-12-23-primaxui-icons-lazy-design.md) de `5c2c39f`, el [plan](../../docs/superpowers/plans/2026-12-23-primaxui-icons-lazy.md) de `29f2fad` y la reserva `da5ed4f`. De las 700 fases, 138 figuran como `COMPLETADA`, 17 como `EN_CURSO` y 545 como `PENDIENTE`.
+**139 completadas, 16 en curso y 545 pendientes de 700 fases.** El commit `c744efe` cerró ICON.021–025 antes del cierre de ICON.026. El usuario había autorizado trabajar en paralelo mientras faltaban los navegadores. La [especificación](../../docs/superpowers/specs/2026-12-23-primaxui-icons-lazy-design.md) quedó en `5c2c39f`, el [plan](../../docs/superpowers/plans/2026-12-23-primaxui-icons-lazy.md) en `29f2fad` y la reserva en `da5ed4f`.
+
+### Evidencia del cierre
+
+- `9322c15` añadió los pasos de Firefox y WebKit al trabajo de Linux. La [ejecución 51342765771](https://github.com/servicios-linea-once/primax/actions/runs/51342765771) pasó en Ubuntu, Windows y macOS con Chromium.
+- El [trabajo de Linux](https://github.com/servicios-linea-once/primax/actions/runs/51342765771/job/158617988989) confirmó por separado Firefox, WebKit y la instalación desde tarballs. La API confirmó el éxito de ambos motores sin exponer el conteo individual de pruebas.
+- La repetición local de `pnpm --filter @primaxui/ui exec vitest run tests/icons` pasó 71/71 en 14 archivos. `pnpm check:bundle` confirmó los tamaños indicados abajo.
+- La siguiente fase es [ICON.027, tree shaking](../phases/icon/icon.027-tree-shaking.md). Antes de implementarla, acordar con el usuario el alcance y preparar el diseño y el plan con Superpowers.
 
 ### Implementación y pruebas
 
@@ -17,10 +24,6 @@
 - `pnpm test` pasó 495/495 en 100 archivos. UI 447/447, Motion 32/32 y Motion Presets 16/16. Se añadieron 11 pruebas de iconos.
 - `pnpm check:bundle` midió 56 001 de 57 344 B sin comprimir y 14 716 de 16 384 B gzip para `UI icons`. No se añadieron dependencias ni CSS.
 - `pnpm test:e2e` pasó 30/30 con Chromium 156.0.8078.79 de Debian (26 de playground y 4 de exportaciones). Ambos consumidores de tarballs pasaron las comprobaciones de CI, incluidas las 4 pruebas de exportaciones de `consumer`. En Chromium se verificó además que `ui-only` muestra el SVG diferido sin peticiones externas y sin un atributo HTML `lazy`.
-
-### Para retomar
-
-Registrar el cierre de ICON.026 con la evidencia del PR #2. Las cinco fases anteriores ya están cerradas.
 
 ## 23 de diciembre · Cierre de ICON.021–ICON.025
 

@@ -12,9 +12,9 @@
 
 ## Condiciones de ejecución
 
-> **Excepción autorizada** — El usuario permitió implementar ICON.026 en la rama aislada mientras ICON.025 sigue en curso. La reserva quedó en `da5ed4f`. El cierre de ambas fases sigue pendiente.
+> **Excepción autorizada** — El usuario permitió implementar ICON.026 en la rama aislada mientras ICON.025 sigue en curso. La reserva quedó en `da5ed4f`. La excepción terminó al completarse las pruebas de Firefox y WebKit en Linux.
 
-- [ ] Antes de implementar, confirmar el cierre de ICON.025 en [PROGRESS](../../../primaxui-planning/PROGRESS.md). Para las pruebas pendientes de Firefox y WebKit seguir el [relevo](../../../primaxui-planning/context/HANDOFF.md). Actualizar la rama con el cierre y reservar ICON.026 según las reglas del proyecto.
+- [x] Reservar ICON.026 con la excepción descrita y confirmar el cierre de ICON.025 (`c744efe`) antes del cierre de ICON.026.
 - Mantener `@primaxui/ui/icons` sin CSS ni dependencias nuevas. Límites de 57 344 B sin comprimir y 16 384 B gzip. Margen inicial de 2 346 B y 1 967 B respectivamente.
 - Sin red implícita, APIs del navegador en código de producción, nuevos proveedores, precarga masiva ni cambios en ICON.027 y posteriores.
 
@@ -47,4 +47,4 @@
 - [x] En `apps/playground/tests/types/public-api.ts` comprobar que `InstanceType<typeof PXIcon>['$props']` acepta `lazy: true` y rechaza un número con `@ts-expect-error`. En `apps/playground/fixtures/ui-only/App.vue` consumir `<PXIcon name="demo:dot" lazy />` sin red. Comprobar tipos con `pnpm typecheck`.
 - [x] Formatear los archivos tocados. Ejecutar `pnpm format:check`, `pnpm lint`, `pnpm test`, `pnpm build`, `pnpm pkg:check`, `pnpm check:bundle`, `pnpm check:secrets` y `pnpm test:e2e`. Ejecutar el smoke de tarballs de `.github/workflows/ci.yml`. Guardar en `test(icons): verificar lazy en consumidores del paquete`.
 - [x] Revisar de forma independiente el diff contra la base actualizada. Resolver hallazgos importantes con pruebas de regresión y repetir la verificación. Documentar comandos, conteos, tamaño y commits en `primaxui-planning/PROGRESS.md`, `primaxui-planning/context/HANDOFF.md` y `primaxui-planning/phases/icon/icon.026-lazy-loading.md`.
-- [ ] Repetir el playground en Firefox y WebKit según el relevo. Registrar el cierre solo con evidencia completa, antes de pasar a otra fase.
+- [x] Verificar el playground en Firefox y WebKit en el [trabajo de Linux](https://github.com/servicios-linea-once/primax/actions/runs/51342765771/job/158617988989) y documentar el cierre formal.
