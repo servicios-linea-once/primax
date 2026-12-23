@@ -131,4 +131,56 @@ describe('PXIcon SSR renderer', () => {
     expect(missingHtml).not.toContain('<span')
     expect(missingHtml).toContain('<!---->')
   })
+
+  it('strips dangerous/conflicting attrs on PXIcon and blocks comments, CDATA, and external url() in parseSvgNodes', async () => {
+    expect(
+      parseSvgNodes(
+        '<!-- <script> --><path d="M1 1" fill="url(https://evil.test/x.svg#p)" stroke="url(#local-grad)"/>',
+      ),
+    ).toEqual([
+      {
+        tag: 'path',
+        attrs: { d: 'M1 1', stroke: 'url(#local-grad)' },
+        children: [],
+      },
+    ])
+    expect(parseSvgNodes('<!-- <path d="M9 9"/> -->')).toEqual([])
+    expect(parseSvgNodes('<![CDATA[<path d="M9 9"/>]]>')).toEqual([])
+
+    const registry = createIconRegistry()
+    registerFallbackIcons(registry)
+    const renderRaw = async (props: Record<string, unknown>) =>
+      renderToString(
+        createSSRApp({
+          render: () =>
+            h(
+              PXIconProvider,
+              { registry },
+              { default: () => h(PXIcon, props as never) },
+            ),
+        }),
+      )
+
+    const injected = await renderRaw({
+      name: 'check',
+      innerHTML: '<script>alert(1)</script>',
+      textContent: 'evil',
+      role: 'img',
+      'aria-label': 'Bad',
+    })
+    expect(injected).not.toContain('<script>')
+    expect(injected).not.toContain('evil')
+    expect(injected).not.toContain('role="img"')
+    expect(injected).not.toContain('aria-label="Bad"')
+    expect(injected).toContain('aria-hidden="true"')
+
+    const labeledConflict = await renderRaw({
+      name: 'close',
+      label: 'Cerrar',
+      'aria-hidden': 'true',
+    })
+    expect(labeledConflict).toContain('role="img"')
+    expect(labeledConflict).toContain('aria-label="Cerrar"')
+    expect(labeledConflict).not.toContain('aria-hidden')
+  })
 })

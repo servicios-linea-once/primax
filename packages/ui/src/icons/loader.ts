@@ -40,17 +40,47 @@ export function createIconLoader(
   context: PXIconResolverContext,
   options: PXIconLoaderOptions = {},
 ): PXIconLoader {
+  const maxEntries = Math.max(0, Math.floor(options.maxCacheEntries ?? 128))
+  const defaultTtlMs =
+    typeof options.ttlMs === 'number' && options.ttlMs > 0
+      ? options.ttlMs
+      : undefined
+  const now = options.now ?? (() => Date.now())
   const cache =
     options.cache ??
     createIconCache({
       maxEntries: options.maxCacheEntries,
       ttlMs: options.ttlMs,
-      now: options.now,
+      now,
     })
   const cacheMisses = Boolean(options.cacheMisses)
   const inFlight = new Map<string, Promise<PXResolvedIcon>>()
-  const metaMap = new Map<string, HitMeta>()
-  const missed = new Set<string>()
+  const metaMap = new WeakMap<PXIconDefinition, HitMeta>()
+  const missed = new Map<string, number>()
+  let clearEpoch = 0
+  const keyEpochs = new Map<string, number>()
+
+  function hasValidMiss(key: string): boolean {
+    const exp = missed.get(key)
+    if (exp === undefined) return false
+    if (exp <= now()) {
+      missed.delete(key)
+      return false
+    }
+    return true
+  }
+
+  function recordMiss(key: string): void {
+    if (maxEntries <= 0) return
+    const expiresAt =
+      defaultTtlMs !== undefined ? now() + defaultTtlMs : Infinity
+    if (missed.has(key)) missed.delete(key)
+    else if (missed.size >= maxEntries) {
+      const oldest = missed.keys().next().value
+      if (oldest !== undefined) missed.delete(oldest)
+    }
+    missed.set(key, expiresAt)
+  }
 
   async function load(
     input: string | PXIconDefinition,
@@ -70,7 +100,7 @@ export function createIconLoader(
     const key = parsed.canonical
     const cached = cache.get(key)
     if (cached) {
-      const meta = metaMap.get(key)
+      const meta = metaMap.get(cached)
       return {
         found: true,
         source: meta?.source ?? 'registry',
@@ -81,7 +111,11 @@ export function createIconLoader(
       }
     }
 
-    if (cacheMisses && missed.has(key)) {
+    const effectiveFallback =
+      resolveOptions.fallback !== undefined
+        ? resolveOptions.fallback
+        : context.config.fallback
+    if (cacheMisses && hasValidMiss(key) && effectiveFallback === null) {
       return {
         found: false,
         source: 'missing',
@@ -94,15 +128,21 @@ export function createIconLoader(
     const existing = inFlight.get(key)
     if (existing) return existing
 
+    const startClearEpoch = clearEpoch
+    const startKeyEpoch = keyEpochs.get(key) ?? 0
     const task = resolveIconAsync(input, context, resolveOptions)
       .then((res) => {
+        const stillValid =
+          startClearEpoch === clearEpoch &&
+          startKeyEpoch === (keyEpochs.get(key) ?? 0)
+        if (!stillValid) return res
         if (
           res.found &&
           res.definition &&
           (res.source === 'registry' || res.source === 'adapter')
         ) {
           if (cache.set(key, res.definition)) {
-            metaMap.set(key, {
+            metaMap.set(res.definition, {
               source: res.source,
               resolvedName: res.resolvedName,
               adapterName: res.adapterName,
@@ -110,7 +150,7 @@ export function createIconLoader(
             missed.delete(key)
           }
         } else if (cacheMisses && res.source === 'missing') {
-          missed.add(key)
+          recordMiss(key)
         }
         return res
       })
@@ -129,15 +169,16 @@ export function createIconLoader(
       Promise.allSettled(names.map((n) => load(n, resolveOptions))),
     invalidate: (key) => {
       if (key === undefined) {
+        clearEpoch += 1
+        keyEpochs.clear()
         cache.clear()
-        metaMap.clear()
         missed.clear()
         return
       }
       const parsed = parseIconName(key, context.config.defaultCollection)
       const target = parsed.valid ? parsed.canonical : key.trim()
+      keyEpochs.set(target, (keyEpochs.get(target) ?? 0) + 1)
       cache.delete(target)
-      metaMap.delete(target)
       missed.delete(target)
     },
     getPendingCount: () => inFlight.size,

@@ -77,6 +77,10 @@ const TAG_RE = /<\/?([a-zA-Z][a-zA-Z0-9:-]*)([^>]*?)(\/?)>/g
 const ATTR_RE =
   /([a-zA-Z_:][a-zA-Z0-9_.:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g
 const UNSAFE_VALUE_RE = /(?:javascript|vbscript|data)\s*:/i
+const LOCAL_URL_RE = /^url\(\s*#[a-zA-Z0-9_-]+\s*\)$/i
+const COMMENT_OR_CDATA_RE = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g
+const BLOCKED_PXICON_ATTR_RE =
+  /^(?:inner|outer)html$|^(?:textcontent|v-html|aria-hidden|role|aria-label)$/i
 
 function stripControlChars(value: string): string {
   let out = ''
@@ -112,10 +116,25 @@ function parseSafeAttrs(raw: string): Record<string, string> {
     const name = (match[1] ?? '').toLowerCase()
     if (!ALLOWED_ATTRS.has(name) || isUnsafeIconKey(name)) continue
     const val = match[2] ?? match[3] ?? match[4] ?? ''
-    if (UNSAFE_VALUE_RE.test(stripControlChars(val))) continue
+    const cleanVal = stripControlChars(val)
+    if (UNSAFE_VALUE_RE.test(cleanVal)) continue
+    if (/url\s*\(/i.test(cleanVal) && !LOCAL_URL_RE.test(cleanVal.trim())) {
+      continue
+    }
     out[name] = val
   }
   return out
+}
+
+function filterIconAttrs(
+  attrs: Record<string, unknown>,
+): Record<string, unknown> {
+  const safe: Record<string, unknown> = {}
+  for (const key of Object.keys(attrs)) {
+    if (isUnsafeIconKey(key) || BLOCKED_PXICON_ATTR_RE.test(key)) continue
+    safe[key] = attrs[key]
+  }
+  return safe
 }
 
 export function resolveIconSize(
@@ -143,6 +162,7 @@ export function resolveIconSize(
 
 export function parseSvgNodes(body: string): PXSvgNodeDescriptor[] {
   if (typeof body !== 'string' || !body.trim()) return []
+  const cleaned = body.replace(COMMENT_OR_CDATA_RE, '')
   const roots: PXSvgNodeDescriptor[] = []
   const stack: PXSvgNodeDescriptor[] = []
   let skipDepth = 0
@@ -150,7 +170,7 @@ export function parseSvgNodes(body: string): PXSvgNodeDescriptor[] {
 
   TAG_RE.lastIndex = 0
   let match: RegExpExecArray | null
-  while ((match = TAG_RE.exec(body)) !== null) {
+  while ((match = TAG_RE.exec(cleaned)) !== null) {
     const full = match[0]
     const isClosing = full.startsWith('</')
     const tag = (match[1] ?? '').toLowerCase()
@@ -211,6 +231,7 @@ function renderSvgNodes(nodes: readonly PXSvgNodeDescriptor[]): VNode[] {
 
 export const PXIcon = defineComponent({
   name: 'PXIcon',
+  inheritAttrs: false,
   props: {
     name: {
       type: [String, Object] as PropType<string | PXIconDefinition>,
@@ -253,6 +274,7 @@ export const PXIcon = defineComponent({
       if (!resolved.found || !resolved.definition) return null
 
       const def = resolved.definition
+      const safeAttrs = filterIconAttrs(attrs)
       const px = resolveIconSize(props.size, context.config.defaultSize)
       const strokeW = props.strokeWidth ?? context.config.defaultStrokeWidth
       const labelText = props.label?.trim() || def.label?.trim() || ''
@@ -263,7 +285,7 @@ export const PXIcon = defineComponent({
         : { 'aria-hidden': 'true' }
 
       const baseClass = [
-        attrs.class,
+        safeAttrs.class,
         def.className,
         props.spin ? 'animate-spin' : undefined,
       ].filter(Boolean)
@@ -273,7 +295,7 @@ export const PXIcon = defineComponent({
         return h(
           'svg',
           {
-            ...attrs,
+            ...safeAttrs,
             xmlns: 'http://www.w3.org/2000/svg',
             viewBox: def.viewBox ?? '0 0 24 24',
             width: px,
@@ -296,7 +318,7 @@ export const PXIcon = defineComponent({
         return h(
           'svg',
           {
-            ...attrs,
+            ...safeAttrs,
             viewBox: def.viewBox ?? '0 0 24 24',
             width: px,
             height: px,
@@ -314,7 +336,7 @@ export const PXIcon = defineComponent({
           return null
         }
         return h(comp as Component, {
-          ...attrs,
+          ...safeAttrs,
           width: px,
           height: px,
           class: baseClass.length > 0 ? baseClass : undefined,
@@ -324,7 +346,7 @@ export const PXIcon = defineComponent({
 
       if (def.format === 'css') {
         return h('span', {
-          ...attrs,
+          ...safeAttrs,
           style: {
             display: 'inline-block',
             width: `${px}px`,
@@ -339,7 +361,7 @@ export const PXIcon = defineComponent({
         return h(
           'span',
           {
-            ...attrs,
+            ...safeAttrs,
             style: {
               display: 'inline-flex',
               alignItems: 'center',

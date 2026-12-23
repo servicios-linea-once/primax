@@ -111,4 +111,72 @@ describe('createIconLoader (in-flight dedup + cache)', () => {
     const settled = await loader.preload(['px:fallbackIcon'])
     expect(settled[0]?.status).toBe('fulfilled')
   })
+
+  it('keeps metadata synced on external cache overwrite, expires missed entries by TTL, skips committing invalidated in-flight loads, and resolves fallback on cached miss', async () => {
+    let now = 1000
+    let release!: () => void
+    const loadSpy = vi.fn(async (ref: { canonical: string }) => {
+      if (ref.canonical === 'ext:slow') {
+        await new Promise<void>((resolve) => {
+          release = resolve
+        })
+        return { format: 'svg' as const, body: '<path d="M1 1"/>' }
+      }
+      if (ref.canonical === 'ext:one') {
+        return { format: 'svg' as const, body: '<circle/>' }
+      }
+      return null
+    })
+
+    const registry = createIconRegistry({
+      icons: {
+        fb: { format: 'svg', body: '<rect/>' },
+      },
+    })
+    const ctx = {
+      registry,
+      adapters: createAdapterManager([
+        defineIconAdapter({ name: 'r', load: loadSpy }),
+      ]),
+      config: { ...DEFAULT_ICON_CONFIG, fallback: null },
+    }
+    const loader = createIconLoader(ctx, {
+      cacheMisses: true,
+      maxCacheEntries: 2,
+      ttlMs: 500,
+      now: () => now,
+    })
+
+    // External cache overwrite must not return stale adapter meta
+    await loader.load('ext:one')
+    const overwritten = { format: 'svg' as const, body: '<path d="M9 9"/>' }
+    loader.cache.set('ext:one', overwritten)
+    const afterOverwrite = await loader.load('ext:one')
+    expect(afterOverwrite.definition).toEqual(overwritten)
+    expect(afterOverwrite.adapterName).toBeUndefined()
+
+    // Cached miss expires after TTL and still resolves explicit fallback
+    expect((await loader.load('ext:miss')).source).toBe('missing')
+    const withFallback = await loader.load('ext:miss', { fallback: 'fb' })
+    expect(withFallback.found).toBe(true)
+    expect(withFallback.source).toBe('fallback')
+    expect(withFallback.resolvedName).toBe('px:fb')
+
+    const callsBeforeExpiry = loadSpy.mock.calls.filter(
+      (c) => c[0].canonical === 'ext:miss',
+    ).length
+    now += 600 // miss expired
+    await loader.load('ext:miss')
+    const callsAfterExpiry = loadSpy.mock.calls.filter(
+      (c) => c[0].canonical === 'ext:miss',
+    ).length
+    expect(callsAfterExpiry).toBe(callsBeforeExpiry + 1)
+
+    // Invalidate while in-flight must NOT commit stale result into cache
+    const slowPromise = loader.load('ext:slow')
+    loader.invalidate('ext:slow')
+    release()
+    await slowPromise
+    expect(loader.cache.has('ext:slow')).toBe(false)
+  })
 })
