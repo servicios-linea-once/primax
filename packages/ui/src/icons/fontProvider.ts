@@ -5,6 +5,8 @@ import {
   type PXIconAdapter,
 } from './contracts'
 
+import { isSafeClassName } from './cssProvider'
+
 export type PXIconFontEntry =
   string | { glyph: string; className?: string; label?: string }
 
@@ -14,14 +16,6 @@ export interface PXIconFontProviderOptions {
   className?: string
   glyphs: Record<string, PXIconFontEntry>
   priority?: number
-}
-
-const SAFE_CLASS_RE = /^[a-zA-Z0-9_:\- ]+$/
-
-function isSafeClassName(value: unknown): value is string {
-  if (typeof value !== 'string') return false
-  const trimmed = value.trim()
-  return Boolean(trimmed) && SAFE_CLASS_RE.test(trimmed)
 }
 
 export function createIconFontProvider(

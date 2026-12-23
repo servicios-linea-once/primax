@@ -20,6 +20,9 @@ describe('sprite SVG builder and provider (ICON.018)', () => {
         check:
           '<svg viewBox="0 0 24 24"><script>bad()</script><path d="M5 12l4 4L19 6"/></svg>',
         dot: { body: '<circle cx="8" cy="8" r="3"/>', viewBox: '0 0 16 16' },
+        stripped: '<script>evil()</script>',
+        emptySvg: '<svg viewBox="0 0 24 24"></svg>',
+        selfClosing: '<svg viewBox="0 0 24 24"/>',
         __proto__: '<path d="M0 0"/>',
         'bad"id': '<path d="M0 0"/>',
       },
@@ -35,6 +38,8 @@ describe('sprite SVG builder and provider (ICON.018)', () => {
       '<symbol id="px-icon-dot" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/></symbol>',
     )
     expect(sprite.markup).not.toContain('<script')
+    expect(sprite.markup).not.toContain('stripped')
+    expect(sprite.markup).not.toContain('emptySvg')
 
     const adapter = createSpriteIconProvider({
       collection: 'sprite',
@@ -51,11 +56,18 @@ describe('sprite SVG builder and provider (ICON.018)', () => {
     })
     expect(adapter.resolve?.(parseIconName('sprite:unknown'))).toBeNull()
 
-    const unsafe = createSpriteIconProvider({
-      collection: 'bad',
-      baseHref: 'javascript:alert(1)',
-    })
-    expect(unsafe.resolve?.(parseIconName('bad:check'))).toBeNull()
+    for (const badBase of [
+      'javascript:alert(1)',
+      '#px',
+      '/assets/icons.svg#old',
+    ]) {
+      const unsafe = createSpriteIconProvider({
+        collection: 'bad',
+        baseHref: badBase,
+      })
+      expect(unsafe.supports?.(parseIconName('bad:check'))).toBe(false)
+      expect(unsafe.resolve?.(parseIconName('bad:check'))).toBeNull()
+    }
   })
 })
 

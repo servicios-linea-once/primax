@@ -16,7 +16,7 @@ export interface PXCssIconProviderOptions {
 const SAFE_CLASS_RE = /^[a-zA-Z0-9_:\- ]+$/
 const SAFE_NAME_RE = /^[a-zA-Z0-9_-]+$/
 
-function isSafeClassName(value: unknown): value is string {
+export function isSafeClassName(value: unknown): value is string {
   if (typeof value !== 'string') return false
   const trimmed = value.trim()
   return Boolean(trimmed) && SAFE_CLASS_RE.test(trimmed)

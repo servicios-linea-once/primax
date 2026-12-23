@@ -51,7 +51,13 @@ function normalizeApiUrl(raw: unknown): string | null {
   if (typeof raw !== 'string' || !raw.trim()) return null
   try {
     const parsed = new URL(raw.trim())
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    if (
+      (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') ||
+      parsed.username ||
+      parsed.password ||
+      parsed.search ||
+      parsed.hash
+    ) {
       return null
     }
     return parsed.href.replace(/\/+$/, '')
@@ -172,8 +178,10 @@ export function createIconifyProvider(
       }
       if (!fetchFn || !apiUrl) return null
       try {
-        const endpoint = `${apiUrl}/${encodeURIComponent(ref.collection)}.json?icons=${encodeURIComponent(ref.name)}`
-        const res = await fetchFn(endpoint)
+        const endpoint = new URL(
+          `${apiUrl}/${encodeURIComponent(ref.collection)}.json?icons=${encodeURIComponent(ref.name)}`,
+        ).href
+        const res = await fetchFn(endpoint, { redirect: 'error' })
         if (!res || !res.ok) return null
         const json = (await res.json()) as PXIconifyCollection
         return resolveCollectionIcon(json, ref.name, ref, sanitize)

@@ -297,7 +297,8 @@ const iconNpm = createNpmPackageProvider({ collection: 'npm-demo', icons: {} })
 const iconIconify = createIconifyProvider({ collections: {} })
 const iconSprite = createSvgSprite({ dot: iconClean })
 const iconSpriteAdapter = createSpriteIconProvider({
-  baseHref: '#px',
+  baseHref: '',
+  prefix: 'px-',
   icons: iconSprite.ids,
 })
 const iconCss = createCssIconProvider({ prefix: 'i-px-' })

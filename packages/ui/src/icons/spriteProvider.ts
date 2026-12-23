@@ -40,14 +40,15 @@ export interface PXSpriteIconProviderOptions {
 }
 
 const SAFE_ID_RE = /^[a-zA-Z0-9_-]+$/
+const isSafeId = (v: unknown): v is string =>
+  typeof v === 'string' && !isUnsafeIconKey(v) && SAFE_ID_RE.test(v)
 
 export function createSvgSprite(
   icons: Record<string, string | { body: string; viewBox?: string }>,
   options: PXSvgSpriteOptions = {},
 ): PXSvgSpriteResult {
   const prefix =
-    typeof options.prefix === 'string' &&
-    (!options.prefix || SAFE_ID_RE.test(options.prefix))
+    typeof options.prefix === 'string' && SAFE_ID_RE.test(options.prefix)
       ? options.prefix
       : ''
   const defaultViewBox = sanitizeViewBox(
@@ -60,7 +61,7 @@ export function createSvgSprite(
 
   if (icons && typeof icons === 'object') {
     for (const key of Object.keys(icons)) {
-      if (isUnsafeIconKey(key) || !SAFE_ID_RE.test(key)) continue
+      if (!isSafeId(key)) continue
       const raw = icons[key]
       const rawSvg = typeof raw === 'string' ? raw : raw?.body
       if (typeof rawSvg !== 'string') continue
@@ -71,7 +72,7 @@ export function createSvgSprite(
             : defaultViewBox,
         sanitize,
       })
-      if (!extracted) continue
+      if (!extracted || !extracted.body) continue
       const id = `${prefix}${key}`
       if (!SAFE_ID_RE.test(id)) continue
       ids.push(id)
@@ -100,8 +101,7 @@ export function createSpriteIconProvider(
       ? options.name.trim()
       : `sprite:${collection}`
   const prefix =
-    typeof options.prefix === 'string' &&
-    (!options.prefix || SAFE_ID_RE.test(options.prefix))
+    typeof options.prefix === 'string' && SAFE_ID_RE.test(options.prefix)
       ? options.prefix
       : ''
   const defaultViewBox = sanitizeViewBox(
@@ -110,73 +110,56 @@ export function createSpriteIconProvider(
   )
   const baseHref =
     typeof options.baseHref === 'string' ? options.baseHref.trim() : ''
+  const baseHrefValid =
+    !baseHref.includes('#') &&
+    (!baseHref || isSafeSpriteHref(`${baseHref}#x`) !== null)
   const allowedIds = new Map<string, string>()
 
   const rawIcons = options.icons
   if (Array.isArray(rawIcons)) {
     for (const key of rawIcons) {
-      if (
-        typeof key === 'string' &&
-        !isUnsafeIconKey(key) &&
-        SAFE_ID_RE.test(key)
-      ) {
-        allowedIds.set(key, `${prefix}${key}`)
-      }
+      if (isSafeId(key)) allowedIds.set(key, `${prefix}${key}`)
     }
   } else if (rawIcons && typeof rawIcons === 'object') {
     const iconMap = rawIcons as Record<string, string>
     for (const key of Object.keys(iconMap)) {
       const target = iconMap[key]
-      if (
-        !isUnsafeIconKey(key) &&
-        SAFE_ID_RE.test(key) &&
-        typeof target === 'string' &&
-        SAFE_ID_RE.test(target)
-      ) {
-        allowedIds.set(key, target)
-      }
+      if (isSafeId(key) && isSafeId(target)) allowedIds.set(key, target)
     }
   }
 
   const hasExplicitIcons = options.icons !== undefined
+  const canMatch = (ref: {
+    valid: boolean
+    collection: string
+    name: string
+  }) =>
+    baseHrefValid &&
+    ref.valid &&
+    ref.collection === collection &&
+    isSafeId(ref.name)
 
   return defineIconAdapter({
     name: adapterName,
     priority: options.priority ?? 0,
-    supports: (ref) => {
-      if (
-        !ref.valid ||
-        ref.collection !== collection ||
-        isUnsafeIconKey(ref.name) ||
-        !SAFE_ID_RE.test(ref.name)
-      ) {
-        return false
-      }
-      if (hasExplicitIcons && !allowedIds.has(ref.name)) return false
-      return true
-    },
+    supports: (ref) =>
+      canMatch(ref) && (!hasExplicitIcons || allowedIds.has(ref.name)),
     resolve: (ref) => {
-      if (
-        !ref.valid ||
-        ref.collection !== collection ||
-        isUnsafeIconKey(ref.name) ||
-        !SAFE_ID_RE.test(ref.name)
-      ) {
-        return null
-      }
+      if (!canMatch(ref)) return null
       const symbolId = hasExplicitIcons
         ? allowedIds.get(ref.name)
         : `${prefix}${ref.name}`
       if (!symbolId || !SAFE_ID_RE.test(symbolId)) return null
       const safeHref = isSafeSpriteHref(`${baseHref}#${symbolId}`)
-      if (!safeHref) return null
-      return {
-        format: 'sprite',
-        collection: ref.collection,
-        name: ref.name,
-        href: safeHref,
-        viewBox: defaultViewBox,
-      }
+      return safeHref
+        ? {
+            format: 'sprite',
+            collection: ref.collection,
+            name: ref.name,
+            href: safeHref,
+            viewBox: defaultViewBox,
+          }
+        : null
     },
   })
 }

@@ -11,9 +11,11 @@ import {
 import {
   DEFAULT_ICON_VIEW_BOX,
   extractSvgBodyAndViewBox,
+  isSafeSpriteHref,
   sanitizeSvg,
   sanitizeViewBox,
 } from './sanitizeSvg'
+import { isSafeClassName } from './cssProvider'
 import { isVueComponentObject } from './vueProvider'
 
 export type PXNpmIconEntry =
@@ -38,6 +40,8 @@ const VALID_FORMATS = new Set<PXIconFormat>([
   'css',
   'font',
 ])
+const MAX_DEFAULT_DEPTH = 4
+const trimStr = (v: unknown): string => (typeof v === 'string' ? v.trim() : '')
 
 function isIconDefinition(value: unknown): value is PXIconDefinition {
   if (!value || typeof value !== 'object') return false
@@ -51,18 +55,9 @@ function isIconDefinition(value: unknown): value is PXIconDefinition {
 export function createNpmPackageProvider(
   options: PXNpmPackageProviderOptions,
 ): PXIconAdapter {
-  const collection =
-    typeof options.collection === 'string' && options.collection.trim()
-      ? options.collection.trim()
-      : DEFAULT_ICON_COLLECTION
-  const pkgLabel =
-    typeof options.packageName === 'string' && options.packageName.trim()
-      ? options.packageName.trim()
-      : collection
+  const collection = trimStr(options.collection) || DEFAULT_ICON_COLLECTION
   const adapterName =
-    typeof options.name === 'string' && options.name.trim()
-      ? options.name.trim()
-      : `npm:${pkgLabel}`
+    trimStr(options.name) || `npm:${trimStr(options.packageName) || collection}`
   const defaultViewBox = sanitizeViewBox(
     options.defaultViewBox,
     DEFAULT_ICON_VIEW_BOX,
@@ -78,31 +73,86 @@ export function createNpmPackageProvider(
     for (const key of Object.keys(options.icons)) {
       if (isUnsafeIconKey(key)) continue
       const entry = options.icons[key]
-      if (entry !== undefined && entry !== null) {
-        entries.set(key, entry)
+      if (entry != null) entries.set(key, entry)
+    }
+  }
+
+  function sanitizeDefinition(
+    raw: PXIconDefinition,
+    ref: PXIconSource,
+  ): PXIconDefinition | null {
+    const base: PXIconDefinition = {
+      format: raw.format,
+      collection: trimStr(raw.collection) || ref.collection,
+      name: trimStr(raw.name) || ref.name,
+    }
+    const label = trimStr(raw.label)
+    if (label) base.label = label
+    if (raw.viewBox !== undefined) {
+      base.viewBox = sanitizeViewBox(raw.viewBox, defaultViewBox)
+    }
+
+    if (raw.format === 'svg') {
+      if (typeof raw.body !== 'string') return null
+      const body = sanitize ? sanitizeSvg(raw.body) : raw.body
+      if (sanitize && !body) return null
+      return { ...base, body }
+    }
+    if (raw.format === 'sprite') {
+      const href = isSafeSpriteHref(raw.href)
+      return href ? { ...base, href } : null
+    }
+    if (raw.format === 'css') {
+      return isSafeClassName(raw.className)
+        ? { ...base, className: raw.className.trim() }
+        : null
+    }
+    if (raw.format === 'font') {
+      if (typeof raw.glyph !== 'string' || !raw.glyph) return null
+      if (raw.className !== undefined && !isSafeClassName(raw.className)) {
+        return null
+      }
+      return {
+        ...base,
+        glyph: raw.glyph,
+        ...(raw.className !== undefined
+          ? { className: raw.className.trim() }
+          : {}),
       }
     }
+    if (
+      raw.format === 'component' &&
+      (isVueComponentObject(raw.component) ||
+        typeof raw.component === 'function')
+    ) {
+      return {
+        ...base,
+        component: raw.component,
+        ...(isSafeClassName(raw.className)
+          ? { className: raw.className.trim() }
+          : {}),
+      }
+    }
+    return null
   }
 
   function normalizeValue(
     raw: unknown,
     ref: PXIconSource,
     allowFunctionComponent: boolean,
+    depth = 0,
+    seen = new Set<object>(),
   ): PXIconDefinition | null {
     if (raw === null || raw === undefined) return null
     if (customNormalize) {
-      try {
-        return customNormalize(raw, ref)
-      } catch {
-        return null
-      }
+      return customNormalize(raw, ref)
     }
     if (typeof raw === 'string') {
       const extracted = extractSvgBodyAndViewBox(raw, {
         defaultViewBox,
         sanitize,
       })
-      if (!extracted) return null
+      if (!extracted || (sanitize && !extracted.body)) return null
       return {
         format: 'svg',
         collection: ref.collection,
@@ -112,18 +162,7 @@ export function createNpmPackageProvider(
       }
     }
     if (isIconDefinition(raw)) {
-      const normalized: PXIconDefinition = {
-        ...raw,
-        collection: raw.collection ?? ref.collection,
-        name: raw.name ?? ref.name,
-      }
-      if (raw.format === 'svg' && typeof raw.body === 'string' && sanitize) {
-        normalized.body = sanitizeSvg(raw.body)
-      }
-      if (raw.viewBox !== undefined) {
-        normalized.viewBox = sanitizeViewBox(raw.viewBox, defaultViewBox)
-      }
-      return normalized
+      return sanitizeDefinition(raw, ref)
     }
     if (
       isVueComponentObject(raw) ||
@@ -137,14 +176,32 @@ export function createNpmPackageProvider(
         component: raw,
       }
     }
-    if (typeof raw === 'object' && 'default' in raw) {
-      return normalizeValue(
-        (raw as { default: unknown }).default,
-        ref,
-        allowFunctionComponent,
-      )
+    if (typeof raw === 'object') {
+      if (depth >= MAX_DEFAULT_DEPTH || seen.has(raw)) return null
+      if (Object.hasOwn(raw, 'default')) {
+        seen.add(raw)
+        return normalizeValue(
+          (raw as { default: unknown }).default,
+          ref,
+          allowFunctionComponent,
+          depth + 1,
+          seen,
+        )
+      }
     }
     return null
+  }
+
+  function safeNormalize(
+    raw: unknown,
+    ref: PXIconSource,
+    allowFunctionComponent: boolean,
+  ): PXIconDefinition | null {
+    try {
+      return normalizeValue(raw, ref, allowFunctionComponent)
+    } catch {
+      return null
+    }
   }
 
   return defineIconAdapter({
@@ -165,7 +222,7 @@ export function createNpmPackageProvider(
       }
       const entry = entries.get(ref.name)
       if (entry === undefined || typeof entry === 'function') return null
-      return normalizeValue(entry, ref, false)
+      return safeNormalize(entry, ref, false)
     },
     load: async (ref) => {
       if (
@@ -180,17 +237,17 @@ export function createNpmPackageProvider(
         if (typeof entry === 'function') {
           try {
             const loaded = await (entry as () => Promise<unknown>)()
-            return normalizeValue(loaded, ref, true)
+            return safeNormalize(loaded, ref, true)
           } catch {
             return null
           }
         }
-        return normalizeValue(entry, ref, false)
+        return safeNormalize(entry, ref, false)
       }
       if (!customLoader) return null
       try {
         const loaded = await customLoader(ref.name, ref)
-        return normalizeValue(loaded, ref, true)
+        return safeNormalize(loaded, ref, true)
       } catch {
         return null
       }

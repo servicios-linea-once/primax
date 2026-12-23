@@ -195,5 +195,74 @@ describe('createIconifyProvider (ICON.017)', () => {
     // Invalid prefix/name characters rejected without fetch
     expect(await online.load?.(parseIconName('mdi:../secret'))).toBeNull()
     expect(mockFetch).toHaveBeenCalledTimes(2)
+
+    // fetch is called with redirect: 'error'
+    expect(mockFetch).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('https://icons.example.test/mdi.json?icons=home'),
+      { redirect: 'error' },
+    )
+
+    // apiUrl with userinfo, query, or hash is rejected without fetching
+    for (const badUrl of [
+      'https://user:pass@icons.example.test',
+      'https://icons.example.test/api?token=1',
+      'https://icons.example.test/api#frag',
+    ]) {
+      const badFetch = vi.fn()
+      const badAdapter = createIconifyProvider({
+        apiUrl: badUrl,
+        fetch: badFetch as unknown as typeof fetch,
+      })
+      expect(await badAdapter.load?.(parseIconName('mdi:home'))).toBeNull()
+      expect(badFetch).not.toHaveBeenCalled()
+    }
+  })
+
+  it('isolates circular/throwing default exports and validates pre-shaped PXIconDefinition objects in npmPackageProvider', async () => {
+    const circular: Record<string, unknown> = {}
+    circular.default = circular
+
+    const throwingMod = Object.defineProperty({}, 'default', {
+      enumerable: true,
+      get() {
+        throw new Error('getter boom')
+      },
+    })
+
+    const adapter = createNpmPackageProvider({
+      collection: 'sec',
+      icons: {
+        circular,
+        throwing: throwingMod,
+        badSprite: { format: 'sprite', href: 'javascript:alert(1)' },
+        badCss: { format: 'css', className: 'bad;color:red' },
+        badFont: { format: 'font', glyph: '!', className: 'bad{color:red}' },
+        dirtySvg: {
+          format: 'svg',
+          body: '<script>x()</script><path d="M1 1"/>',
+          attrs: { onclick: 'evil()' },
+        },
+        strippedOnly: '<script>evil()</script>',
+      },
+    })
+
+    expect(adapter.resolve?.(parseIconName('sec:circular'))).toBeNull()
+    expect(await adapter.load?.(parseIconName('sec:circular'))).toBeNull()
+    expect(adapter.resolve?.(parseIconName('sec:throwing'))).toBeNull()
+    expect(await adapter.load?.(parseIconName('sec:throwing'))).toBeNull()
+    expect(adapter.resolve?.(parseIconName('sec:badSprite'))).toBeNull()
+    expect(adapter.resolve?.(parseIconName('sec:badCss'))).toBeNull()
+    expect(adapter.resolve?.(parseIconName('sec:badFont'))).toBeNull()
+    expect(adapter.resolve?.(parseIconName('sec:strippedOnly'))).toBeNull()
+
+    const dirtySvg = adapter.resolve?.(parseIconName('sec:dirtySvg'))
+    expect(dirtySvg).toEqual({
+      format: 'svg',
+      collection: 'sec',
+      name: 'dirtySvg',
+      body: '<path d="M1 1"/>',
+    })
+    expect(dirtySvg?.attrs).toBeUndefined()
   })
 })
