@@ -1,6 +1,8 @@
 import { ICON_SIZE_MAP } from './config'
 import {
   defineComponent,
+  onMounted,
+  shallowRef,
   h,
   type Component,
   type PropType,
@@ -12,6 +14,7 @@ import {
   type PXIconSize,
 } from './contracts'
 import { resolveIconA11y } from './a11y'
+import { createIconLoader } from './loader'
 import { usePXIcons } from './provider'
 
 import {
@@ -115,6 +118,7 @@ export const PXIcon = defineComponent({
       >,
       default: undefined,
     },
+    lazy: { type: Boolean, default: false },
     spin: {
       type: Boolean,
       default: false,
@@ -123,13 +127,26 @@ export const PXIcon = defineComponent({
   setup(props, { attrs }) {
     const context = usePXIcons()
 
-    return () => {
-      const resolved = context.resolve(props.name, {
-        fallback: props.fallback,
+    const loaded = shallowRef<PXIconDefinition | null>(null)
+    const resolve = () =>
+      context.resolve(props.name, { fallback: props.fallback })
+    onMounted(async () => {
+      if (!props.lazy || typeof props.name !== 'string') return
+      const sync = resolve()
+      if (!sync.ref.valid || (sync.found && sync.source !== 'fallback')) return
+      const result = await createIconLoader(context).load(props.name, {
+        fallback: null,
       })
-      if (!resolved.found || !resolved.definition) return null
+      loaded.value = result.definition
+    })
 
-      const def = resolved.definition
+    return () => {
+      const resolved = resolve()
+      const def =
+        resolved.found && resolved.source !== 'fallback'
+          ? resolved.definition
+          : (loaded.value ?? resolved.definition)
+      if (!def) return null
       const safeAttrs = filterIconAttrs(attrs)
       const px = resolveIconSize(props.size, context.config.defaultSize)
       const strokeW = props.strokeWidth ?? context.config.defaultStrokeWidth
