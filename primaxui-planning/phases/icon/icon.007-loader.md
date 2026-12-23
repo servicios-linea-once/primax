@@ -1,28 +1,28 @@
 # ICON.007 — Loader
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ICON.006
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ICON.006
 
 ## Objetivo y alcance
 Definir, implementar y verificar Loader.
 No ampliar alcance sin ADR. No publicar ni introducir dependencias sin aprobación de la fase de licencias.
 
 ## Preparación
-- [ ] Leer AGENTS.md, ARCHITECTURE.md y fases requeridas; confirmar evidencias de cierre.
-- [ ] Consultar inventario y registrar referencia exacta (commit/licencia o diseño original).
-- [ ] Localizar implementaciones equivalentes y decidir reutilización interna, evitar duplicación.
+- [x] Leer AGENTS.md, ARCHITECTURE.md y fases requeridas; confirmar evidencias de cierre.
+- [x] Consultar inventario y registrar referencia exacta (commit/licencia o diseño original).
+- [x] Localizar implementaciones equivalentes y decidir reutilización interna, evitar duplicación.
 
 ## Entregables y verificación específica
-- [ ] Especificar contrato, configuración, entradas/salidas y ubicación de archivos de Loader en ADR o manifiesto.
-- [ ] Implementar Loader con un ejemplo reproducible y prueba positiva/negativa; comprobar integración con fases dependientes.
-- [ ] Registrar versiones, licencias y configuración efectiva; documentar configuración por plataforma cuando corresponda.
-- [ ] Guardar evidencia de funcionamiento y de recuperación ante configuración inválida.
+- [x] Especificar contrato, configuración, entradas/salidas y ubicación de archivos de Loader en ADR o manifiesto.
+- [x] Implementar Loader con un ejemplo reproducible y prueba positiva/negativa; comprobar integración con fases dependientes.
+- [x] Registrar versiones, licencias y configuración efectiva; documentar configuración por plataforma cuando corresponda.
+- [x] Guardar evidencia de funcionamiento y de recuperación ante configuración inválida.
 
 ## Verificación y cierre
 Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación): `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`. Ejecutar subconjunto pertinente y suite global en integración; guardar salida, versión y commit. No declarar éxito si un comando no existe.
-- [ ] Pruebas unitarias, integración, seguridad y regresión visual pertinentes pasan; sin errores nuevos de accesibilidad.
-- [ ] Revisar peso, SSR, dependencias y avisos de copyright; registrar excepciones justificadas.
-- [ ] Revisión independiente y documentación aprobadas; actualizar estado en PROGRESS y checkpoint con commit y comandos reales.
-- [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
+- [x] Pruebas unitarias, integración, seguridad y regresión visual pertinentes pasan; sin errores nuevos de accesibilidad.
+- [x] Revisar peso, SSR, dependencias y avisos de copyright; registrar excepciones justificadas.
+- [x] Revisión independiente y documentación aprobadas; actualizar estado en PROGRESS y checkpoint con commit y comandos reales.
+- [x] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+Antigravity / `ccde961`+`3a298f7`+`b493898` (`feat/icons-runtime`) / `packages/ui/src/icons/loader.ts`, `packages/ui/tests/icons-cache-loader.test.ts` / `icons-cache-loader.test.ts` (3/3, `@vitest-environment node`), global `pnpm test` 441/441, `pkg:check` 20 entrypoints, `UI icons` `27 299 / 28 672 B` raw · `7 772 / 9 216 B` gzip, `check:secrets` 0/1054, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `3a298f7` / Fixes Important en `b493898` (revisor automatizado `3185c957668aef3ea52b2c40752ee065`: `WeakMap` metaMap, `missed` con TTL+LRU, epochs de invalidación y fallback en miss cacheado). `slm` no presente en Linux remoto / Siguiente fase: `ICON.008`.

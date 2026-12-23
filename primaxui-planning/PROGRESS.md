@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 118. En curso: 16. Pendientes: 566. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.005` en `feat/icons` (`001e6f2`).
+Plan: 700 fases, 310 componentes. Completadas: 123. En curso: 16. Pendientes: 561. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.010` en `feat/icons-runtime` (`b493898`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -127,11 +127,11 @@ Plan: 700 fases, 310 componentes. Completadas: 118. En curso: 16. Pendientes: 56
 | ICON.003 | COMPLETADA | Antigravity | `19693bf`+`50ed0fa` (`feat/icons`) · [Provider](phases/icon/icon.003-provider.md) · `deps: [ICON.002]` cerrada. `icons-provider.test.ts` (2/2, `@vitest-environment node`, `renderToString`). `createIconContext`, `providePXIcons`, `usePXIcons`, `PXIconProvider` SSR-safe con herencia sin mutar al padre. |
 | ICON.004 | COMPLETADA | Antigravity | `43a0abf`+`50ed0fa` (`feat/icons`) · [Adapter](phases/icon/icon.004-adapter.md) · `deps: [ICON.003]` cerrada. `icons-adapter-resolver.test.ts` (3/3, `@vitest-environment node`). `defineIconAdapter`, `createStaticMapAdapter`, `createSvgBodyAdapter`, `createAdapterManager` (prioridad y aislamiento de errores/rechazos). |
 | ICON.005 | COMPLETADA | Antigravity | `43a0abf`+`50ed0fa`+`001e6f2` (`feat/icons`) · [Resolver](phases/icon/icon.005-resolver.md) · `deps: [ICON.004]` cerrada. `icons-adapter-resolver.test.ts` (3/3, incl. regresión fallback async-only) + `@primaxui/ui/icons` (`13 908 / 16 384 B` raw · `3 699 / 5 120 B` gzip, `pkg:check` 20 entrypoints, `pnpm test` 432/432, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `50ed0fa`). |
-| ICON.006 | PENDIENTE | — | — |
-| ICON.007 | PENDIENTE | — | — |
-| ICON.008 | PENDIENTE | — | — |
-| ICON.009 | PENDIENTE | — | — |
-| ICON.010 | PENDIENTE | — | — |
+| ICON.006 | COMPLETADA | Antigravity | `e48ec39`+`b493898` (`feat/icons-runtime`) · [Renderer](phases/icon/icon.006-renderer.md) · `deps: [ICON.005]` cerrada. `icons-renderer.test.ts` (4/4, `@vitest-environment node`, `renderToString`). `PXIcon` VNode SVG allowlist sin `innerHTML`/`v-html`, `inheritAttrs: false`, tamaños `2xs`–`3xl`, filtro comentarios/CDATA y `url(...)` externos, ARIA autoritativo. |
+| ICON.007 | COMPLETADA | Antigravity | `ccde961`+`b493898` (`feat/icons-runtime`) · [Loader](phases/icon/icon.007-loader.md) · `deps: [ICON.006]` cerrada. `icons-cache-loader.test.ts` (3/3, `@vitest-environment node`). `createIconLoader` con deduplicación *in-flight*, `WeakMap` de metadatos, `missed` acotado TTL+LRU, epochs de invalidación y bypass de miss con `fallback` no nulo. |
+| ICON.008 | COMPLETADA | Antigravity | `ccde961`+`3a298f7` (`feat/icons-runtime`) · [Cache](phases/icon/icon.008-cache.md) · `deps: [ICON.007]` cerrada. `icons-cache-loader.test.ts` (3/3, `@vitest-environment node`). `createIconCache` LRU/TTL acotado en memoria con `get`/`set`/`has`/`delete`/`clear`/`stats` y expiración perezosa. |
+| ICON.009 | COMPLETADA | Antigravity | `e43181c`+`3a298f7` (`feat/icons-runtime`) · [Alias semánticos](phases/icon/icon.009-alias-sem-nticos.md) · `deps: [ICON.008]` cerrada. `icons-aliases-fallback.test.ts` (2/2, `@vitest-environment node`). `SEMANTIC_ICON_ALIASES` y `registerSemanticAliases` (omite 6 mapeos identidad en misma colección: 14 misma / 20 cruzada). |
+| ICON.010 | COMPLETADA | Antigravity | `e43181c`+`3a298f7`+`b493898` (`feat/icons-runtime`) · [Fallback local original](phases/icon/icon.010-fallback-local-original.md) · `deps: [ICON.009]` cerrada. `icons-aliases-fallback.test.ts` (2/2) + `@primaxui/ui/icons` (`27 299 / 28 672 B` raw · `7 772 / 9 216 B` gzip, `pkg:check` 20 entrypoints, `pnpm test` 441/441, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `3a298f7`). |
 | ICON.011 | PENDIENTE | — | — |
 | ICON.012 | PENDIENTE | — | — |
 | ICON.013 | PENDIENTE | — | — |
