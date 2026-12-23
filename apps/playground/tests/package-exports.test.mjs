@@ -15,6 +15,7 @@ const publicEntrypoints = {
     './data',
     './utils',
     './runtime',
+    './icons',
     '.',
     './headless',
     './style.css',
@@ -335,6 +336,33 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   assert.ok(
     !/from ['"]vue['"]|headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|useGestures|useVirtualList|createLayerManager|ariaHideOutside|createPrimaxConfig|createDataEngine|createSelectionEngine|reducedMotion|customization|tailwind-variants/.test(
       runtimeCode,
+    ),
+  )
+  const icons = await import('@primaxui/ui/icons')
+  assert.equal(icons.PXIconProvider.name, 'PXIconProvider')
+  for (const name of [
+    'isUnsafeIconKey',
+    'parseIconName',
+    'createIconRegistry',
+    'defineIconAdapter',
+    'createStaticMapAdapter',
+    'createSvgBodyAdapter',
+    'createAdapterManager',
+    'resolveIcon',
+    'resolveIconAsync',
+    'createIconContext',
+    'providePXIcons',
+    'usePXIcons',
+  ]) {
+    assert.equal(typeof icons[name], 'function')
+  }
+  const iconsCode = await collectCode(
+    new URL(import.meta.resolve('@primaxui/ui/icons')),
+  )
+  assert.ok(!iconsCode.includes('.css'))
+  assert.ok(
+    !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|useGestures|useVirtualList|createLayerManager|ariaHideOutside|createPrimaxConfig|createDataEngine|createSelectionEngine|createKeyboardEngine|reducedMotion|customization|tailwind-variants/.test(
+      iconsCode,
     ),
   )
 })

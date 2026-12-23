@@ -25,6 +25,7 @@ import { useA11yEngine, useLayer } from '@primaxui/ui/engine'
 import { createPrimaxConfig, createTokenEngine } from '@primaxui/ui/core'
 import { createLocaleEngine, createStorageEngine } from '@primaxui/ui/utils'
 import { createKeyboardEngine, sanitizeUrl } from '@primaxui/ui/runtime'
+import { PXIconProvider, createIconContext } from '@primaxui/ui/icons'
 
 const name = ref('')
 const open = ref(false)
@@ -51,6 +52,8 @@ void createLocaleEngine({ locale: 'es' })
 void createStorageEngine()
 void createKeyboardEngine()
 void sanitizeUrl('https://example.com')
+void createIconContext()
+void PXIconProvider
 void virtualList
 void dragProps
 void dropZoneProps

@@ -36,7 +36,10 @@ function lookupConfigAlias(
   defaultCollection: string,
 ): string | null {
   if (!aliases || typeof aliases !== 'object') return null
-  if (!isUnsafeIconKey(ref.canonical) && Object.hasOwn(aliases, ref.canonical)) {
+  if (
+    !isUnsafeIconKey(ref.canonical) &&
+    Object.hasOwn(aliases, ref.canonical)
+  ) {
     const target = aliases[ref.canonical]
     if (typeof target === 'string') return target
   }

@@ -71,6 +71,13 @@ import {
   sanitizeUrl,
   type PXRuntimeBreakpoint,
 } from '@primaxui/ui/runtime'
+import {
+  PXIconProvider,
+  createIconContext,
+  createIconRegistry,
+  parseIconName,
+  type PXIconFormat,
+} from '@primaxui/ui/icons'
 import type { PXButtonProps } from '@primaxui/ui'
 import type { MotionSpec } from '@primaxui/motion'
 import { createMotionPlugin } from '@primaxui/motion/vue'
@@ -253,3 +260,14 @@ void safeHref
 // @ts-expect-error PXRuntimeBreakpoint uses declared literal union.
 const invalidBp: PXRuntimeBreakpoint = '3xl'
 void invalidBp
+
+const iconCtx = createIconContext({ registry: createIconRegistry() })
+const iconRef = parseIconName('lucide:check')
+const iconFmt: PXIconFormat = 'svg'
+void iconCtx
+void iconRef
+void iconFmt
+void PXIconProvider
+// @ts-expect-error PXIconFormat uses declared literal union.
+const invalidIconFmt: PXIconFormat = 'png'
+void invalidIconFmt

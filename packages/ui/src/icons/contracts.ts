@@ -46,16 +46,15 @@ export interface PXIconProviderConfig {
 
 export const DEFAULT_ICON_COLLECTION = 'px'
 
-export const DEFAULT_ICON_CONFIG: Readonly<PXIconProviderConfig> = Object.freeze(
-  {
+export const DEFAULT_ICON_CONFIG: Readonly<PXIconProviderConfig> =
+  Object.freeze({
     defaultCollection: DEFAULT_ICON_COLLECTION,
     aliases: Object.freeze({}),
     fallback: null,
     defaultSize: 'md',
     defaultStrokeWidth: 2,
     decorativeByDefault: true,
-  },
-)
+  })
 
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 

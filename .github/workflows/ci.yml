@@ -112,6 +112,8 @@ jobs:
           test -f "$consumer/node_modules/@primaxui/ui/dist/utils/index.d.ts"
           test -f "$consumer/node_modules/@primaxui/ui/dist/runtime.js"
           test -f "$consumer/node_modules/@primaxui/ui/dist/runtime/index.d.ts"
+          test -f "$consumer/node_modules/@primaxui/ui/dist/icons.js"
+          test -f "$consumer/node_modules/@primaxui/ui/dist/icons/index.d.ts"
           test -f "$consumer/node_modules/@primaxui/ui/dist/palettes.css"
           node --test "$consumer/tests/package-exports.test.mjs"
           pnpm --filter @primaxui/playground exec vue-tsc --noEmit -p "$consumer"

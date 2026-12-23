@@ -64,6 +64,10 @@
       "types": "./dist/runtime/index.d.ts",
       "import": "./dist/runtime.js"
     },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons.js"
+    },
     "./style.css": "./dist/style.css",
     "./palettes.css": "./dist/palettes.css"
   },

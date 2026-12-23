@@ -20,6 +20,7 @@ export default defineConfig({
         data: 'src/data/index.ts',
         utils: 'src/utils/index.ts',
         runtime: 'src/runtime/index.ts',
+        icons: 'src/icons/index.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

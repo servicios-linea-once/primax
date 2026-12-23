@@ -217,8 +217,8 @@ describe('icon resolver', () => {
     expect(asyncRes.found).toBe(true)
     expect(asyncRes.source).toBe('adapter')
     expect(asyncRes.adapterName).toBe('only-async')
-    expect(
-      (await resolveIconAsync('ext:fail', asyncCtx)).source,
-    ).toBe('missing')
+    expect((await resolveIconAsync('ext:fail', asyncCtx)).source).toBe(
+      'missing',
+    )
   })
 })

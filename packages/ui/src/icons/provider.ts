@@ -101,7 +101,10 @@ export function createIconContext(
   options: PXIconProviderOptions = {},
   parent?: PXIconContext | null,
 ): PXIconContext {
-  const config = mergeConfig(parent?.config ?? DEFAULT_ICON_CONFIG, options.config)
+  const config = mergeConfig(
+    parent?.config ?? DEFAULT_ICON_CONFIG,
+    options.config,
+  )
   const registry =
     options.registry ??
     parent?.registry ??
