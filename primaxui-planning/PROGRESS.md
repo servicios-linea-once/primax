@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 108. En curso: 16. Pendientes: 576. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ENG.015` en `feat/utils` (`a967cdf`).
+Plan: 700 fases, 310 componentes. Completadas: 113. En curso: 16. Pendientes: 571. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ENG.020` en `feat/runtime` (`5b925f2`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -117,11 +117,11 @@ Plan: 700 fases, 310 componentes. Completadas: 108. En curso: 16. Pendientes: 57
 | ENG.013 | COMPLETADA | Antigravity | `8d85ba8`+`a967cdf` (`feat/utils`) · [Locale engine](phases/eng/eng.013-locale-engine.md) · `deps: [ENG.012]` cerrada. `utils-locale.test.ts` (2/2, `@vitest-environment node`). `createLocaleEngine` (catálogos seguros, interpolación `Object.hasOwn`, `Intl` con fallback; `formatDate(new Date(NaN))` devuelve `'Invalid Date'`). |
 | ENG.014 | COMPLETADA | Antigravity | `8d85ba8`+`a967cdf` (`feat/utils`) · [Pass through engine](phases/eng/eng.014-pass-through-engine.md) · `deps: [ENG.013]` cerrada. `utils-pass-through.test.ts` (3/3, `@vitest-environment node`). `resolvePassThrough`, `mergePassThrough`, `resolvePassThroughSlots` (`Object.hasOwn` en `reservedMap`, bloqueo de attrs/URLs/handlers string y claves de prototipo). |
 | ENG.015 | COMPLETADA | Antigravity | `9664f08`+`e666647`+`a967cdf` (`feat/utils`) · [Storage engine](phases/eng/eng.015-storage-engine.md) · `deps: [ENG.014]` cerrada. `utils-storage.test.ts` (2/2, `@vitest-environment node`) + `@primaxui/ui/utils` (`12 131 / 16 384 B` raw · `3 953 / 5 120 B` gzip, `pkg:check` 18 entrypoints, `pnpm test` 407/407, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `e666647`). |
-| ENG.016 | PENDIENTE | — | — |
-| ENG.017 | PENDIENTE | — | — |
-| ENG.018 | PENDIENTE | — | — |
-| ENG.019 | PENDIENTE | — | — |
-| ENG.020 | PENDIENTE | — | — |
+| ENG.016 | COMPLETADA | Antigravity | `a158d6b`+`5b925f2` (`feat/runtime`) · [Keyboard engine](phases/eng/eng.016-keyboard-engine.md) · `deps: [ENG.015]` cerrada. `runtime-keyboard.test.ts` (4/4, `@vitest-environment node`). `normalizeKeyCombo`, `matchesKeyCombo`, `isEditableTarget`, `createKeyboardEngine` (`Mod+K`, `'+'`/`'Ctrl++'`/`' '`, scopes, prioridad, secuencias con timeout y reset en match). |
+| ENG.017 | COMPLETADA | Antigravity | `8cace2f`+`5b925f2` (`feat/runtime`) · [State engine](phases/eng/eng.017-state-engine.md) · `deps: [ENG.016]` cerrada. `runtime-state.test.ts` (4/4, `@vitest-environment node`). `createStateStore` (pub/sub snapshot, `select`, undo/redo acotado) y `createStateMachine` (transiciones atómicas `reduce` antes de mutar `state`, `Object.hasOwn`). |
+| ENG.018 | COMPLETADA | Antigravity | `6bfa968`+`447edc8` (`feat/runtime`) · [Export engine](phases/eng/eng.018-export-engine.md) · `deps: [ENG.017]` cerrada. `runtime-export.test.ts` (2/2, `@vitest-environment node`). `exportToCsv`/`exportToTsv`/`exportToJson` (RFC 4180, BOM opcional, neutralización de fórmulas y serialización segura). |
+| ENG.019 | COMPLETADA | Antigravity | `6bfa968`+`447edc8` (`feat/runtime`) · [Responsive engine](phases/eng/eng.019-responsive-engine.md) · `deps: [ENG.018]` cerrada. `runtime-responsive.test.ts` (3/3, `@vitest-environment node`). `DEFAULT_BREAKPOINTS` Tailwind v4, `resolveBreakpoint`, `isBreakpointAtLeast`, `resolveResponsiveValue` (mobile-first falsy-safe), `resolveResponsiveClasses`, `createMediaMatcher`. |
+| ENG.020 | COMPLETADA | Antigravity | `7bdd03b`+`447edc8`+`5b925f2` (`feat/runtime`) · [Security utilities](phases/eng/eng.020-security-utilities.md) · `deps: [ENG.019]` cerrada. `runtime-security.test.ts` (4/4, `@vitest-environment node`) + `@primaxui/ui/runtime` (`13 757 / 16 384 B` raw · `4 724 / 5 120 B` gzip, `pkg:check` 19 entrypoints, `pnpm test` 424/424, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `447edc8`). |
 | ICON.001 | PENDIENTE | — | — |
 | ICON.002 | PENDIENTE | — | — |
 | ICON.003 | PENDIENTE | — | — |
