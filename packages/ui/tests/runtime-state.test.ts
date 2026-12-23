@@ -153,4 +153,30 @@ describe('stateEngine', () => {
     expect(m2Events).toEqual(['open:1', 'idle:1', 'idle:0'])
     unsub()
   })
+
+  it('keeps state and context atomic when a transition reduce function throws', () => {
+    const fsm = createStateMachine<'idle' | 'active', 'GO', { ok: boolean }>({
+      initial: 'idle',
+      context: { ok: true },
+      states: {
+        idle: {
+          on: {
+            GO: {
+              target: 'active',
+              reduce: () => {
+                throw new Error('boom')
+              },
+            },
+          },
+        },
+        active: {},
+      },
+    })
+    const listener = vi.fn()
+    fsm.subscribe(listener)
+    expect(() => fsm.send('GO')).toThrow('boom')
+    expect(fsm.getState()).toBe('idle')
+    expect(fsm.getContext()).toEqual({ ok: true })
+    expect(listener).not.toHaveBeenCalled()
+  })
 })

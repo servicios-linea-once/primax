@@ -178,8 +178,9 @@ export function createStateMachine<
     if (!tr || !Object.hasOwn(config.states, tr.target)) return false
     if (tr.guard && !tr.guard(context, event, payload)) return false
     const prevState = state
+    const nextContext = tr.reduce ? tr.reduce(context, event, payload) : context
     state = tr.target
-    if (tr.reduce) context = tr.reduce(context, event, payload)
+    context = nextContext
     notify(state, context, prevState, event)
     return true
   }

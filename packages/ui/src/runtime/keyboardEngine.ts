@@ -105,29 +105,38 @@ export function normalizeKeyCombo(
   let meta = false
   let key = ''
 
-  const tokens = combo.split('+').map((t) => t.trim())
-  for (const token of tokens) {
-    if (!token) continue
-    const lower = token.toLowerCase()
-    if (lower === 'mod') {
-      if (isMac) meta = true
-      else ctrl = true
-    } else if (lower === 'ctrl' || lower === 'control') {
-      ctrl = true
-    } else if (lower === 'alt' || lower === 'option' || lower === 'opt') {
-      alt = true
-    } else if (lower === 'shift') {
-      shift = true
-    } else if (
-      lower === 'meta' ||
-      lower === 'cmd' ||
-      lower === 'command' ||
-      lower === 'win'
-    ) {
-      meta = true
-    } else {
-      key = normalizeKeyToken(token)
+  if (combo === ' ') {
+    key = 'space'
+  } else if (combo.trim() === '+') {
+    key = '+'
+  } else {
+    const hasTrailingPlus = combo.endsWith('++')
+    const rawCombo = hasTrailingPlus ? combo.slice(0, -1) : combo
+    const tokens = rawCombo.split('+').map((t) => (t === ' ' ? ' ' : t.trim()))
+    for (const token of tokens) {
+      if (!token) continue
+      const lower = token.toLowerCase()
+      if (lower === 'mod') {
+        if (isMac) meta = true
+        else ctrl = true
+      } else if (lower === 'ctrl' || lower === 'control') {
+        ctrl = true
+      } else if (lower === 'alt' || lower === 'option' || lower === 'opt') {
+        alt = true
+      } else if (lower === 'shift') {
+        shift = true
+      } else if (
+        lower === 'meta' ||
+        lower === 'cmd' ||
+        lower === 'command' ||
+        lower === 'win'
+      ) {
+        meta = true
+      } else {
+        key = normalizeKeyToken(token)
+      }
     }
+    if (hasTrailingPlus) key = '+'
   }
 
   return {
@@ -202,12 +211,17 @@ export function createKeyboardEngine(
   function register(shortcut: PXShortcutRegistration): () => void {
     const id = shortcut.id
     if (!id || isUnsafeObjectKey(id)) return () => {}
-    const steps = shortcut.combo
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((part) => normalizeKeyCombo(part, { platform }).signature)
-    if (steps.length === 0) return () => {}
+    const parts =
+      shortcut.combo === ' '
+        ? [' ']
+        : shortcut.combo.trim().split(/\s+/).filter(Boolean)
+    if (parts.length === 0) return () => {}
+    const steps: string[] = []
+    for (const part of parts) {
+      const normalized = normalizeKeyCombo(part, { platform })
+      if (!normalized.key) return () => {}
+      steps.push(normalized.signature)
+    }
 
     const compiled: CompiledShortcut = {
       reg: shortcut,
@@ -270,7 +284,7 @@ export function createKeyboardEngine(
     for (const match of matches) {
       const result = match.reg.handler(event)
       if (result !== false) {
-        if (match.steps.length > 1) resetSequence()
+        resetSequence()
         return true
       }
     }

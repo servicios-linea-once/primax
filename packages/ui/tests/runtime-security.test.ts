@@ -107,4 +107,20 @@ describe('securityUtils', () => {
     expect(neutralizeFormula('ok')).toBe('ok')
     expect(neutralizeFormula('123')).toBe('123')
   })
+
+  it('blocks mixed slash/backslash protocol-relative URLs, strips control chars in output, and works with Array.map', () => {
+    expect(sanitizeUrl('/\\evil.example/x')).toBeNull()
+    expect(sanitizeUrl('\\/evil.example/x')).toBeNull()
+    expect(sanitizeUrl('/\t\\evil.example/x')).toBeNull()
+    expect(
+      sanitizeUrl('/\\evil.example/x', { allowProtocolRelative: true }),
+    ).toBeNull()
+    expect(sanitizeUrl('http\u0000s://example.com')).toBe('https://example.com')
+    expect(sanitizeUrl('/\u0000path')).toBe('/path')
+
+    expect([{ a: 1 }, { b: 2 }].map(stripUnsafeKeys)).toEqual([
+      { a: 1 },
+      { b: 2 },
+    ])
+  })
 })

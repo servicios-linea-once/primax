@@ -158,4 +158,35 @@ describe('keyboardEngine', () => {
     engine.clear()
     expect(engine.list()).toHaveLength(0)
   })
+
+  it('resets sequence when a single-key shortcut fires, handles literal +/space combos, and rejects empty-key combos', () => {
+    const calls: string[] = []
+    const engine = createKeyboardEngine({ sequenceTimeoutMs: 1000 })
+    engine.register({
+      id: 'seq',
+      combo: 'g d',
+      handler: () => void calls.push('gd'),
+    })
+    engine.register({
+      id: 'single',
+      combo: 'x',
+      handler: () => void calls.push('x'),
+    })
+    engine.dispatch({ key: 'g' })
+    expect(engine.dispatch({ key: 'x' })).toBe(true)
+    expect(engine.dispatch({ key: 'd' })).toBe(false)
+    expect(calls).toEqual(['x'])
+
+    expect(normalizeKeyCombo('+').signature).toBe('+')
+    expect(matchesKeyCombo({ key: '+' }, '+')).toBe(true)
+    expect(normalizeKeyCombo('Ctrl++').signature).toBe('ctrl++')
+    expect(matchesKeyCombo({ key: '+', ctrlKey: true }, 'Ctrl++')).toBe(true)
+    expect(matchesKeyCombo({ key: ' ' }, ' ')).toBe(true)
+
+    const badHandler = vi.fn()
+    engine.register({ id: 'bad', combo: 'Ctrl+', handler: badHandler })
+    expect(engine.list().map((s) => s.id)).not.toContain('bad')
+    expect(engine.dispatch({ key: '', ctrlKey: true })).toBe(false)
+    expect(badHandler).not.toHaveBeenCalled()
+  })
 })

@@ -28,10 +28,7 @@ function stripControlChars(value: string): string {
   return out
 }
 
-export function stripUnsafeKeys<T>(
-  value: T,
-  seen = new WeakMap<object, unknown>(),
-): T {
+function stripUnsafeKeysInner<T>(value: T, seen: WeakMap<object, unknown>): T {
   if (value === null || typeof value !== 'object') return value
   if (value instanceof Date || value instanceof RegExp) return value
   if (seen.has(value)) return seen.get(value) as T
@@ -40,7 +37,7 @@ export function stripUnsafeKeys<T>(
     const out: unknown[] = []
     seen.set(value, out)
     for (let i = 0; i < value.length; i += 1) {
-      out.push(stripUnsafeKeys(value[i], seen))
+      out.push(stripUnsafeKeysInner(value[i], seen))
     }
     return out as T
   }
@@ -49,9 +46,16 @@ export function stripUnsafeKeys<T>(
   seen.set(value, out)
   for (const key of Object.keys(value)) {
     if (isUnsafeObjectKey(key)) continue
-    out[key] = stripUnsafeKeys((value as Record<string, unknown>)[key], seen)
+    out[key] = stripUnsafeKeysInner(
+      (value as Record<string, unknown>)[key],
+      seen,
+    )
   }
   return out as T
+}
+
+export function stripUnsafeKeys<T>(value: T): T {
+  return stripUnsafeKeysInner(value, new WeakMap<object, unknown>())
 }
 
 export function safeJsonParse<T = unknown>(
@@ -111,8 +115,11 @@ export function sanitizeUrl(
   if (!normalized) return null
 
   const allowProtoRel = Boolean(options.allowProtocolRelative)
-  if (normalized.startsWith('//') || normalized.startsWith('\\\\')) {
-    return allowProtoRel && normalized.startsWith('//') ? trimmed : null
+  const slashNormalized = normalized.replace(/^[\\/]+/, (m) =>
+    m.replaceAll('\\', '/'),
+  )
+  if (slashNormalized.startsWith('//')) {
+    return allowProtoRel && normalized.startsWith('//') ? normalized : null
   }
 
   if (
@@ -122,7 +129,7 @@ export function sanitizeUrl(
     normalized.startsWith('#') ||
     normalized.startsWith('?')
   ) {
-    return trimmed
+    return normalized
   }
 
   const allowed = options.allowedProtocols
@@ -130,7 +137,7 @@ export function sanitizeUrl(
     : DEFAULT_PROTOCOLS
   try {
     const { protocol } = new URL(normalized, 'https://example.org/')
-    return allowed.has(protocol.toLowerCase()) ? trimmed : null
+    return allowed.has(protocol.toLowerCase()) ? normalized : null
   } catch {
     return null
   }
