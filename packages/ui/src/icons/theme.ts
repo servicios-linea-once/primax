@@ -20,7 +20,7 @@ export const DEFAULT_ICON_THEME: Readonly<PXIconTheme> = Object.freeze({
 
 const SAFE_VAR_KEY_RE = /^--px-icon-[a-z0-9-]+$/
 const UNSAFE_CSS_VALUE_RE =
-  /(?:javascript|vbscript|data)\s*:|expression\s*\(|url\s*\(|[;{}]/i
+  /(?:javascript|vbscript|data)\s*:|expression\s*\(|url\s*\(|[;{}\\]|\/\*|\*\//i
 const VALID_SIZE_TOKENS = new Set([
   '2xs',
   'xs',
@@ -61,6 +61,36 @@ function normalizeThemeSize(size: unknown, fallback: PXIconSize): PXIconSize {
   return fallback
 }
 
+function normalizeThemeFields(
+  overrides: Partial<PXIconTheme>,
+  fallback: PXIconTheme,
+): Readonly<PXIconTheme> {
+  const size = normalizeThemeSize(overrides.size, fallback.size)
+  const strokeWidth =
+    typeof overrides.strokeWidth === 'number' &&
+    Number.isFinite(overrides.strokeWidth) &&
+    overrides.strokeWidth > 0
+      ? overrides.strokeWidth
+      : fallback.strokeWidth
+  const color = isSafeCssValue(overrides.color)
+    ? overrides.color.trim()
+    : fallback.color
+  const className =
+    typeof overrides.className === 'string' &&
+    !hasControlChars(overrides.className)
+      ? overrides.className.trim()
+      : fallback.className
+  const vars = Object.freeze(sanitizeThemeVars(overrides.vars))
+
+  return Object.freeze({
+    size,
+    strokeWidth,
+    color,
+    className,
+    vars,
+  })
+}
+
 function sanitizeThemeVars(
   vars: Record<string, string> | undefined,
 ): Record<string, string> {
@@ -78,29 +108,7 @@ function sanitizeThemeVars(
 export function createIconTheme(
   overrides: Partial<PXIconTheme> = {},
 ): Readonly<PXIconTheme> {
-  const size = normalizeThemeSize(overrides.size, DEFAULT_ICON_THEME.size)
-  const strokeWidth =
-    typeof overrides.strokeWidth === 'number' &&
-    Number.isFinite(overrides.strokeWidth) &&
-    overrides.strokeWidth > 0
-      ? overrides.strokeWidth
-      : DEFAULT_ICON_THEME.strokeWidth
-  const color = isSafeCssValue(overrides.color)
-    ? overrides.color.trim()
-    : DEFAULT_ICON_THEME.color
-  const className =
-    typeof overrides.className === 'string' && !hasControlChars(overrides.className)
-      ? overrides.className.trim()
-      : DEFAULT_ICON_THEME.className
-  const vars = Object.freeze(sanitizeThemeVars(overrides.vars))
-
-  return Object.freeze({
-    size,
-    strokeWidth,
-    color,
-    className,
-    vars,
-  })
+  return normalizeThemeFields(overrides, DEFAULT_ICON_THEME)
 }
 
 export function mergeIconThemes(
@@ -108,16 +116,16 @@ export function mergeIconThemes(
   override: Partial<PXIconTheme> = {},
 ): Readonly<PXIconTheme> {
   const safeBase = createIconTheme(base)
-  return createIconTheme({
-    size: override.size ?? safeBase.size,
-    strokeWidth: override.strokeWidth ?? safeBase.strokeWidth,
-    color: override.color ?? safeBase.color,
-    className: override.className ?? safeBase.className,
-    vars: {
-      ...safeBase.vars,
-      ...sanitizeThemeVars(override.vars),
+  return normalizeThemeFields(
+    {
+      ...override,
+      vars: {
+        ...safeBase.vars,
+        ...sanitizeThemeVars(override.vars),
+      },
     },
-  })
+    safeBase,
+  )
 }
 
 export function resolveIconThemeVars(

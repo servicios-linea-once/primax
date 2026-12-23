@@ -39,7 +39,7 @@ export function resolveIconA11y(
   const isDecorative =
     options.decorative === true || (!titleText && defaultDecorative !== false)
 
-  if (isDecorative || !titleText) {
+  if (isDecorative) {
     return {
       isDecorative: true,
       title: null,
@@ -50,8 +50,20 @@ export function resolveIconA11y(
     }
   }
 
+  if (!titleText) {
+    return {
+      isDecorative: false,
+      title: null,
+      attrs: {
+        role: 'img',
+        ...(options.focusable === true ? {} : { focusable: 'false' }),
+      },
+    }
+  }
+
   const rawTitleId = options.titleId?.trim() ?? ''
-  const safeTitleId = rawTitleId && SAFE_ID_RE.test(rawTitleId) ? rawTitleId : ''
+  const safeTitleId =
+    rawTitleId && SAFE_ID_RE.test(rawTitleId) ? rawTitleId : ''
 
   const attrs: PXIconA11yAttrs = safeTitleId
     ? { role: 'img', 'aria-labelledby': safeTitleId }

@@ -145,7 +145,11 @@ export const PXIcon = defineComponent({
       const strokeW = props.strokeWidth ?? context.config.defaultStrokeWidth
       const a11y = resolveIconA11y(
         {
-          label: props.label?.trim() || def.label?.trim() || undefined,
+          label:
+            props.label?.trim() ||
+            props.title?.trim() ||
+            def.label?.trim() ||
+            undefined,
           title: props.title,
           titleId: props.titleId,
           focusable: props.focusable,
@@ -158,6 +162,16 @@ export const PXIcon = defineComponent({
         !a11y.isDecorative && a11y.title && a11y.attrs['aria-labelledby']
           ? h('title', { id: a11y.attrs['aria-labelledby'] }, a11y.title)
           : null
+      const nonSvgA11yAttrs: Record<string, unknown> =
+        !a11y.isDecorative && a11y.title && a11y.attrs['aria-labelledby']
+          ? {
+              role: 'img',
+              'aria-label': a11y.title,
+              ...(a11y.attrs.focusable
+                ? { focusable: a11y.attrs.focusable }
+                : {}),
+            }
+          : a11yAttrs
 
       const baseClass = [
         safeAttrs.class,
@@ -219,7 +233,7 @@ export const PXIcon = defineComponent({
           width: px,
           height: px,
           class: baseClass.length > 0 ? baseClass : undefined,
-          ...a11yAttrs,
+          ...nonSvgA11yAttrs,
         })
       }
 
@@ -232,7 +246,7 @@ export const PXIcon = defineComponent({
             height: `${px}px`,
           },
           class: baseClass.length > 0 ? baseClass : undefined,
-          ...a11yAttrs,
+          ...nonSvgA11yAttrs,
         })
       }
 
@@ -249,7 +263,7 @@ export const PXIcon = defineComponent({
               lineHeight: 1,
             },
             class: baseClass.length > 0 ? baseClass : undefined,
-            ...a11yAttrs,
+            ...nonSvgA11yAttrs,
           },
           def.glyph ?? '',
         )

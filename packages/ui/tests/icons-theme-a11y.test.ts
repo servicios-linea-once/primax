@@ -47,6 +47,17 @@ describe('icon theme helpers (ICON.011)', () => {
     expect(invalid.size).toBe('md')
     expect(invalid.strokeWidth).toBe(2)
     expect(invalid.color).toBe('currentColor')
+
+    // CSS backslash escapes and comment delimiters are rejected
+    const cssBypass = createIconTheme({
+      color: 'u\\72 l(https://evil.test/x)',
+      vars: {
+        '--px-icon-a': 'exp\\72 ession(alert(1))',
+        '--px-icon-b': 'red /* comment',
+      },
+    })
+    expect(cssBypass.color).toBe('currentColor')
+    expect(cssBypass.vars).toEqual({})
   })
 
   it('builds CSS variable maps, inline styles, and merges themes cleanly', () => {
@@ -77,6 +88,26 @@ describe('icon theme helpers (ICON.011)', () => {
       color: 'currentColor',
       '--px-icon-stroke-width': '1.75',
     })
+
+    // Invalid overrides preserve valid base values instead of resetting to defaults
+    const customBase = createIconTheme({
+      size: 'lg',
+      strokeWidth: 3,
+      color: '#111111',
+      className: 'base-cls',
+    })
+    const mergedInvalid = mergeIconThemes(customBase, {
+      size: -5,
+      strokeWidth: Number.NaN,
+      color: 'javascript:alert(1)',
+      className: 'bad\ncls',
+    })
+    expect(mergedInvalid).toMatchObject({
+      size: 'lg',
+      strokeWidth: 3,
+      color: '#111111',
+      className: 'base-cls',
+    })
   })
 })
 
@@ -97,6 +128,14 @@ describe('icon accessibility helpers (ICON.012)', () => {
     expect(forcedDecorative.attrs).toEqual({
       'aria-hidden': 'true',
       focusable: 'false',
+    })
+
+    // defaultDecorative = false does not hide unlabeled icons
+    const nonDecorativeUnlabeled = resolveIconA11y({ decorative: false }, false)
+    expect(nonDecorativeUnlabeled).toEqual({
+      isDecorative: false,
+      title: null,
+      attrs: { role: 'img', focusable: 'false' },
     })
 
     const labeled = resolveIconA11y({ label: '  Guardar  ' })
@@ -135,30 +174,56 @@ describe('icon accessibility helpers (ICON.012)', () => {
     expect(id1).not.toBe(id2)
   })
 
-  it('integrates resolveIconA11y in PXIcon SSR output including <title> when titleId is set', async () => {
+  it('integrates resolveIconA11y in PXIcon SSR output including <title> for svg/sprite and aria-label fallback for css/font/component', async () => {
     const registry = createIconRegistry()
     registerFallbackIcons(registry)
-    const html = await renderToString(
-      createSSRApp({
-        render: () =>
-          h(
-            PXIconProvider,
-            { registry },
-            {
-              default: () =>
-                h(PXIcon, {
-                  name: 'info',
-                  title: 'Información',
-                  titleId: 'px-info-title',
-                }),
-            },
-          ),
-      }),
-    )
+    registry.register('css-titled', { format: 'css', className: 'i-demo' })
+    registry.register('font-titled', {
+      format: 'font',
+      className: 'px-font',
+      glyph: '★',
+    })
+    registry.register('comp-titled', {
+      format: 'component',
+      component: { render: () => h('svg', { 'data-comp': '1' }) },
+    })
+    const renderWith = (props: Record<string, unknown>) =>
+      renderToString(
+        createSSRApp({
+          render: () =>
+            h(
+              PXIconProvider,
+              { registry },
+              { default: () => h(PXIcon, props as never) },
+            ),
+        }),
+      )
+
+    const html = await renderWith({
+      name: 'info',
+      title: 'Información',
+      titleId: 'px-info-title',
+    })
     expect(html).toContain('role="img"')
     expect(html).toContain('aria-labelledby="px-info-title"')
     expect(html).toContain('focusable="false"')
     expect(html).toContain('<title id="px-info-title">Información</title>')
     expect(html).not.toContain('aria-hidden')
+
+    // Non-SVG/sprite formats must NOT emit dangling aria-labelledby without <title id="...">
+    for (const [name, label] of [
+      ['css-titled', 'CSS Demo'],
+      ['font-titled', 'Font Demo'],
+      ['comp-titled', 'Comp Demo'],
+    ] as const) {
+      const out = await renderWith({
+        name,
+        title: label,
+        titleId: `${name}-id`,
+      })
+      expect(out).toContain('role="img"')
+      expect(out).toContain(`aria-label="${label}"`)
+      expect(out).not.toContain('aria-labelledby')
+    }
   })
 })
