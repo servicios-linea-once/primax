@@ -241,7 +241,7 @@ export async function resolveIconAsync(
   if (parsed.valid) {
     const expanded = expandAliases(parsed, context, defaultCollection, maxHops)
     if (expanded.cyclic) {
-      return resolveFallbackSync(
+      return resolveFallbackAsync(
         fallback,
         parsed,
         context,
@@ -275,7 +275,7 @@ export async function resolveIconAsync(
     }
   }
 
-  return resolveFallbackSync(
+  return resolveFallbackAsync(
     fallback,
     parsed,
     context,
@@ -283,4 +283,43 @@ export async function resolveIconAsync(
     maxHops,
     false,
   )
+}
+
+async function resolveFallbackAsync(
+  fallback: PXIconDefinition | string | null | undefined,
+  origRef: PXIconSource,
+  context: PXIconResolverContext,
+  defaultCollection: string,
+  maxHops: number,
+  cyclicAlias: boolean,
+): Promise<PXResolvedIcon> {
+  const syncHit = resolveFallbackSync(
+    fallback,
+    origRef,
+    context,
+    defaultCollection,
+    maxHops,
+    cyclicAlias,
+  )
+  if (syncHit.found || typeof fallback !== 'string') return syncHit
+
+  const fbRef = parseIconName(fallback, defaultCollection)
+  if (fbRef.valid) {
+    const expanded = expandAliases(fbRef, context, defaultCollection, maxHops)
+    if (!expanded.cyclic) {
+      const adHit = await context.adapters.resolveAsync(expanded.ref)
+      if (adHit) {
+        return {
+          found: true,
+          source: 'fallback',
+          ref: origRef,
+          definition: adHit.definition,
+          resolvedName: expanded.ref.canonical,
+          adapterName: adHit.adapterName,
+          ...(cyclicAlias ? { cyclicAlias: true } : {}),
+        }
+      }
+    }
+  }
+  return syncHit
 }

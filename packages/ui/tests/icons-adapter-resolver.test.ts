@@ -221,4 +221,35 @@ describe('icon resolver', () => {
       'missing',
     )
   })
+
+  it('resolves string fallback via async-only adapter in resolveIconAsync', async () => {
+    const ctx = {
+      registry: createIconRegistry(),
+      adapters: createAdapterManager([
+        defineIconAdapter({
+          name: 'async-fallback',
+          load: async (ref) =>
+            ref.canonical === 'ext:fallback'
+              ? { format: 'svg', body: '<rect/>' }
+              : null,
+        }),
+      ]),
+      config: {
+        defaultCollection: 'px',
+        aliases: {},
+        fallback: 'ext:fallback',
+        defaultSize: 'md' as const,
+        defaultStrokeWidth: 2,
+        decorativeByDefault: true,
+      },
+    }
+
+    const res = await resolveIconAsync('ext:missing', ctx)
+    expect(res).toMatchObject({
+      found: true,
+      source: 'fallback',
+      resolvedName: 'ext:fallback',
+      adapterName: 'async-fallback',
+    })
+  })
 })
