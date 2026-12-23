@@ -17,9 +17,9 @@ describe('sanitizeSvg utilities (ICON.013)', () => {
     expect(decodeHtmlEntities('&#106;avascript&colon;alert(1)')).toBe(
       'javascript:alert(1)',
     )
-    expect(decodeHtmlEntities('a&amp;b &lt;c&gt; &quot;d&quot; &apos;e&apos;')).toBe(
-      'a&b <c> "d" \'e\'',
-    )
+    expect(
+      decodeHtmlEntities('a&amp;b &lt;c&gt; &quot;d&quot; &apos;e&apos;'),
+    ).toBe('a&b <c> "d" \'e\'')
     // Out-of-range / invalid code points stay untouched instead of throwing
     expect(decodeHtmlEntities('&#99999999;')).toBe('&#99999999;')
   })
@@ -36,7 +36,9 @@ describe('sanitizeSvg utilities (ICON.013)', () => {
 
   it('blocks dangerous sprite hrefs including entity-encoded schemes and protocol-relative paths', () => {
     expect(isSafeSpriteHref('#icon-check')).toBe('#icon-check')
-    expect(isSafeSpriteHref('/assets/sprite.svg#a')).toBe('/assets/sprite.svg#a')
+    expect(isSafeSpriteHref('/assets/sprite.svg#a')).toBe(
+      '/assets/sprite.svg#a',
+    )
     expect(isSafeSpriteHref('./sprite.svg#a')).toBe('./sprite.svg#a')
     expect(isSafeSpriteHref('../sprite.svg#a')).toBe('../sprite.svg#a')
     expect(isSafeSpriteHref('java&#x73;cript:alert(1)')).toBeNull()
@@ -73,13 +75,15 @@ describe('sanitizeSvg utilities (ICON.013)', () => {
     ])
 
     // Closing tag variant </script/> is handled
-    expect(
-      parseSvgNodes('<script>alert(1)</script/><path d="M3 3"/>'),
-    ).toEqual([{ tag: 'path', attrs: { d: 'M3 3' }, children: [] }])
+    expect(parseSvgNodes('<script>alert(1)</script/><path d="M3 3"/>')).toEqual(
+      [{ tag: 'path', attrs: { d: 'M3 3' }, children: [] }],
+    )
 
     // Non-self-closing primitive followed by sibling does not trap siblings indefinitely when properly closed
     expect(
-      parseSvgNodes('<g><path d="M1 1"></path><rect x="0" y="0" width="2" height="2"/></g>'),
+      parseSvgNodes(
+        '<g><path d="M1 1"></path><rect x="0" y="0" width="2" height="2"/></g>',
+      ),
     ).toEqual([
       {
         tag: 'g',

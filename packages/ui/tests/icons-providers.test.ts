@@ -7,7 +7,10 @@ import { createLocalSvgProvider } from '../src/icons/localSvgProvider'
 import { PXIconProvider } from '../src/icons/provider'
 import { createIconRegistry } from '../src/icons/registry'
 import { PXIcon } from '../src/icons/renderer'
-import { createVueIconProvider, isVueComponentObject } from '../src/icons/vueProvider'
+import {
+  createVueIconProvider,
+  isVueComponentObject,
+} from '../src/icons/vueProvider'
 
 describe('createLocalSvgProvider (ICON.014)', () => {
   it('resolves sync SVG strings and full SVG documents, sanitizing by default and isolating unsafe keys', () => {

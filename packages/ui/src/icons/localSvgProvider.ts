@@ -78,7 +78,11 @@ export function createLocalSvgProvider(
       !isUnsafeIconKey(ref.name) &&
       entries.has(ref.name),
     resolve: (ref) => {
-      if (!ref.valid || ref.collection !== collection || isUnsafeIconKey(ref.name)) {
+      if (
+        !ref.valid ||
+        ref.collection !== collection ||
+        isUnsafeIconKey(ref.name)
+      ) {
         return null
       }
       const source = entries.get(ref.name)
@@ -86,7 +90,11 @@ export function createLocalSvgProvider(
       return toDefinition(ref, source)
     },
     load: async (ref) => {
-      if (!ref.valid || ref.collection !== collection || isUnsafeIconKey(ref.name)) {
+      if (
+        !ref.valid ||
+        ref.collection !== collection ||
+        isUnsafeIconKey(ref.name)
+      ) {
         return null
       }
       const source = entries.get(ref.name)
