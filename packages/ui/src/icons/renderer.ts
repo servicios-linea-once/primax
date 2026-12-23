@@ -1,3 +1,4 @@
+import { ICON_SIZE_MAP } from './config'
 import {
   defineComponent,
   h,
@@ -23,18 +24,7 @@ import {
 
 export { parseSvgNodes, type PXSvgNodeDescriptor }
 
-export const ICON_SIZE_MAP: Readonly<
-  Record<Exclude<PXIconSize, number>, number>
-> = Object.freeze({
-  '2xs': 12,
-  xs: 14,
-  sm: 16,
-  md: 20,
-  lg: 24,
-  xl: 28,
-  '2xl': 32,
-  '3xl': 40,
-})
+export { ICON_SIZE_MAP } from './config'
 
 const BLOCKED_PXICON_ATTR_RE =
   /^(?:inner|outer)html$|^(?:textcontent|v-html|aria-hidden|role|aria-label|aria-labelledby|focusable)$/i

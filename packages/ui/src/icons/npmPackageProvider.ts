@@ -43,7 +43,7 @@ const VALID_FORMATS = new Set<PXIconFormat>([
 const MAX_DEFAULT_DEPTH = 4
 const trimStr = (v: unknown): string => (typeof v === 'string' ? v.trim() : '')
 
-function isIconDefinition(value: unknown): value is PXIconDefinition {
+export function isIconDefinition(value: unknown): value is PXIconDefinition {
   if (!value || typeof value !== 'object') return false
   const rec = value as Record<string, unknown>
   return (

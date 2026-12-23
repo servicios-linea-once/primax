@@ -1,3 +1,4 @@
+import { mergeConfig } from './config'
 import {
   defineComponent,
   getCurrentInstance,
@@ -9,7 +10,6 @@ import {
 import { createAdapterManager, type PXIconAdapterManager } from './adapter'
 import {
   DEFAULT_ICON_CONFIG,
-  isUnsafeIconKey,
   type PXIconAdapter,
   type PXIconDefinition,
   type PXIconProviderConfig,
@@ -44,58 +44,6 @@ export interface PXIconContext {
 }
 
 const ICON_CONTEXT_KEY: InjectionKey<PXIconContext> = Symbol('PXIconContext')
-
-function mergeAliases(
-  base: Record<string, string>,
-  override?: Record<string, string>,
-): Record<string, string> {
-  const out: Record<string, string> = {}
-  for (const key of Object.keys(base)) {
-    if (!isUnsafeIconKey(key) && typeof base[key] === 'string') {
-      out[key] = base[key]!
-    }
-  }
-  if (override && typeof override === 'object') {
-    for (const key of Object.keys(override)) {
-      if (!isUnsafeIconKey(key) && typeof override[key] === 'string') {
-        out[key] = override[key]!
-      }
-    }
-  }
-  return out
-}
-
-function mergeConfig(
-  base: Readonly<PXIconProviderConfig>,
-  overrides?: Partial<PXIconProviderConfig>,
-): Readonly<PXIconProviderConfig> {
-  const col =
-    typeof overrides?.defaultCollection === 'string' &&
-    overrides.defaultCollection.trim() &&
-    !isUnsafeIconKey(overrides.defaultCollection.trim())
-      ? overrides.defaultCollection.trim()
-      : base.defaultCollection
-
-  return Object.freeze({
-    defaultCollection: col,
-    aliases: Object.freeze(mergeAliases(base.aliases, overrides?.aliases)),
-    fallback:
-      overrides && overrides.fallback !== undefined
-        ? overrides.fallback
-        : base.fallback,
-    defaultSize: overrides?.defaultSize ?? base.defaultSize,
-    defaultStrokeWidth:
-      typeof overrides?.defaultStrokeWidth === 'number' &&
-      Number.isFinite(overrides.defaultStrokeWidth) &&
-      overrides.defaultStrokeWidth >= 0
-        ? overrides.defaultStrokeWidth
-        : base.defaultStrokeWidth,
-    decorativeByDefault:
-      typeof overrides?.decorativeByDefault === 'boolean'
-        ? overrides.decorativeByDefault
-        : base.decorativeByDefault,
-  })
-}
 
 export function createIconContext(
   options: PXIconProviderOptions = {},
