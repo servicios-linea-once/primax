@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 113. En curso: 16. Pendientes: 571. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ENG.020` en `feat/runtime` (`5b925f2`).
+Plan: 700 fases, 310 componentes. Completadas: 118. En curso: 16. Pendientes: 566. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.005` en `feat/icons` (`001e6f2`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -122,11 +122,11 @@ Plan: 700 fases, 310 componentes. Completadas: 113. En curso: 16. Pendientes: 57
 | ENG.018 | COMPLETADA | Antigravity | `6bfa968`+`447edc8` (`feat/runtime`) · [Export engine](phases/eng/eng.018-export-engine.md) · `deps: [ENG.017]` cerrada. `runtime-export.test.ts` (2/2, `@vitest-environment node`). `exportToCsv`/`exportToTsv`/`exportToJson` (RFC 4180, BOM opcional, neutralización de fórmulas y serialización segura). |
 | ENG.019 | COMPLETADA | Antigravity | `6bfa968`+`447edc8` (`feat/runtime`) · [Responsive engine](phases/eng/eng.019-responsive-engine.md) · `deps: [ENG.018]` cerrada. `runtime-responsive.test.ts` (3/3, `@vitest-environment node`). `DEFAULT_BREAKPOINTS` Tailwind v4, `resolveBreakpoint`, `isBreakpointAtLeast`, `resolveResponsiveValue` (mobile-first falsy-safe), `resolveResponsiveClasses`, `createMediaMatcher`. |
 | ENG.020 | COMPLETADA | Antigravity | `7bdd03b`+`447edc8`+`5b925f2` (`feat/runtime`) · [Security utilities](phases/eng/eng.020-security-utilities.md) · `deps: [ENG.019]` cerrada. `runtime-security.test.ts` (4/4, `@vitest-environment node`) + `@primaxui/ui/runtime` (`13 757 / 16 384 B` raw · `4 724 / 5 120 B` gzip, `pkg:check` 19 entrypoints, `pnpm test` 424/424, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `447edc8`). |
-| ICON.001 | PENDIENTE | — | — |
-| ICON.002 | PENDIENTE | — | — |
-| ICON.003 | PENDIENTE | — | — |
-| ICON.004 | PENDIENTE | — | — |
-| ICON.005 | PENDIENTE | — | — |
+| ICON.001 | COMPLETADA | Antigravity | `2c65637`+`50ed0fa` (`feat/icons`) · [Contratos y arquitectura](phases/icon/icon.001-contratos-y-arquitectura.md) · `deps: [ENG.020]` cerrada. `icons-registry.test.ts` (3/3, `@vitest-environment node`). `PXIconFormat`/`PXIconSize`/`PXIconDefinition`/`PXIconAdapter`/`PXIconProviderConfig`, `isUnsafeIconKey`, `parseIconName`. |
+| ICON.002 | COMPLETADA | Antigravity | `2c65637`+`50ed0fa` (`feat/icons`) · [Registry](phases/icon/icon.002-registry.md) · `deps: [ICON.001]` cerrada. `icons-registry.test.ts` (3/3, `@vitest-environment node`). `createIconRegistry` (`Map`, colecciones, alias con detección de ciclos y `maxHops: 8`, enriquecimiento `collection`/`name`). |
+| ICON.003 | COMPLETADA | Antigravity | `19693bf`+`50ed0fa` (`feat/icons`) · [Provider](phases/icon/icon.003-provider.md) · `deps: [ICON.002]` cerrada. `icons-provider.test.ts` (2/2, `@vitest-environment node`, `renderToString`). `createIconContext`, `providePXIcons`, `usePXIcons`, `PXIconProvider` SSR-safe con herencia sin mutar al padre. |
+| ICON.004 | COMPLETADA | Antigravity | `43a0abf`+`50ed0fa` (`feat/icons`) · [Adapter](phases/icon/icon.004-adapter.md) · `deps: [ICON.003]` cerrada. `icons-adapter-resolver.test.ts` (3/3, `@vitest-environment node`). `defineIconAdapter`, `createStaticMapAdapter`, `createSvgBodyAdapter`, `createAdapterManager` (prioridad y aislamiento de errores/rechazos). |
+| ICON.005 | COMPLETADA | Antigravity | `43a0abf`+`50ed0fa`+`001e6f2` (`feat/icons`) · [Resolver](phases/icon/icon.005-resolver.md) · `deps: [ICON.004]` cerrada. `icons-adapter-resolver.test.ts` (3/3, incl. regresión fallback async-only) + `@primaxui/ui/icons` (`13 908 / 16 384 B` raw · `3 699 / 5 120 B` gzip, `pkg:check` 20 entrypoints, `pnpm test` 432/432, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `50ed0fa`). |
 | ICON.006 | PENDIENTE | — | — |
 | ICON.007 | PENDIENTE | — | — |
 | ICON.008 | PENDIENTE | — | — |
