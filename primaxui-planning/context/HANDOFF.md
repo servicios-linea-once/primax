@@ -1,5 +1,27 @@
 # Handoff
 
+## 23 de diciembre · ICON.026 en `feat/icons-lazy`
+
+**Implementada y en curso.** El usuario autorizó avanzar sobre `047217c` con ICON.025 aún abierta. La rama local incluye la [especificación](../../docs/superpowers/specs/2026-12-23-primaxui-icons-lazy-design.md) de `5c2c39f`, el [plan](../../docs/superpowers/plans/2026-12-23-primaxui-icons-lazy.md) de `29f2fad` y la reserva `da5ed4f`. De las 700 fases, 133 figuran como `COMPLETADA`, 22 como `EN_CURSO` y 545 como `PENDIENTE`.
+
+### Implementación y pruebas
+
+- `78527e8` añade `lazy` a `PXIcon` con valor inicial `false`. SSR e hidratación conservan el respaldo. La carga se inicia tras el montaje si falta el original. Tres pruebas fallaron antes del cambio y las ocho del primer bloque pasaron después.
+- `96142df` comparte solicitudes por contexto y descarta respuestas tardías sin cancelar la carga de otros consumidores. Cuatro pruebas fallaron antes del cambio y las 16 del bloque pasaron después.
+- `371735a` comprueba el contrato público en TypeScript y en el consumidor aislado. El paquete anterior rechazaba la prop con TS2353.
+- Una revisión automatizada independiente de solo lectura detectó un hallazgo de severidad media. Un sprite con URL inválida o un SVG vacío tras el saneamiento desplazaban el respaldo. `5e768ca` valida la respuesta y elimina de la caché las definiciones rechazadas. Las dos regresiones fallaron antes de la corrección y luego pasaron 18/18 pruebas específicas.
+
+### Verificación de `5e768ca`
+
+- Node 24.22.3, pnpm 12.15.0, Vitest 4.1.12 y Playwright Core 1.66.1. Pasaron `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm pkg:check` y `pnpm check:secrets` (1 085 objetos, 0 hallazgos).
+- `pnpm test` pasó 495/495 en 100 archivos. UI 447/447, Motion 32/32 y Motion Presets 16/16. Se añadieron 11 pruebas de iconos.
+- `pnpm check:bundle` midió 56 001 de 57 344 B sin comprimir y 14 716 de 16 384 B gzip para `UI icons`. No se añadieron dependencias ni CSS.
+- `pnpm test:e2e` pasó 30/30 con Chromium 156.0.8078.79 de Debian (26 de playground y 4 de exportaciones). Ambos consumidores de tarballs pasaron las comprobaciones de CI, incluidas las 4 pruebas de exportaciones de `consumer`. En Chromium se verificó además que `ui-only` muestra el SVG diferido sin peticiones externas y sin un atributo HTML `lazy`.
+
+### Para retomar
+
+Las descargas de Firefox y WebKit devolvieron HTTP 403. Los dos comandos de prueba se detuvieron antes de abrir el navegador por falta de ejecutables. Repetir los comandos del relevo anterior sobre el código de cada entrega con Firefox 1589 y WebKit 2413 disponibles. Cerrar primero ICON.021–025 y después ICON.026 con sus evidencias. Si se conservan las demás filas de esta rama, el cierre de las seis fases dejará 139 completadas, 16 en curso y 545 pendientes. Confirmar la integración antes de publicar la rama y mantener ICON.027 pendiente.
+
 ## 23 de diciembre · `ICON.021`–`ICON.025` implementadas, pendientes de Firefox y WebKit
 
 **Estado de las 700 fases** — 133 `COMPLETADA`, 21 `EN_CURSO`, 546 `PENDIENTE`. Las cinco fases permanecen en curso. El último cierre es `ICON.020`. El merge `5873c65` integró `feat/icons-tooling` (`0a2ce05`) en `main` sobre `8f84def`. Sin publicación en npm.

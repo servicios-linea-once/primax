@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 133. En curso: 22. Pendientes: 545. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.020` en `feat/icons-advanced` (`26587ba`). `ICON.021`–`ICON.025` integradas en `main` (`5873c65`) con [verificación pendiente en Firefox y WebKit](context/HANDOFF.md).
+Plan: 700 fases, 310 componentes. Completadas: 133. En curso: 22. Pendientes: 545. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.020` en `feat/icons-advanced` (`26587ba`). `ICON.021`–`ICON.025` integradas en `main` (`5873c65`) con [verificación pendiente en Firefox y WebKit](context/HANDOFF.md). `ICON.026` implementada en `feat/icons-lazy` con la misma verificación pendiente.
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -147,7 +147,7 @@ Plan: 700 fases, 310 componentes. Completadas: 133. En curso: 22. Pendientes: 54
 | ICON.023 | EN_CURSO | Codex | [Colecciones múltiples](phases/icon/icon.023-colecciones-m-ltiples.md) · `e662ed6`, `5224e56`, `9fc52e9` · `icons-collections-config.test.ts` 10/10. Pendientes Firefox y WebKit. |
 | ICON.024 | EN_CURSO | Codex | [Selección default](phases/icon/icon.024-selecci-n-default.md) · `e662ed6`, `5224e56`, `9fc52e9` · `icons-collections-config.test.ts` 10/10. Pendientes Firefox y WebKit. |
 | ICON.025 | EN_CURSO | Codex | [Configuración global e individual](phases/icon/icon.025-configuraci-n-global-e-individual.md) · `e662ed6`, `5224e56`, `9fc52e9` · `icons-collections-config.test.ts` 10/10. Pendientes Firefox y WebKit. |
-| ICON.026 | EN_CURSO | Codex | [Lazy loading](phases/icon/icon.026-lazy-loading.md) · Diseño `5c2c39f`, plan `29f2fad` en `feat/icons-lazy`. Avance autorizado con ICON.025 en curso. Cierre pendiente de Firefox y WebKit. |
+| ICON.026 | EN_CURSO | Codex | [Lazy loading](phases/icon/icon.026-lazy-loading.md) · `78527e8`, `96142df`, `371735a`, `5e768ca` en `feat/icons-lazy`. 495/495 pruebas, Chromium y exportaciones 30/30. Cierre pendiente de ICON.025, Firefox y WebKit. |
 | ICON.027 | PENDIENTE | — | — |
 | ICON.028 | PENDIENTE | — | — |
 | ICON.029 | PENDIENTE | — | — |
