@@ -82,6 +82,18 @@ import {
   createIconRegistry,
   createIconTheme,
   createIconifyProvider,
+  createRemoteIconProvider,
+  createCustomIconProvider,
+  createMultiCollectionManager,
+  resolveDefaultCollection,
+  resolveDefaultIcon,
+  createGlobalIconConfig,
+  resolveIconOptions,
+  type PXRemoteIconProviderOptions,
+  type PXCustomIconProviderOptions,
+  type PXIconCollectionEntry,
+  type PXMultiCollectionManager,
+  type PXIconResolvedOptions,
   createLocalSvgProvider,
   createNpmPackageProvider,
   createSpriteIconProvider,
@@ -295,6 +307,28 @@ const iconLocalSvg = createLocalSvgProvider({
 const iconVue = createVueIconProvider({ collection: 'vue-demo', icons: {} })
 const iconNpm = createNpmPackageProvider({ collection: 'npm-demo', icons: {} })
 const iconIconify = createIconifyProvider({ collections: {} })
+const remoteOptions: PXRemoteIconProviderOptions = {
+  baseUrl: 'https://icons.example',
+}
+const customOptions: PXCustomIconProviderOptions = {
+  name: 'custom',
+  resolve: () => ({ format: 'svg', body: iconClean }),
+}
+const entries: PXIconCollectionEntry[] = [
+  { id: 'remote', adapter: createRemoteIconProvider(remoteOptions) },
+  { id: 'custom', adapter: createCustomIconProvider(customOptions) },
+]
+const collections: PXMultiCollectionManager =
+  createMultiCollectionManager(entries)
+const resolved: PXIconResolvedOptions = resolveIconOptions(
+  createGlobalIconConfig({
+    defaultCollection: resolveDefaultCollection(collections.list(), 'custom'),
+    fallback: resolveDefaultIcon([collections.resolveSync(iconRef), 'px:info']),
+  }),
+  { size: 'sm' },
+)
+void resolved
+
 const iconSprite = createSvgSprite({ dot: iconClean })
 const iconSpriteAdapter = createSpriteIconProvider({
   baseHref: '',

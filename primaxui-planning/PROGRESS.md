@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 133. En curso: 16. Pendientes: 551. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.020` en `feat/icons-advanced` (`26587ba`).
+Plan: 700 fases, 310 componentes. Completadas: 133. En curso: 21. Pendientes: 546. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.020` en `feat/icons-advanced` (`26587ba`). `ICON.021`–`ICON.025` implementadas en `feat/icons-tooling` con [verificación pendiente en Firefox y WebKit](context/HANDOFF.md).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -142,11 +142,11 @@ Plan: 700 fases, 310 componentes. Completadas: 133. En curso: 16. Pendientes: 55
 | ICON.018 | COMPLETADA | Antigravity | `74e9f5d`+`5ebb2ed`+`26587ba` (`feat/icons-advanced`) · [Sprite SVG](phases/icon/icon.018-sprite-svg.md) · `deps: [ICON.017]` cerrada. `icons-sprite-css-font.test.ts` (3/3, `@vitest-environment node`). `createSvgSprite` (omisión `<symbol>` vacíos) y `createSpriteIconProvider` (rechaza `#` en `baseHref`, valida `supports()`/`resolve()`). |
 | ICON.019 | COMPLETADA | Antigravity | `74e9f5d`+`5ebb2ed`+`26587ba` (`feat/icons-advanced`) · [CSS](phases/icon/icon.019-css.md) · `deps: [ICON.018]` cerrada. `icons-sprite-css-font.test.ts` (3/3, `@vitest-environment node`). `createCssIconProvider` (`prefix`, `classMap`, `isSafeClassName` compartido, SSR con `PXIcon`). |
 | ICON.020 | COMPLETADA | Antigravity | `74e9f5d`+`5ebb2ed`+`26587ba` (`feat/icons-advanced`) · [Icon fonts](phases/icon/icon.020-icon-fonts.md) · `deps: [ICON.019]` cerrada. `icons-sprite-css-font.test.ts` (3/3) + `@primaxui/ui/icons` (`48 880 / 49 152 B` raw · `12 580 / 14 336 B` gzip, `pkg:check` 20 entrypoints, `pnpm test` 461/461, `check:secrets` 1 073 / 0, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `26587ba`). |
-| ICON.021 | PENDIENTE | — | — |
-| ICON.022 | PENDIENTE | — | — |
-| ICON.023 | PENDIENTE | — | — |
-| ICON.024 | PENDIENTE | — | — |
-| ICON.025 | PENDIENTE | — | — |
+| ICON.021 | EN_CURSO | Codex | [Proveedor remoto opt-in](phases/icon/icon.021-proveedor-remoto-opt-in.md) · `4fa06e2`, `5224e56`, `9fc52e9` · `icons-remote-custom.test.ts` 13/13. Pendientes Firefox y WebKit. |
+| ICON.022 | EN_CURSO | Codex | [Proveedor personalizado](phases/icon/icon.022-proveedor-personalizado.md) · `4fa06e2`, `5224e56`, `9fc52e9` · `icons-remote-custom.test.ts` 13/13. Pendientes Firefox y WebKit. |
+| ICON.023 | EN_CURSO | Codex | [Colecciones múltiples](phases/icon/icon.023-colecciones-m-ltiples.md) · `e662ed6`, `5224e56`, `9fc52e9` · `icons-collections-config.test.ts` 10/10. Pendientes Firefox y WebKit. |
+| ICON.024 | EN_CURSO | Codex | [Selección default](phases/icon/icon.024-selecci-n-default.md) · `e662ed6`, `5224e56`, `9fc52e9` · `icons-collections-config.test.ts` 10/10. Pendientes Firefox y WebKit. |
+| ICON.025 | EN_CURSO | Codex | [Configuración global e individual](phases/icon/icon.025-configuraci-n-global-e-individual.md) · `e662ed6`, `5224e56`, `9fc52e9` · `icons-collections-config.test.ts` 10/10. Pendientes Firefox y WebKit. |
 | ICON.026 | PENDIENTE | — | — |
 | ICON.027 | PENDIENTE | — | — |
 | ICON.028 | PENDIENTE | — | — |

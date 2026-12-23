@@ -1,6 +1,6 @@
 # ICON.022 — Proveedor personalizado
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ICON.021
+Estado: EN_CURSO · Origen: Diseño propio · Dependencias: ICON.021
 
 ## Objetivo y alcance
 Definir, implementar y verificar Proveedor personalizado.
@@ -8,21 +8,28 @@ No ampliar alcance sin ADR. No publicar ni introducir dependencias sin aprobaci�
 
 ## Preparación
 - [ ] Leer AGENTS.md, ARCHITECTURE.md y fases requeridas; confirmar evidencias de cierre.
-- [ ] Consultar inventario y registrar referencia exacta (commit/licencia o diseño original).
-- [ ] Localizar implementaciones equivalentes y decidir reutilización interna, evitar duplicación.
+- [x] Consultar inventario y registrar referencia exacta (commit/licencia o diseño original).
+- [x] Localizar implementaciones equivalentes y decidir reutilización interna, evitar duplicación.
 
 ## Entregables y verificación específica
-- [ ] Especificar contrato, configuración, entradas/salidas y ubicación de archivos de Proveedor personalizado en ADR o manifiesto.
-- [ ] Implementar Proveedor personalizado con un ejemplo reproducible y prueba positiva/negativa; comprobar integración con fases dependientes.
-- [ ] Registrar versiones, licencias y configuración efectiva; documentar configuración por plataforma cuando corresponda.
-- [ ] Guardar evidencia de funcionamiento y de recuperación ante configuración inválida.
+- [x] Especificar contrato, configuración, entradas/salidas y ubicación de archivos de Proveedor personalizado en ADR o manifiesto.
+- [x] Implementar Proveedor personalizado con un ejemplo reproducible y prueba positiva/negativa; comprobar integración con fases dependientes.
+- [x] Registrar versiones, licencias y configuración efectiva; documentar configuración por plataforma cuando corresponda.
+- [x] Guardar evidencia de funcionamiento y de recuperación ante configuración inválida.
 
 ## Verificación y cierre
-Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación): `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`. Ejecutar subconjunto pertinente y suite global en integración; guardar salida, versión y commit. No declarar éxito si un comando no existe.
-- [ ] Pruebas unitarias, integración, seguridad y regresión visual pertinentes pasan; sin errores nuevos de accesibilidad.
-- [ ] Revisar peso, SSR, dependencias y avisos de copyright; registrar excepciones justificadas.
-- [ ] Revisión independiente y documentación aprobadas; actualizar estado en PROGRESS y checkpoint con commit y comandos reales.
-- [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
+
+- [x] Implementación propia MIT, sin nuevas dependencias ni CSS. Pruebas en Node y validación de tipos públicos, exportaciones y tarballs.
+- [x] Revisión independiente de `8f84def..5224e56` y correcciones en `9fc52e9`.
+- [ ] Verificar Firefox y WebKit antes del cierre y confirmar el cierre de `ICON.021`.
 
 ## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+
+Codex · `feat/icons-tooling` · `4fa06e2` (implementación), `5224e56` (exportaciones), `9fc52e9` (correcciones).
+
+`createCustomIconProvider` filtra colecciones, aísla errores de los hooks y valida SVG, clases y sprites después de transformar la definición.
+
+- Código en `packages/ui/src/icons/customProvider.ts` y `packages/ui/src/icons/index.ts`.
+- Pruebas reproducibles con `pnpm --filter @primaxui/ui exec vitest run tests/icons-remote-custom.test.ts` (13/13 en el archivo compartido).
+- El [relevo](../../context/HANDOFF.md) recoge el presupuesto, las versiones, los resultados y los comandos pendientes.
+- Para revertir el bloque, usar `git revert` en orden inverso sobre los cuatro commits de código. Los commits agrupan varias fases. Para retirar solo esta fase, aislar sus cambios y verificar las dependencias antes de revertirlos.

@@ -52,6 +52,66 @@ function isIconDefinition(value: unknown): value is PXIconDefinition {
   )
 }
 
+export function sanitizeDefinition(
+  raw: PXIconDefinition,
+  ref: PXIconSource | undefined,
+  sanitize: boolean,
+  defaultViewBox = DEFAULT_ICON_VIEW_BOX,
+): PXIconDefinition | null {
+  const base: PXIconDefinition = {
+    format: raw.format,
+    collection: trimStr(raw.collection) || ref?.collection,
+    name: trimStr(raw.name) || ref?.name,
+  }
+  const label = trimStr(raw.label)
+  if (label) base.label = label
+  if (raw.viewBox !== undefined) {
+    base.viewBox = sanitizeViewBox(raw.viewBox, defaultViewBox)
+  }
+
+  if (raw.format === 'svg') {
+    if (typeof raw.body !== 'string') return null
+    const body = sanitize ? sanitizeSvg(raw.body) : raw.body
+    if (!body.trim()) return null
+    return { ...base, body }
+  }
+  if (raw.format === 'sprite') {
+    const href = isSafeSpriteHref(raw.href)
+    return href ? { ...base, href } : null
+  }
+  if (raw.format === 'css') {
+    return isSafeClassName(raw.className)
+      ? { ...base, className: raw.className.trim() }
+      : null
+  }
+  if (raw.format === 'font') {
+    if (typeof raw.glyph !== 'string' || !raw.glyph) return null
+    if (raw.className !== undefined && !isSafeClassName(raw.className)) {
+      return null
+    }
+    return {
+      ...base,
+      glyph: raw.glyph,
+      ...(raw.className !== undefined
+        ? { className: raw.className.trim() }
+        : {}),
+    }
+  }
+  if (
+    raw.format === 'component' &&
+    (isVueComponentObject(raw.component) || typeof raw.component === 'function')
+  ) {
+    return {
+      ...base,
+      component: raw.component,
+      ...(isSafeClassName(raw.className)
+        ? { className: raw.className.trim() }
+        : {}),
+    }
+  }
+  return null
+}
+
 export function createNpmPackageProvider(
   options: PXNpmPackageProviderOptions,
 ): PXIconAdapter {
@@ -75,65 +135,6 @@ export function createNpmPackageProvider(
       const entry = options.icons[key]
       if (entry != null) entries.set(key, entry)
     }
-  }
-
-  function sanitizeDefinition(
-    raw: PXIconDefinition,
-    ref: PXIconSource,
-  ): PXIconDefinition | null {
-    const base: PXIconDefinition = {
-      format: raw.format,
-      collection: trimStr(raw.collection) || ref.collection,
-      name: trimStr(raw.name) || ref.name,
-    }
-    const label = trimStr(raw.label)
-    if (label) base.label = label
-    if (raw.viewBox !== undefined) {
-      base.viewBox = sanitizeViewBox(raw.viewBox, defaultViewBox)
-    }
-
-    if (raw.format === 'svg') {
-      if (typeof raw.body !== 'string') return null
-      const body = sanitize ? sanitizeSvg(raw.body) : raw.body
-      if (sanitize && !body) return null
-      return { ...base, body }
-    }
-    if (raw.format === 'sprite') {
-      const href = isSafeSpriteHref(raw.href)
-      return href ? { ...base, href } : null
-    }
-    if (raw.format === 'css') {
-      return isSafeClassName(raw.className)
-        ? { ...base, className: raw.className.trim() }
-        : null
-    }
-    if (raw.format === 'font') {
-      if (typeof raw.glyph !== 'string' || !raw.glyph) return null
-      if (raw.className !== undefined && !isSafeClassName(raw.className)) {
-        return null
-      }
-      return {
-        ...base,
-        glyph: raw.glyph,
-        ...(raw.className !== undefined
-          ? { className: raw.className.trim() }
-          : {}),
-      }
-    }
-    if (
-      raw.format === 'component' &&
-      (isVueComponentObject(raw.component) ||
-        typeof raw.component === 'function')
-    ) {
-      return {
-        ...base,
-        component: raw.component,
-        ...(isSafeClassName(raw.className)
-          ? { className: raw.className.trim() }
-          : {}),
-      }
-    }
-    return null
   }
 
   function normalizeValue(
@@ -162,7 +163,7 @@ export function createNpmPackageProvider(
       }
     }
     if (isIconDefinition(raw)) {
-      return sanitizeDefinition(raw, ref)
+      return sanitizeDefinition(raw, ref, sanitize, defaultViewBox)
     }
     if (
       isVueComponentObject(raw) ||

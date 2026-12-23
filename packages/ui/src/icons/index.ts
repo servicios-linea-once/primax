@@ -150,3 +150,23 @@ export {
   type PXIconFontEntry,
   type PXIconFontProviderOptions,
 } from './fontProvider'
+
+export {
+  createRemoteIconProvider,
+  type PXRemoteIconProviderOptions,
+} from './remoteProvider'
+export {
+  createCustomIconProvider,
+  type PXCustomIconProviderOptions,
+} from './customProvider'
+export {
+  createMultiCollectionManager,
+  type PXIconCollectionEntry,
+  type PXMultiCollectionManager,
+} from './collections'
+export { resolveDefaultCollection, resolveDefaultIcon } from './defaults'
+export {
+  createGlobalIconConfig,
+  resolveIconOptions,
+  type PXIconResolvedOptions,
+} from './config'
