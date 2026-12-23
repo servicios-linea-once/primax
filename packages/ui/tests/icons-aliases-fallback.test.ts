@@ -21,6 +21,8 @@ describe('semantic aliases and local fallback icons', () => {
     expect(Object.keys(FALLBACK_ICONS)).toHaveLength(16)
     expect(Object.keys(SEMANTIC_ICON_ALIASES)).toHaveLength(20)
     expect(DEFAULT_FALLBACK_ICON.format).toBe('svg')
+    expect(DEFAULT_FALLBACK_ICON).toBe(FALLBACK_ICONS.info)
+    expect(Object.isFrozen(FALLBACK_ICONS)).toBe(true)
 
     const registry = createIconRegistry()
     expect(registerFallbackIcons(registry)).toBe(16)

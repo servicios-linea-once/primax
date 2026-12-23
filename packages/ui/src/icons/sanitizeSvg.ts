@@ -55,16 +55,17 @@ const ALLOWED_ATTRS = new Set([
   'transform',
 ])
 
-const NAMED_ENTITIES: Readonly<Record<string, string>> = Object.freeze({
-  amp: '&',
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  colon: ':',
-  newline: '\n',
-  tab: '\t',
-})
+const NAMED_ENTITIES: Readonly<Record<string, string>> =
+  /* @__PURE__ */ Object.freeze({
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+    colon: ':',
+    newline: '\n',
+    tab: '\t',
+  })
 
 const ENTITY_RE = /&(#x[0-9a-f]+|#\d+|[a-z]+);?/gi
 const TAG_RE = /<\/?([a-zA-Z][a-zA-Z0-9:-]*)([^>]*?)(\/?)>/g

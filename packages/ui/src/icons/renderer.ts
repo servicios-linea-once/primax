@@ -89,7 +89,7 @@ function loaderFor(context: PXIconContext) {
   return loader
 }
 
-export const PXIcon = defineComponent({
+export const PXIcon = /* @__PURE__ */ defineComponent({
   name: 'PXIcon',
   inheritAttrs: false,
   props: {

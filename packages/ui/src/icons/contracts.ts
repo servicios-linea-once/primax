@@ -47,9 +47,9 @@ export interface PXIconProviderConfig {
 export const DEFAULT_ICON_COLLECTION = 'px'
 
 export const DEFAULT_ICON_CONFIG: Readonly<PXIconProviderConfig> =
-  Object.freeze({
+  /* @__PURE__ */ Object.freeze({
     defaultCollection: DEFAULT_ICON_COLLECTION,
-    aliases: Object.freeze({}),
+    aliases: /* @__PURE__ */ Object.freeze({}),
     fallback: null,
     defaultSize: 'md',
     defaultStrokeWidth: 2,

@@ -7,7 +7,7 @@ import {
 import { resolveDefaultIcon, validCollection } from './defaults'
 export const ICON_SIZE_MAP: Readonly<
   Record<Exclude<PXIconSize, number>, number>
-> = Object.freeze({
+> = /* @__PURE__ */ Object.freeze({
   '2xs': 12,
   xs: 14,
   sm: 16,

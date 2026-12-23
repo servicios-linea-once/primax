@@ -6,7 +6,7 @@ import {
 import type { PXIconRegistry } from './registry'
 
 export const SEMANTIC_ICON_ALIASES: Readonly<Record<string, string>> =
-  Object.freeze({
+  /* @__PURE__ */ Object.freeze({
     confirm: 'check',
     accept: 'check',
     cancel: 'close',
