@@ -43,7 +43,10 @@ describe('parseSvgNodes and size helpers', () => {
     // Every local fallback icon parses cleanly to >= 1 safe SVG node
     for (const [name, def] of Object.entries(FALLBACK_ICONS)) {
       const nodes = parseSvgNodes(def.body ?? '')
-      expect(nodes.length, `fallback icon "${name}" should parse`).toBeGreaterThan(0)
+      expect(
+        nodes.length,
+        `fallback icon "${name}" should parse`,
+      ).toBeGreaterThan(0)
     }
   })
 })
@@ -101,7 +104,11 @@ describe('PXIcon SSR renderer', () => {
     expect(decorative).toContain('<path d="M5 12.5l4.5 4.5L19 7.5">')
 
     // Labeled -> role="img" + aria-label, no aria-hidden
-    const labeled = await renderIcon({ name: 'close', label: 'Cerrar', size: 18 })
+    const labeled = await renderIcon({
+      name: 'close',
+      label: 'Cerrar',
+      size: 18,
+    })
     expect(labeled).toContain('role="img"')
     expect(labeled).toContain('aria-label="Cerrar"')
     expect(labeled).not.toContain('aria-hidden')

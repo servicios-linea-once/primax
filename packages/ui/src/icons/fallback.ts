@@ -18,10 +18,7 @@ function svgIcon(name: string, body: string): PXIconDefinition {
 export const FALLBACK_ICONS: Readonly<Record<string, PXIconDefinition>> =
   Object.freeze({
     check: svgIcon('check', '<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
-    close: svgIcon(
-      'close',
-      '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
-    ),
+    close: svgIcon('close', '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>'),
     info: svgIcon(
       'info',
       '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="0.8"/>',
@@ -44,10 +41,7 @@ export const FALLBACK_ICONS: Readonly<Record<string, PXIconDefinition>> =
     'chevron-right': svgIcon('chevron-right', '<path d="M9 6l6 6-6 6"/>'),
     plus: svgIcon('plus', '<path d="M12 5v14"/><path d="M5 12h14"/>'),
     minus: svgIcon('minus', '<path d="M5 12h14"/>'),
-    spinner: svgIcon(
-      'spinner',
-      '<path d="M12 3a9 9 0 1 1-6.36 2.64"/>',
-    ),
+    spinner: svgIcon('spinner', '<path d="M12 3a9 9 0 1 1-6.36 2.64"/>'),
     menu: svgIcon(
       'menu',
       '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',

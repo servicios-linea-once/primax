@@ -340,6 +340,7 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
   )
   const icons = await import('@primaxui/ui/icons')
   assert.equal(icons.PXIconProvider.name, 'PXIconProvider')
+  assert.equal(icons.PXIcon.name, 'PXIcon')
   for (const name of [
     'isUnsafeIconKey',
     'parseIconName',
@@ -353,6 +354,14 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
     'createIconContext',
     'providePXIcons',
     'usePXIcons',
+    'createIconCache',
+    'createIconLoader',
+    'createSemanticAliases',
+    'registerSemanticAliases',
+    'registerFallbackIcons',
+    'createFallbackAdapter',
+    'resolveIconSize',
+    'parseSvgNodes',
   ]) {
     assert.equal(typeof icons[name], 'function')
   }
@@ -360,6 +369,7 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
     new URL(import.meta.resolve('@primaxui/ui/icons')),
   )
   assert.ok(!iconsCode.includes('.css'))
+  assert.ok(!iconsCode.includes('innerHTML'))
   assert.ok(
     !/headless|focusManagement|PXFocus|PXRoving|scrollLock|PXOverlay|PXDismissable|PXCollection|PXDisclosure|PXFormControl|useSelection|PXNamespace|PXDirection|PXVisuallyHidden|PXLiveRegion|createAnnouncer|resolvePt|createEventBus|useDraggable|useDropZone|useGestures|useVirtualList|createLayerManager|ariaHideOutside|createPrimaxConfig|createDataEngine|createSelectionEngine|createKeyboardEngine|reducedMotion|customization|tailwind-variants/.test(
       iconsCode,

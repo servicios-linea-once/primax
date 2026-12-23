@@ -1,4 +1,10 @@
-import { defineComponent, h, type Component, type PropType, type VNode } from 'vue'
+import {
+  defineComponent,
+  h,
+  type Component,
+  type PropType,
+  type VNode,
+} from 'vue'
 import {
   isUnsafeIconKey,
   type PXIconDefinition,
@@ -12,17 +18,18 @@ export interface PXSvgNodeDescriptor {
   children: PXSvgNodeDescriptor[]
 }
 
-export const ICON_SIZE_MAP: Readonly<Record<Exclude<PXIconSize, number>, number>> =
-  Object.freeze({
-    '2xs': 12,
-    xs: 14,
-    sm: 16,
-    md: 20,
-    lg: 24,
-    xl: 28,
-    '2xl': 32,
-    '3xl': 40,
-  })
+export const ICON_SIZE_MAP: Readonly<
+  Record<Exclude<PXIconSize, number>, number>
+> = Object.freeze({
+  '2xs': 12,
+  xs: 14,
+  sm: 16,
+  md: 20,
+  lg: 24,
+  xl: 28,
+  '2xl': 32,
+  '3xl': 40,
+})
 
 const ALLOWED_TAGS = new Set([
   'path',
@@ -87,7 +94,11 @@ function isSafeSpriteHref(raw: unknown): string | null {
   if (clean.startsWith('#')) return clean
   const slashNorm = clean.replace(/^[\\/]+/, (m) => m.replaceAll('\\', '/'))
   if (slashNorm.startsWith('//')) return null
-  if (clean.startsWith('/') || clean.startsWith('./') || clean.startsWith('../')) {
+  if (
+    clean.startsWith('/') ||
+    clean.startsWith('./') ||
+    clean.startsWith('../')
+  ) {
     return clean
   }
   return null
