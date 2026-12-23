@@ -1,6 +1,6 @@
 # ICON.026 — Lazy loading
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ICON.025
+Estado: EN_CURSO · Origen: Diseño propio · Dependencias: ICON.025
 
 ## Objetivo y alcance
 Definir, implementar y verificar Lazy loading.
