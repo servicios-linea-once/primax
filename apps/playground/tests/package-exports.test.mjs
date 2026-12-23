@@ -362,6 +362,20 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
     'createFallbackAdapter',
     'resolveIconSize',
     'parseSvgNodes',
+    'decodeHtmlEntities',
+    'sanitizeViewBox',
+    'isSafeSpriteHref',
+    'sanitizeSvg',
+    'extractSvgBodyAndViewBox',
+    'createIconTheme',
+    'mergeIconThemes',
+    'resolveIconThemeVars',
+    'resolveIconThemeStyle',
+    'createIconTitleId',
+    'resolveIconA11y',
+    'createLocalSvgProvider',
+    'isVueComponentObject',
+    'createVueIconProvider',
   ]) {
     assert.equal(typeof icons[name], 'function')
   }

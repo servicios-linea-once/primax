@@ -2,7 +2,7 @@
 
 **Opción B aprobada** · [Piloto Vue y Motion en paralelo](../docs/superpowers/plans/2026-12-12-primax-motion-vue.md). Siete requisitos de base y once fases de Motion. Opción D autorizada. Piloto implementado localmente, en verificación MQA.001. Las 700 fases conservan sus dependencias de cierre general.
 
-Plan: 700 fases, 310 componentes. Completadas: 123. En curso: 16. Pendientes: 561. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.010` en `feat/icons-runtime` (`b493898`).
+Plan: 700 fases, 310 componentes. Completadas: 128. En curso: 16. Pendientes: 556. Primax Motion incorpora 86 fases (4 completadas, 7 en curso, 75 pendientes). Último cierre: `ICON.015` en `feat/icons-providers` (`581e095`).
 
 [Pasos para cerrar los pendientes de CFG](CFG_PASOS_PENDIENTES.md). El escaneo de referencias locales y la selección de navegador ya están disponibles.
 
@@ -132,11 +132,11 @@ Plan: 700 fases, 310 componentes. Completadas: 123. En curso: 16. Pendientes: 56
 | ICON.008 | COMPLETADA | Antigravity | `ccde961`+`3a298f7` (`feat/icons-runtime`) · [Cache](phases/icon/icon.008-cache.md) · `deps: [ICON.007]` cerrada. `icons-cache-loader.test.ts` (3/3, `@vitest-environment node`). `createIconCache` LRU/TTL acotado en memoria con `get`/`set`/`has`/`delete`/`clear`/`stats` y expiración perezosa. |
 | ICON.009 | COMPLETADA | Antigravity | `e43181c`+`3a298f7` (`feat/icons-runtime`) · [Alias semánticos](phases/icon/icon.009-alias-sem-nticos.md) · `deps: [ICON.008]` cerrada. `icons-aliases-fallback.test.ts` (2/2, `@vitest-environment node`). `SEMANTIC_ICON_ALIASES` y `registerSemanticAliases` (omite 6 mapeos identidad en misma colección: 14 misma / 20 cruzada). |
 | ICON.010 | COMPLETADA | Antigravity | `e43181c`+`3a298f7`+`b493898` (`feat/icons-runtime`) · [Fallback local original](phases/icon/icon.010-fallback-local-original.md) · `deps: [ICON.009]` cerrada. `icons-aliases-fallback.test.ts` (2/2) + `@primaxui/ui/icons` (`27 299 / 28 672 B` raw · `7 772 / 9 216 B` gzip, `pkg:check` 20 entrypoints, `pnpm test` 441/441, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `3a298f7`). |
-| ICON.011 | PENDIENTE | — | — |
-| ICON.012 | PENDIENTE | — | — |
-| ICON.013 | PENDIENTE | — | — |
-| ICON.014 | PENDIENTE | — | — |
-| ICON.015 | PENDIENTE | — | — |
+| ICON.011 | COMPLETADA | Antigravity | `3af3d34`+`e49a9aa`+`581e095` (`feat/icons-providers`) · [Theme](phases/icon/icon.011-theme.md) · `deps: [ICON.010]` cerrada. `icons-theme-a11y.test.ts` (4/4, `@vitest-environment node`). `DEFAULT_ICON_THEME`, `createIconTheme`, `mergeIconThemes` (preserva `base` ante overrides inválidos), `resolveIconThemeVars`/`Style` con bloqueo de escapes CSS y comentarios. |
+| ICON.012 | COMPLETADA | Antigravity | `3af3d34`+`e49a9aa`+`581e095` (`feat/icons-providers`) · [Accesibilidad](phases/icon/icon.012-accesibilidad.md) · `deps: [ICON.011]` cerrada. `icons-theme-a11y.test.ts` (4/4, `@vitest-environment node`). `createIconTitleId`, `resolveIconA11y` (respeta `defaultDecorative: false`), integración en `PXIcon` (`<title>` en SVG/sprite y `aria-label` fallback en `component`/`css`/`font`). |
+| ICON.013 | COMPLETADA | Antigravity | `1a43fbe`+`e49a9aa` (`feat/icons-providers`) · [Sanitización SVG](phases/icon/icon.013-sanitizaci-n-svg.md) · `deps: [ICON.012]` cerrada. `icons-sanitize-svg.test.ts` (5/5, `@vitest-environment node`). `sanitizeSvg.ts` compartido con `PXIcon`: `decodeHtmlEntities`, `sanitizeViewBox`, `isSafeSpriteHref`, `extractSvgBodyAndViewBox`, `sanitizeSvg`, skipping de `script`/`style`/`foreignObject`. |
+| ICON.014 | COMPLETADA | Antigravity | `79b8b10`+`e49a9aa` (`feat/icons-providers`) · [Proveedor SVG local](phases/icon/icon.014-proveedor-svg-local.md) · `deps: [ICON.013]` cerrada. `icons-providers.test.ts` (3/3, `@vitest-environment node`). `createLocalSvgProvider` sync/lazy con sanitización automática por defecto y aislamiento de errores. |
+| ICON.015 | COMPLETADA | Antigravity | `79b8b10`+`e49a9aa`+`581e095` (`feat/icons-providers`) · [Proveedor Vue](phases/icon/icon.015-proveedor-vue.md) · `deps: [ICON.014]` cerrada. `icons-providers.test.ts` (3/3) + `@primaxui/ui/icons` (`37 003 / 40 960 B` raw · `10 191 / 12 288 B` gzip, `pkg:check` 20 entrypoints, `pnpm test` 453/453, `check:secrets` 1 064 / 0, Chromium `30/30`, Firefox `26/26`, WebKit `26/26`, tarball OK en `e49a9aa`). |
 | ICON.016 | PENDIENTE | — | — |
 | ICON.017 | PENDIENTE | — | — |
 | ICON.018 | PENDIENTE | — | — |
