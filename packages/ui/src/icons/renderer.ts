@@ -16,6 +16,7 @@ import {
 } from './contracts'
 import { resolveIconA11y } from './a11y'
 import { createIconLoader, type PXIconLoader } from './loader'
+import { sanitizeDefinition } from './npmPackageProvider'
 import { usePXIcons, type PXIconContext } from './provider'
 
 import {
@@ -160,10 +161,17 @@ export const PXIcon = defineComponent({
             active = false
           })
           try {
-            const result = await loaderFor(context).load(name, {
+            const loader = loaderFor(context)
+            const { definition, ref } = await loader.load(name, {
               fallback: null,
             })
-            if (active) loaded.value = result.definition
+            if (!definition) return
+            const safe = sanitizeDefinition(definition, ref, true)
+            // An invalid response must not prevent a later explicit retry.
+            if (!safe && loader.cache.get(ref.canonical) === definition) {
+              loader.cache.delete(ref.canonical)
+            }
+            if (active) loaded.value = safe
           } catch {
             // Keep the synchronous fallback on failure.
           }

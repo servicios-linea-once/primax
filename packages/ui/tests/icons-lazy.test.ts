@@ -240,3 +240,36 @@ it('isolates identical names in different provider contexts', async () => {
   expect(wrapper.find('rect').exists()).toBe(true)
   wrapper.unmount()
 })
+
+it.each([
+  { format: 'sprite', href: 'javascript:bad' },
+  { format: 'svg', body: '<script>bad</script>' },
+] satisfies PXIconDefinition[])(
+  'keeps the fallback for an invalid $format and allows a later explicit retry',
+  async (invalid) => {
+    const lazy = ref(true)
+    const load = vi
+      .fn()
+      .mockResolvedValueOnce(invalid)
+      .mockResolvedValueOnce(star)
+    const wrapper = mount(PXIconProvider, {
+      props: { initialAdapters: [{ name: 'async', load }] },
+      slots: {
+        default: () => h(PXIcon, { name: 'star', lazy: lazy.value, fallback }),
+      },
+    })
+    try {
+      await flushPromises()
+      expect(wrapper.find('circle').exists()).toBe(true)
+      expect(load).toHaveBeenCalledOnce()
+      lazy.value = false
+      await nextTick()
+      lazy.value = true
+      await flushPromises()
+      expect(load).toHaveBeenCalledTimes(2)
+      expect(wrapper.find('path').exists()).toBe(true)
+    } finally {
+      wrapper.unmount()
+    }
+  },
+)
