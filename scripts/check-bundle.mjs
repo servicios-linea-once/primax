@@ -112,8 +112,8 @@ const entries = [
   [
     'UI icons',
     collectEntryChunks(join(root, 'packages/ui/dist/icons.js')),
-    40 * 1024,
-    12 * 1024,
+    48 * 1024,
+    14 * 1024,
   ],
   [
     'UI CSS',

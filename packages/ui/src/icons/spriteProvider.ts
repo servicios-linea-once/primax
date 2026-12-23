@@ -112,8 +112,9 @@ export function createSpriteIconProvider(
     typeof options.baseHref === 'string' ? options.baseHref.trim() : ''
   const allowedIds = new Map<string, string>()
 
-  if (Array.isArray(options.icons)) {
-    for (const key of options.icons) {
+  const rawIcons = options.icons
+  if (Array.isArray(rawIcons)) {
+    for (const key of rawIcons) {
       if (
         typeof key === 'string' &&
         !isUnsafeIconKey(key) &&
@@ -122,9 +123,10 @@ export function createSpriteIconProvider(
         allowedIds.set(key, `${prefix}${key}`)
       }
     }
-  } else if (options.icons && typeof options.icons === 'object') {
-    for (const key of Object.keys(options.icons)) {
-      const target = options.icons[key]
+  } else if (rawIcons && typeof rawIcons === 'object') {
+    const iconMap = rawIcons as Record<string, string>
+    for (const key of Object.keys(iconMap)) {
+      const target = iconMap[key]
       if (
         !isUnsafeIconKey(key) &&
         SAFE_ID_RE.test(key) &&

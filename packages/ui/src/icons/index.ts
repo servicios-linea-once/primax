@@ -117,3 +117,36 @@ export {
   type PXVueIconSource,
   type PXVueIconProviderOptions,
 } from './vueProvider'
+
+export {
+  createNpmPackageProvider,
+  type PXNpmIconEntry,
+  type PXNpmPackageProviderOptions,
+} from './npmPackageProvider'
+
+export {
+  createIconifyProvider,
+  type PXIconifyIconData,
+  type PXIconifyCollection,
+  type PXIconifyProviderOptions,
+} from './iconifyProvider'
+
+export {
+  createSvgSprite,
+  createSpriteIconProvider,
+  type PXSpriteSymbolEntry,
+  type PXSvgSpriteOptions,
+  type PXSvgSpriteResult,
+  type PXSpriteIconProviderOptions,
+} from './spriteProvider'
+
+export {
+  createCssIconProvider,
+  type PXCssIconProviderOptions,
+} from './cssProvider'
+
+export {
+  createIconFontProvider,
+  type PXIconFontEntry,
+  type PXIconFontProviderOptions,
+} from './fontProvider'
