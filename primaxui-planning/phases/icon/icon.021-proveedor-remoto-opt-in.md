@@ -1,6 +1,6 @@
 # ICON.021 — Proveedor remoto opt-in
 
-Estado: EN_CURSO · Origen: Diseño propio · Dependencias: ICON.020
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ICON.020
 
 ## Objetivo y alcance
 Definir, implementar y verificar Proveedor remoto opt-in.
@@ -21,7 +21,7 @@ No ampliar alcance sin ADR. No publicar ni introducir dependencias sin aprobaci�
 
 - [x] Implementación propia MIT, sin nuevas dependencias ni CSS. Pruebas en Node y validación de tipos públicos, exportaciones y tarballs.
 - [x] Revisión independiente de `8f84def..5224e56` y correcciones en `9fc52e9`.
-- [ ] Verificar Firefox y WebKit antes del cierre.
+- [x] Dependencia `ICON.020` cerrada. [Firefox y WebKit pasaron en Linux](https://github.com/servicios-linea-once/primax/actions/runs/51342765771/job/158617988989) con el código integrado de `9322c15`.
 
 ## Checkpoint
 
@@ -31,5 +31,5 @@ Codex · `feat/icons-tooling` · `4fa06e2` (implementación), `5224e56` (exporta
 
 - Código en `packages/ui/src/icons/remoteProvider.ts` y `packages/ui/src/icons/index.ts`.
 - Pruebas reproducibles con `pnpm --filter @primaxui/ui exec vitest run tests/icons-remote-custom.test.ts` (13/13 en el archivo compartido).
-- El [relevo](../../context/HANDOFF.md) recoge el presupuesto, las versiones, los resultados y los comandos pendientes.
+- El [relevo](../../context/HANDOFF.md) recoge el presupuesto, las versiones, los resultados y la evidencia de cierre.
 - Para revertir el bloque, usar `git revert` en orden inverso sobre los cuatro commits de código. Los commits agrupan varias fases. Para retirar solo esta fase, aislar sus cambios y verificar las dependencias antes de revertirlos.

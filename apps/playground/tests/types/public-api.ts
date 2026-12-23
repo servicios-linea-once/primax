@@ -350,7 +350,12 @@ void iconLoader
 void iconRef
 void iconFmt
 void PXIconProvider
-void PXIcon
+type IconProps = InstanceType<typeof PXIcon>['$props']
+const lazyIcon: IconProps = { name: 'demo:dot', lazy: true }
+void lazyIcon
+// @ts-expect-error lazy is an optional boolean.
+const invalidLazyIcon: IconProps = { name: 'demo:dot', lazy: 1 }
+void invalidLazyIcon
 // @ts-expect-error PXIconFormat uses declared literal union.
 const invalidIconFmt: PXIconFormat = 'png'
 void invalidIconFmt

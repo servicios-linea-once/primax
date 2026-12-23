@@ -49,14 +49,21 @@ jobs:
         run: pnpm format:check
       - name: Ejecutar pruebas unitarias y de hidratación
         run: pnpm test
-      - name: Instalar Chromium y sus dependencias en Linux
+      - name: Instalar Chromium, Firefox, WebKit y sus dependencias en Linux
         if: runner.os == 'Linux'
-        run: pnpm --filter @primaxui/playground exec playwright-core install --with-deps chromium
+        run: pnpm --filter @primaxui/playground exec playwright-core install --with-deps chromium firefox webkit
       - name: Instalar Chromium en Windows y macOS
         if: runner.os != 'Linux'
         run: pnpm --filter @primaxui/playground exec playwright-core install chromium
       - name: Compilar, verificar tipos y probar el playground
+        id: playground
         run: pnpm test:e2e
+      - name: Probar el playground en Firefox
+        if: runner.os == 'Linux'
+        run: PX_BROWSER_ENGINE=firefox pnpm --filter @primaxui/playground exec node --test tests/playground.test.mjs
+      - name: Probar el playground en WebKit
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.playground.outcome == 'success' }}
+        run: PX_BROWSER_ENGINE=webkit pnpm --filter @primaxui/playground exec node --test tests/playground.test.mjs
       - name: Verificar empaquetado y tipos públicos (publint + attw)
         if: runner.os == 'Linux'
         run: pnpm pkg:check

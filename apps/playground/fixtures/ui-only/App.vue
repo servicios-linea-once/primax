@@ -75,9 +75,9 @@ void sanitizeUrl('https://example.com')
 const uiIconCtx = createIconContext()
 registerFallbackIcons(uiIconCtx.registry)
 void createIconTheme({ size: 'md' })
-void createLocalSvgProvider({
-  collection: 'ui-demo',
-  icons: { dot: sanitizeSvg('<circle cx="12" cy="12" r="3"/>') },
+const dotProvider = createLocalSvgProvider({
+  collection: 'demo',
+  icons: { dot: async () => sanitizeSvg('<circle cx="12" cy="12" r="3"/>') },
 })
 void createNpmPackageProvider({ collection: 'npm-ui', icons: {} })
 void createIconifyProvider({ collections: {} })
@@ -98,8 +98,6 @@ void resolveIconOptions(
 void createSvgSprite({ dot: '<circle cx="12" cy="12" r="3"/>' })
 void createCssIconProvider({ prefix: 'i-px-' })
 void createIconFontProvider({ glyphs: { star: '★' } })
-void PXIconProvider
-void PXIcon
 void virtualList
 void dragProps
 void dropZoneProps
@@ -114,6 +112,9 @@ void computePositionFromRects(
   <PXNamespaceProvider prefix="px">
     <PXDirectionProvider dir="ltr">
       <PXPrimitive as="main">
+        <PXIconProvider :initial-adapters="[dotProvider]">
+          <PXIcon name="demo:dot" lazy />
+        </PXIconProvider>
         <PXVisuallyHidden as="a" focusable href="#ui-only-name"
           >Saltar al campo</PXVisuallyHidden
         >

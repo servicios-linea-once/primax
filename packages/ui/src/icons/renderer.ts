@@ -1,6 +1,9 @@
 import { ICON_SIZE_MAP } from './config'
 import {
   defineComponent,
+  onMounted,
+  shallowRef,
+  watch,
   h,
   type Component,
   type PropType,
@@ -12,7 +15,9 @@ import {
   type PXIconSize,
 } from './contracts'
 import { resolveIconA11y } from './a11y'
-import { usePXIcons } from './provider'
+import { createIconLoader, type PXIconLoader } from './loader'
+import { sanitizeDefinition } from './npmPackageProvider'
+import { usePXIcons, type PXIconContext } from './provider'
 
 import {
   DEFAULT_ICON_VIEW_BOX,
@@ -73,6 +78,17 @@ function renderSvgNodes(nodes: readonly PXSvgNodeDescriptor[]): VNode[] {
   )
 }
 
+const loaders = new WeakMap<PXIconContext, PXIconLoader>()
+
+function loaderFor(context: PXIconContext) {
+  let loader = loaders.get(context)
+  if (!loader) {
+    loader = createIconLoader(context)
+    loaders.set(context, loader)
+  }
+  return loader
+}
+
 export const PXIcon = defineComponent({
   name: 'PXIcon',
   inheritAttrs: false,
@@ -115,6 +131,7 @@ export const PXIcon = defineComponent({
       >,
       default: undefined,
     },
+    lazy: { type: Boolean, default: false },
     spin: {
       type: Boolean,
       default: false,
@@ -123,13 +140,53 @@ export const PXIcon = defineComponent({
   setup(props, { attrs }) {
     const context = usePXIcons()
 
-    return () => {
-      const resolved = context.resolve(props.name, {
-        fallback: props.fallback,
-      })
-      if (!resolved.found || !resolved.definition) return null
+    const loaded = shallowRef<PXIconDefinition | null>(null)
+    const resolve = () =>
+      context.resolve(props.name, { fallback: props.fallback })
 
-      const def = resolved.definition
+    onMounted(() => {
+      watch(
+        () =>
+          props.lazy && typeof props.name === 'string' ? props.name : null,
+        async (name, _, onCleanup) => {
+          loaded.value = null
+          if (!name) return
+          const sync = resolve()
+          if (!sync.ref.valid || (sync.found && sync.source !== 'fallback'))
+            return
+
+          // Invalidate this consumer only. Other icons may share the request.
+          let active = true
+          onCleanup(() => {
+            active = false
+          })
+          try {
+            const loader = loaderFor(context)
+            const { definition, ref } = await loader.load(name, {
+              fallback: null,
+            })
+            if (!definition) return
+            const safe = sanitizeDefinition(definition, ref, true)
+            // An invalid response must not prevent a later explicit retry.
+            if (!safe && loader.cache.get(ref.canonical) === definition) {
+              loader.cache.delete(ref.canonical)
+            }
+            if (active) loaded.value = safe
+          } catch {
+            // Keep the synchronous fallback on failure.
+          }
+        },
+        { immediate: true },
+      )
+    })
+
+    return () => {
+      const resolved = resolve()
+      const def =
+        resolved.found && resolved.source !== 'fallback'
+          ? resolved.definition
+          : (loaded.value ?? resolved.definition)
+      if (!def) return null
       const safeAttrs = filterIconAttrs(attrs)
       const px = resolveIconSize(props.size, context.config.defaultSize)
       const strokeW = props.strokeWidth ?? context.config.defaultStrokeWidth

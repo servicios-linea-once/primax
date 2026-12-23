@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { FALLBACK_ICONS, registerFallbackIcons } from '../src/icons/fallback'
 import { PXIconProvider } from '../src/icons/provider'
 import { createIconRegistry } from '../src/icons/registry'
@@ -183,4 +183,27 @@ describe('PXIcon SSR renderer', () => {
     expect(labeledConflict).toContain('aria-label="Cerrar"')
     expect(labeledConflict).not.toContain('aria-hidden')
   })
+})
+
+it('renders a lazy fallback in Node without loading or forwarding lazy', async () => {
+  const load = vi.fn(async () => FALLBACK_ICONS.check!)
+  const app = createSSRApp({
+    render: () =>
+      h(
+        PXIconProvider,
+        {
+          initialAdapters: [{ name: 'async', load }],
+          config: { fallback: FALLBACK_ICONS.info },
+        },
+        {
+          default: () =>
+            h(PXIcon, { name: 'demo:star', lazy: true, label: 'Star' }),
+        },
+      ),
+  })
+  const html = await renderToString(app)
+  expect(load).not.toHaveBeenCalled()
+  expect(html).toContain('<circle')
+  expect(html).toContain('aria-label="Star"')
+  expect(html).not.toMatch(/\slazy[\s=>]/)
 })
