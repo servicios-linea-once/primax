@@ -10,6 +10,7 @@ import {
   type PXIconDefinition,
   type PXIconSize,
 } from './contracts'
+import { resolveIconA11y } from './a11y'
 import { usePXIcons } from './provider'
 
 import {
@@ -36,7 +37,7 @@ export const ICON_SIZE_MAP: Readonly<
 })
 
 const BLOCKED_PXICON_ATTR_RE =
-  /^(?:inner|outer)html$|^(?:textcontent|v-html|aria-hidden|role|aria-label)$/i
+  /^(?:inner|outer)html$|^(?:textcontent|v-html|aria-hidden|role|aria-label|aria-labelledby|focusable)$/i
 
 function filterIconAttrs(
   attrs: Record<string, unknown>,
@@ -102,6 +103,18 @@ export const PXIcon = defineComponent({
       type: String,
       default: undefined,
     },
+    title: {
+      type: String,
+      default: undefined,
+    },
+    titleId: {
+      type: String,
+      default: undefined,
+    },
+    focusable: {
+      type: Boolean,
+      default: undefined,
+    },
     decorative: {
       type: Boolean,
       default: undefined,
@@ -130,12 +143,21 @@ export const PXIcon = defineComponent({
       const safeAttrs = filterIconAttrs(attrs)
       const px = resolveIconSize(props.size, context.config.defaultSize)
       const strokeW = props.strokeWidth ?? context.config.defaultStrokeWidth
-      const labelText = props.label?.trim() || def.label?.trim() || ''
-      const isLabeled = Boolean(labelText) && props.decorative !== true
-
-      const a11yAttrs: Record<string, unknown> = isLabeled
-        ? { role: 'img', 'aria-label': labelText }
-        : { 'aria-hidden': 'true' }
+      const a11y = resolveIconA11y(
+        {
+          label: props.label?.trim() || def.label?.trim() || undefined,
+          title: props.title,
+          titleId: props.titleId,
+          focusable: props.focusable,
+          decorative: props.decorative,
+        },
+        context.config.decorativeByDefault,
+      )
+      const a11yAttrs = a11y.attrs as Record<string, unknown>
+      const titleNode =
+        !a11y.isDecorative && a11y.title && a11y.attrs['aria-labelledby']
+          ? h('title', { id: a11y.attrs['aria-labelledby'] }, a11y.title)
+          : null
 
       const baseClass = [
         safeAttrs.class,
@@ -144,7 +166,8 @@ export const PXIcon = defineComponent({
       ].filter(Boolean)
 
       if (def.format === 'svg') {
-        const children = renderSvgNodes(parseSvgNodes(def.body ?? ''))
+        const nodes = renderSvgNodes(parseSvgNodes(def.body ?? ''))
+        const children = titleNode ? [titleNode, ...nodes] : nodes
         return h(
           'svg',
           {
@@ -168,6 +191,9 @@ export const PXIcon = defineComponent({
       if (def.format === 'sprite') {
         const safeHref = isSafeSpriteHref(def.href)
         if (!safeHref) return null
+        const children = titleNode
+          ? [titleNode, h('use', { href: safeHref })]
+          : [h('use', { href: safeHref })]
         return h(
           'svg',
           {
@@ -179,7 +205,7 @@ export const PXIcon = defineComponent({
             class: baseClass.length > 0 ? baseClass : undefined,
             ...a11yAttrs,
           },
-          [h('use', { href: safeHref })],
+          children,
         )
       }
 
