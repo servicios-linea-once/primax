@@ -12,11 +12,15 @@ import {
 } from './contracts'
 import { usePXIcons } from './provider'
 
-export interface PXSvgNodeDescriptor {
-  tag: string
-  attrs: Record<string, string>
-  children: PXSvgNodeDescriptor[]
-}
+import {
+  DEFAULT_ICON_VIEW_BOX,
+  isSafeSpriteHref,
+  parseSvgNodes,
+  sanitizeViewBox,
+  type PXSvgNodeDescriptor,
+} from './sanitizeSvg'
+
+export { parseSvgNodes, type PXSvgNodeDescriptor }
 
 export const ICON_SIZE_MAP: Readonly<
   Record<Exclude<PXIconSize, number>, number>
@@ -31,100 +35,8 @@ export const ICON_SIZE_MAP: Readonly<
   '3xl': 40,
 })
 
-const ALLOWED_TAGS = new Set([
-  'path',
-  'circle',
-  'ellipse',
-  'rect',
-  'line',
-  'polyline',
-  'polygon',
-  'g',
-])
-
-const ALLOWED_ATTRS = new Set([
-  'd',
-  'cx',
-  'cy',
-  'r',
-  'rx',
-  'ry',
-  'x',
-  'y',
-  'x1',
-  'y1',
-  'x2',
-  'y2',
-  'width',
-  'height',
-  'points',
-  'fill',
-  'stroke',
-  'stroke-width',
-  'stroke-linecap',
-  'stroke-linejoin',
-  'stroke-dasharray',
-  'stroke-dashoffset',
-  'opacity',
-  'fill-opacity',
-  'stroke-opacity',
-  'fill-rule',
-  'clip-rule',
-  'transform',
-])
-
-const TAG_RE = /<\/?([a-zA-Z][a-zA-Z0-9:-]*)([^>]*?)(\/?)>/g
-const ATTR_RE =
-  /([a-zA-Z_:][a-zA-Z0-9_.:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g
-const UNSAFE_VALUE_RE = /(?:javascript|vbscript|data)\s*:/i
-const LOCAL_URL_RE = /^url\(\s*#[a-zA-Z0-9_-]+\s*\)$/i
-const COMMENT_OR_CDATA_RE = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g
 const BLOCKED_PXICON_ATTR_RE =
   /^(?:inner|outer)html$|^(?:textcontent|v-html|aria-hidden|role|aria-label)$/i
-
-function stripControlChars(value: string): string {
-  let out = ''
-  for (let i = 0; i < value.length; i += 1) {
-    const code = value.charCodeAt(i)
-    if (code > 0x1f && code !== 0x7f) out += value[i]
-  }
-  return out
-}
-
-function isSafeSpriteHref(raw: unknown): string | null {
-  if (typeof raw !== 'string') return null
-  const clean = stripControlChars(raw).trim()
-  if (!clean || UNSAFE_VALUE_RE.test(clean)) return null
-  if (clean.startsWith('#')) return clean
-  const slashNorm = clean.replace(/^[\\/]+/, (m) => m.replaceAll('\\', '/'))
-  if (slashNorm.startsWith('//')) return null
-  if (
-    clean.startsWith('/') ||
-    clean.startsWith('./') ||
-    clean.startsWith('../')
-  ) {
-    return clean
-  }
-  return null
-}
-
-function parseSafeAttrs(raw: string): Record<string, string> {
-  const out: Record<string, string> = {}
-  ATTR_RE.lastIndex = 0
-  let match: RegExpExecArray | null
-  while ((match = ATTR_RE.exec(raw)) !== null) {
-    const name = (match[1] ?? '').toLowerCase()
-    if (!ALLOWED_ATTRS.has(name) || isUnsafeIconKey(name)) continue
-    const val = match[2] ?? match[3] ?? match[4] ?? ''
-    const cleanVal = stripControlChars(val)
-    if (UNSAFE_VALUE_RE.test(cleanVal)) continue
-    if (/url\s*\(/i.test(cleanVal) && !LOCAL_URL_RE.test(cleanVal.trim())) {
-      continue
-    }
-    out[name] = val
-  }
-  return out
-}
 
 function filterIconAttrs(
   attrs: Record<string, unknown>,
@@ -158,65 +70,6 @@ export function resolveIconSize(
     return ICON_SIZE_MAP[fallback as Exclude<PXIconSize, number>]
   }
   return ICON_SIZE_MAP.md
-}
-
-export function parseSvgNodes(body: string): PXSvgNodeDescriptor[] {
-  if (typeof body !== 'string' || !body.trim()) return []
-  const cleaned = body.replace(COMMENT_OR_CDATA_RE, '')
-  const roots: PXSvgNodeDescriptor[] = []
-  const stack: PXSvgNodeDescriptor[] = []
-  let skipDepth = 0
-  let skipTag = ''
-
-  TAG_RE.lastIndex = 0
-  let match: RegExpExecArray | null
-  while ((match = TAG_RE.exec(cleaned)) !== null) {
-    const full = match[0]
-    const isClosing = full.startsWith('</')
-    const tag = (match[1] ?? '').toLowerCase()
-    const rawAttrs = match[2] ?? ''
-    const isSelfClosing = match[3] === '/'
-
-    if (skipDepth > 0) {
-      if (tag === skipTag && !isSelfClosing) {
-        skipDepth += isClosing ? -1 : 1
-        if (skipDepth === 0) skipTag = ''
-      }
-      continue
-    }
-
-    if (isClosing) {
-      if (stack.length > 0 && stack[stack.length - 1]?.tag === tag) {
-        stack.pop()
-      }
-      continue
-    }
-
-    if (!ALLOWED_TAGS.has(tag)) {
-      if (
-        !isSelfClosing &&
-        (tag === 'script' || tag === 'style' || tag === 'foreignobject')
-      ) {
-        skipTag = tag
-        skipDepth = 1
-      }
-      continue
-    }
-
-    const node: PXSvgNodeDescriptor = {
-      tag,
-      attrs: parseSafeAttrs(rawAttrs),
-      children: [],
-    }
-    const parent = stack[stack.length - 1]
-    if (parent) parent.children.push(node)
-    else roots.push(node)
-
-    if (!isSelfClosing) {
-      stack.push(node)
-    }
-  }
-  return roots
 }
 
 function renderSvgNodes(nodes: readonly PXSvgNodeDescriptor[]): VNode[] {
@@ -297,7 +150,7 @@ export const PXIcon = defineComponent({
           {
             ...safeAttrs,
             xmlns: 'http://www.w3.org/2000/svg',
-            viewBox: def.viewBox ?? '0 0 24 24',
+            viewBox: sanitizeViewBox(def.viewBox, DEFAULT_ICON_VIEW_BOX),
             width: px,
             height: px,
             fill: 'none',
@@ -319,7 +172,7 @@ export const PXIcon = defineComponent({
           'svg',
           {
             ...safeAttrs,
-            viewBox: def.viewBox ?? '0 0 24 24',
+            viewBox: sanitizeViewBox(def.viewBox, DEFAULT_ICON_VIEW_BOX),
             width: px,
             height: px,
             fill: 'currentColor',
