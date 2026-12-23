@@ -124,7 +124,7 @@ describe('remote opt-in', () => {
     for (const response of [
       new Response(svg, { status: 404 }),
       Object.defineProperty(new Response(svg), 'redirected', { value: true }),
-      new Response('<svg><script/></svg>'),
+      new Response('<svg/>'),
       new Response('<path/>é'),
       new Response('<path/>', { headers: { 'content-length': '100' } }),
     ]) {
@@ -213,6 +213,7 @@ describe('custom provider', () => {
         sanitize,
       }).resolve?.(ref)
     expect(resolve({ ...icon, body: '<script/>' })).toBeNull()
+    expect(resolve({ ...icon, body: '   ' }, false)).toBeNull()
     expect(resolve({ ...icon, body: '<custom/>' }, false)?.body).toBe(
       '<custom/>',
     )
@@ -226,5 +227,65 @@ describe('custom provider', () => {
         resolve({ format, className: 'i-star', glyph: 'x' })?.className,
       ).toBe('i-star')
     }
+  })
+})
+
+describe('provider review regressions', () => {
+  it('cancels discarded responses, including redirected bodies', async () => {
+    for (const overrides of [
+      { status: 404 },
+      { redirected: true },
+      { url: 'https://other.example/icon.svg' },
+    ]) {
+      const cancel = vi.fn(async () => {
+        throw new Error('cancel failed')
+      })
+      const response = new Response(new ReadableStream({ cancel }), {
+        status: overrides.status,
+      })
+      if (overrides.redirected)
+        Object.defineProperty(response, 'redirected', { value: true })
+      if (overrides.url)
+        Object.defineProperty(response, 'url', { value: overrides.url })
+      const provider = createRemoteIconProvider({
+        baseUrl,
+        fetch: async () => response,
+      })
+      expect(await provider.load?.(ref)).toBeNull()
+      expect(cancel).toHaveBeenCalledOnce()
+    }
+  })
+  it('stops reading a stalled body on timeout', async () => {
+    const cancel = vi.fn()
+    const response = new Response(new ReadableStream({ cancel }))
+    const provider = createRemoteIconProvider({
+      baseUrl,
+      timeoutMs: 15,
+      fetch: async () => response,
+    })
+    expect(await provider.load?.(ref)).toBeNull()
+    expect(cancel).toHaveBeenCalledOnce()
+  })
+  it('allows an at sign in the path without allowing userinfo', async () => {
+    const provider = createRemoteIconProvider({
+      baseUrl: baseUrl + '/@demo',
+      fetch: async () => new Response(svg),
+    })
+    expect(await provider.load?.(ref)).toBeTruthy()
+  })
+  it('filters CSS escapes in SVG paint attributes for both providers', async () => {
+    const body =
+      '<path fill="&#92;75rl(https://other.example/paint)" stroke="url(#local)"/><circle fill="red"/>'
+    const clean = '<path stroke="url(#local)"/><circle fill="red"/>'
+    const remote = createRemoteIconProvider({
+      baseUrl,
+      fetch: async () => new Response(body),
+    })
+    const custom = createCustomIconProvider({
+      name: 'test',
+      resolve: () => ({ format: 'svg', body }),
+    })
+    expect((await remote.load?.(ref))?.body).toBe(clean)
+    expect(custom.resolve?.(ref)?.body).toBe(clean)
   })
 })

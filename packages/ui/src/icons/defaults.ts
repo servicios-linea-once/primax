@@ -3,7 +3,7 @@ import {
   parseIconName,
   type PXIconDefinition,
 } from './contracts'
-import { isIconDefinition } from './npmPackageProvider'
+import { sanitizeDefinition } from './npmPackageProvider'
 
 export function validCollection(value?: string): value is string {
   return (
@@ -30,12 +30,11 @@ export function resolveDefaultIcon(
   fallback?: Icon,
 ): Icon {
   for (const icon of candidates) {
-    if (
-      typeof icon === 'string'
-        ? parseIconName(icon).valid
-        : isIconDefinition(icon)
-    )
-      return icon!
+    if (typeof icon === 'string') {
+      if (parseIconName(icon).valid) return icon
+    } else if (icon && sanitizeDefinition(icon, undefined, true)) {
+      return icon
+    }
   }
   return fallback ?? null
 }

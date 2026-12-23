@@ -43,7 +43,7 @@ const VALID_FORMATS = new Set<PXIconFormat>([
 const MAX_DEFAULT_DEPTH = 4
 const trimStr = (v: unknown): string => (typeof v === 'string' ? v.trim() : '')
 
-export function isIconDefinition(value: unknown): value is PXIconDefinition {
+function isIconDefinition(value: unknown): value is PXIconDefinition {
   if (!value || typeof value !== 'object') return false
   const rec = value as Record<string, unknown>
   return (
@@ -54,14 +54,14 @@ export function isIconDefinition(value: unknown): value is PXIconDefinition {
 
 export function sanitizeDefinition(
   raw: PXIconDefinition,
-  ref: PXIconSource,
+  ref: PXIconSource | undefined,
   sanitize: boolean,
   defaultViewBox = DEFAULT_ICON_VIEW_BOX,
 ): PXIconDefinition | null {
   const base: PXIconDefinition = {
     format: raw.format,
-    collection: trimStr(raw.collection) || ref.collection,
-    name: trimStr(raw.name) || ref.name,
+    collection: trimStr(raw.collection) || ref?.collection,
+    name: trimStr(raw.name) || ref?.name,
   }
   const label = trimStr(raw.label)
   if (label) base.label = label
@@ -72,7 +72,7 @@ export function sanitizeDefinition(
   if (raw.format === 'svg') {
     if (typeof raw.body !== 'string') return null
     const body = sanitize ? sanitizeSvg(raw.body) : raw.body
-    if (sanitize && !body) return null
+    if (!body.trim()) return null
     return { ...base, body }
   }
   if (raw.format === 'sprite') {

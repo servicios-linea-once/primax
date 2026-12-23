@@ -167,7 +167,8 @@ function parseSafeAttrs(raw: string): Record<string, string> {
     const val = match[2] ?? match[3] ?? match[4] ?? ''
     const decoded = decodeHtmlEntities(val)
     const cleanVal = stripControlChars(decoded)
-    if (UNSAFE_VALUE_RE.test(cleanVal)) continue
+    if (UNSAFE_VALUE_RE.test(cleanVal) || /\\|\/\*|\*\//.test(cleanVal))
+      continue
     if (/url\s*\(/i.test(cleanVal) && !LOCAL_URL_RE.test(cleanVal.trim())) {
       continue
     }

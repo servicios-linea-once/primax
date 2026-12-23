@@ -174,3 +174,27 @@ describe('icon configuration', () => {
     })
   })
 })
+
+it('skips invalid definitions without replacing a valid fallback', () => {
+  const invalid: PXIconDefinition[] = [
+    { format: 'svg' },
+    { format: 'svg', body: '<script/>' },
+    { format: 'sprite', href: 'https://other.example/' },
+    { format: 'css', className: '<a>' },
+    { format: 'component' },
+    { format: 'font' },
+  ]
+  for (const fallback of invalid) {
+    expect(resolveDefaultIcon([fallback, star])).toBe(star)
+    expect(createGlobalIconConfig({ fallback }).fallback).toBeNull()
+    expect(resolveIconOptions({ fallback: star }, { fallback }).fallback).toBe(
+      star,
+    )
+  }
+})
+
+it('normalizes collection ids consistently', () => {
+  const manager = createMultiCollectionManager([{ id: ' demo ' }])
+  expect(manager.get(' demo ')?.id).toBe('demo')
+  expect(manager.unregister(' demo ')).toBe(true)
+})

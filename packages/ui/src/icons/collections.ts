@@ -86,8 +86,8 @@ export function createMultiCollectionManager(
   return {
     register,
     list,
-    unregister: (id) => entries.delete(id),
-    get: (id) => entries.get(id) ?? null,
+    unregister: (id) => entries.delete(id.trim()),
+    get: (id) => entries.get(id.trim()) ?? null,
     clear: () => entries.clear(),
     resolveSync(ref) {
       for (const def of candidates(ref, false))

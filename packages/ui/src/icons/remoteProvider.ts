@@ -8,6 +8,7 @@ import { extractSvgBodyAndViewBox } from './sanitizeSvg'
 
 export interface PXRemoteIconProviderOptions {
   name?: string
+  /** Trusted configuration. Without allowedOrigins, only this origin is authorized. */
   baseUrl: string
   allowedOrigins?: readonly string[]
   collection?: string
@@ -25,28 +26,45 @@ function safeSegment(key: string) {
   return /^[\w-][\w.-]*$/.test(key) && !isUnsafeIconKey(key)
 }
 
-async function readSvg(response: Response, limit: number) {
-  if (!(limit > 0)) return response.text()
-  if (Number(response.headers?.get('content-length')) > limit) {
-    await response.body?.cancel()
-    return null
+function discard(
+  body?: ReadableStream | ReadableStreamDefaultReader<Uint8Array> | null,
+) {
+  // A custom transport can reject or stall during cancellation.
+  void body?.cancel().catch(() => {})
+  return null
+}
+
+async function readSvg(
+  response: Response,
+  limit: number,
+  signal?: AbortSignal,
+) {
+  const bounded = limit > 0
+  if (bounded && Number(response.headers?.get('content-length')) > limit) {
+    return discard(response.body)
   }
   if (!response.body) {
     const text = await response.text()
-    return new TextEncoder().encode(text).length <= limit ? text : null
+    return !bounded || new TextEncoder().encode(text).length <= limit
+      ? text
+      : null
   }
   const reader = response.body.getReader()
-  const decoder = new TextDecoder()
-  let text = ''
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) return text + decoder.decode()
-    limit -= value.byteLength
-    if (limit < 0) {
-      await reader.cancel()
-      return null
+  const abort = () => discard(reader)
+  signal?.addEventListener('abort', abort, { once: true })
+  try {
+    const decoder = new TextDecoder()
+    let text = ''
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) return signal?.aborted ? null : text + decoder.decode()
+      limit -= value.byteLength
+      if (bounded && limit < 0) return discard(reader)
+      text += decoder.decode(value, { stream: true })
     }
-    text += decoder.decode(value, { stream: true })
+  } finally {
+    signal?.removeEventListener('abort', abort)
+    reader.releaseLock()
   }
 }
 
@@ -64,7 +82,11 @@ export function createRemoteIconProvider(
   } = options
   function validate(input: string) {
     try {
-      if (!/^https?:\/\/[^/]+/i.test(input) || /[\\@?#\s]/.test(input))
+      if (
+        typeof input !== 'string' ||
+        !/^https?:\/\/[^/@]+(?:\/|$)/i.test(input) ||
+        /[\\?#\s]/.test(input)
+      )
         return null
       const url = new URL(input)
       return url.protocol === 'https:' || allowHttp === true ? url : null
@@ -106,12 +128,13 @@ export function createRemoteIconProvider(
             signal: controller?.signal,
           })
           if (
+            controller?.signal.aborted ||
             !response.ok ||
             response.redirected ||
             (response.url && response.url !== url.href)
           )
-            return null
-          return readSvg(response, maxBytes)
+            return discard(response.body)
+          return readSvg(response, maxBytes, controller?.signal)
         }
         const text = controller
           ? await Promise.race([
