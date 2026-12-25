@@ -1,3 +1,6 @@
+import { build, normalizePath } from 'vite'
+import { fileURLToPath } from 'node:url'
+import { gzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
@@ -403,3 +406,64 @@ test('Vue components keep their explicit PX names in the compiled package', asyn
     ),
   )
 })
+
+// Resolve from the consumer, including when CI copies this test into the tarball fixture.
+const consumer = fileURLToPath(new URL('../', import.meta.url))
+const iconsModule = normalizePath(
+  fileURLToPath(import.meta.resolve('@primaxui/ui/icons')),
+)
+const entry = normalizePath(
+  fileURLToPath(new URL('../icons-consumer.js', import.meta.url)),
+)
+for (const [name, limit] of [
+  ['parseIconName', 1024],
+  ['createIconRegistry', 4096],
+  ['createLocalSvgProvider', 6144],
+  ['createRemoteIconProvider', 7168],
+  ['PXIcon', 20000],
+]) {
+  test(`tree shaking of @primaxui/ui/icons: ${name}`, async (t) => {
+    const result = await build({
+      root: consumer,
+      configFile: false,
+      logLevel: 'error',
+      plugins: [
+        {
+          name: 'icons-consumer',
+          resolveId(id) {
+            if (id === entry) return entry
+          },
+          load(id) {
+            if (id === entry)
+              return `export { ${name} } from '@primaxui/ui/icons'`
+          },
+        },
+      ],
+      build: {
+        write: false,
+        minify: 'esbuild',
+        rollupOptions: {
+          input: entry,
+          external: ['vue'],
+          preserveEntrySignatures: 'strict',
+          output: { format: 'es' },
+        },
+      },
+    })
+    const [chunk] = result.output
+    assert.equal(result.output.length, 1)
+    assert.equal(chunk.type, 'chunk')
+    assert.deepEqual(chunk.exports, [name])
+    assert.ok(chunk.moduleIds.includes(iconsModule))
+    const bytes = Buffer.byteLength(chunk.code)
+    t.diagnostic(`${name}: ${bytes} bytes, ${gzipSync(chunk.code).length} gzip`)
+    assert.ok(bytes <= limit, `${name}: ${bytes} > ${limit}`)
+    assert.doesNotMatch(chunk.code, /PXIconProvider|chevron-down|M5 12\.5l4\.5/)
+    if (name !== 'PXIcon')
+      assert.doesNotMatch(chunk.code, /defineComponent|PXIcon|onMounted/)
+    assert.equal(
+      chunk.code.includes('AbortController'),
+      name === 'createRemoteIconProvider',
+    )
+  })
+}

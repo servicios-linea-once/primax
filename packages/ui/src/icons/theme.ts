@@ -10,13 +10,14 @@ export interface PXIconTheme {
   vars: Record<string, string>
 }
 
-export const DEFAULT_ICON_THEME: Readonly<PXIconTheme> = Object.freeze({
-  size: 'md',
-  strokeWidth: 2,
-  color: 'currentColor',
-  className: '',
-  vars: Object.freeze({}),
-})
+export const DEFAULT_ICON_THEME: Readonly<PXIconTheme> =
+  /* @__PURE__ */ Object.freeze({
+    size: 'md',
+    strokeWidth: 2,
+    color: 'currentColor',
+    className: '',
+    vars: /* @__PURE__ */ Object.freeze({}),
+  })
 
 const SAFE_VAR_KEY_RE = /^--px-icon-[a-z0-9-]+$/
 const UNSAFE_CSS_VALUE_RE =

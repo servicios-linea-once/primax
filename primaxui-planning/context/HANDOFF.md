@@ -1,5 +1,14 @@
 # Handoff
 
+## 23 de diciembre · Cierre de [ICON.027](../phases/icon/icon.027-tree-shaking.md)
+
+**140 completadas, 16 en curso y 544 pendientes de 700 fases.** Rama `feat/icons-tree-shaking`, base `53f3c9c`. El commit `c12d6d4` conserva la entrada pública de iconos y permite eliminar componentes y catálogos no utilizados. Con Vite y Vue externo, el consumidor minificado de `parseIconName` bajó de 20 840 a 509 B. La entrada completa creció 274 B y sigue dentro del presupuesto de `UI icons` con 56 275/57 344 B sin comprimir y 14 742/16 384 B gzip.
+
+- Node 24.22.3 y pnpm 12.15.0. Pasaron formato, lint, tipos, build, comprobaciones de paquetes, presupuesto y secretos. `pnpm test` pasó 495/495 y `pnpm test:e2e` pasó 35/35 (26 de playground en Chromium local y 9 de exportaciones). Los dos consumidores de tarballs compilaron y el consumidor completo pasó 9/9 pruebas de exportaciones.
+- La revisión independiente no encontró defectos. Los tamaños dependen del compilador y de las opciones documentadas en la ficha. Revalidar al actualizar Vite.
+- La verificación de esta rama es local. En la [CI de la base](https://github.com/servicios-linea-once/primax/actions/runs/51346490442), Linux y Windows pasaron, y macOS se canceló sin ejecutar pasos incluso tras el reintento. Verificar la nueva rama en GitHub al publicarla.
+- Siguiente fase de iconos: [ICON.028, precarga](../phases/icon/icon.028-precarga.md). Acordar el alcance y preparar el diseño con Superpowers antes de empezar.
+
 ## 23 de diciembre · Cierre de ICON.026 en el [PR #2](https://github.com/servicios-linea-once/primax/pull/2)
 
 **139 completadas, 16 en curso y 545 pendientes de 700 fases.** El commit `c744efe` cerró ICON.021–025 antes del cierre de ICON.026. El usuario había autorizado trabajar en paralelo mientras faltaban los navegadores. La [especificación](../../docs/superpowers/specs/2026-12-23-primaxui-icons-lazy-design.md) quedó en `5c2c39f`, el [plan](../../docs/superpowers/plans/2026-12-23-primaxui-icons-lazy.md) en `29f2fad` y la reserva en `da5ed4f`.

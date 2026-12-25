@@ -93,7 +93,7 @@ export function usePXIcons(): PXIconContext {
   return createIconContext()
 }
 
-export const PXIconProvider = defineComponent({
+export const PXIconProvider = /* @__PURE__ */ defineComponent({
   name: 'PXIconProvider',
   props: {
     registry: {

@@ -1,28 +1,27 @@
 # ICON.027 — Tree shaking
 
-Estado: PENDIENTE · Origen: Diseño propio · Dependencias: ICON.026
+Estado: COMPLETADA · Origen: Diseño propio · Dependencias: ICON.026
 
-## Objetivo y alcance
-Definir, implementar y verificar Tree shaking.
-No ampliar alcance sin ADR. No publicar ni introducir dependencias sin aprobación de la fase de licencias.
+## Contrato y alcance
 
-## Preparación
-- [ ] Leer AGENTS.md, ARCHITECTURE.md y fases requeridas; confirmar evidencias de cierre.
-- [ ] Consultar inventario y registrar referencia exacta (commit/licencia o diseño original).
-- [ ] Localizar implementaciones equivalentes y decidir reutilización interna, evitar duplicación.
+El consumidor puede importar un único símbolo desde `@primaxui/ui/icons` con la API ESM existente. Ejemplo reproducible en [las pruebas de exportaciones](../../../apps/playground/tests/package-exports.test.mjs). El [diseño](../../../docs/superpowers/specs/2026-12-23-primaxui-icons-tree-shaking-design.md) y el [plan](../../../docs/superpowers/plans/2026-12-23-primaxui-icons-tree-shaking.md) corresponden a la rama `feat/icons-tree-shaking`, base `53f3c9c`.
 
-## Entregables y verificación específica
-- [ ] Especificar contrato, configuración, entradas/salidas y ubicación de archivos de Tree shaking en ADR o manifiesto.
-- [ ] Implementar Tree shaking con un ejemplo reproducible y prueba positiva/negativa; comprobar integración con fases dependientes.
-- [ ] Registrar versiones, licencias y configuración efectiva; documentar configuración por plataforma cuando corresponda.
-- [ ] Guardar evidencia de funcionamiento y de recuperación ante configuración inválida.
+## Medición por importación
+
+Cada prueba compila en memoria una reexportación ESM independiente con Vite 7.3.8, esbuild, Vue externo y conservación estricta de la exportación. Los tamaños minificados se expresan en bytes y excluyen el runtime de Vue.
+
+| Símbolo | Antes | Después | Gzip antes | Gzip después | Límite minificado |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| parseIconName | 20 840 | 509 | 7 251 | 317 | 1 024 |
+| createIconRegistry | 20 846 | 2 711 | 7 253 | 1 107 | 4 096 |
+| createLocalSvgProvider | 22 450 | 4 644 | 7 724 | 2 137 | 6 144 |
+| createRemoteIconProvider | 23 226 | 5 405 | 8 259 | 2 667 | 7 168 |
+| PXIcon | 20 843 | 19 109 | 7 250 | 6 612 | 20 000 |
 
 ## Verificación y cierre
-Comandos objetivo (crear scripts en CFG; no se ejecutaron en esta planificación): `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`. Ejecutar subconjunto pertinente y suite global en integración; guardar salida, versión y commit. No declarar éxito si un comando no existe.
-- [ ] Pruebas unitarias, integración, seguridad y regresión visual pertinentes pasan; sin errores nuevos de accesibilidad.
-- [ ] Revisar peso, SSR, dependencias y avisos de copyright; registrar excepciones justificadas.
-- [ ] Revisión independiente y documentación aprobadas; actualizar estado en PROGRESS y checkpoint con commit y comandos reales.
-- [ ] Rollback: revertir solo el commit de esta fase, conservar cambios ajenos; comprobar suite previa. No usar reset destructivo.
 
-## Checkpoint
-Agente / commit / archivos / pruebas / resultados / riesgos / siguiente fase: pendiente. Enviar resumen corto a SuperLocalMemory tras verificarlo; nunca secretos.
+- [x] Codex · `27043a1` (reserva y diseño) y `c12d6d4` (optimización y pruebas). Código propio MIT. Sin cambios en dependencias, avisos, subpaths ni reglas globales de efectos secundarios.
+- [x] Las cinco pruebas superaban los límites en la base. Tras anotar las llamadas puras y separar la creación del catálogo de respaldo, pasaron tanto en el workspace como en el tarball. La instancia de respaldo sigue siendo `FALLBACK_ICONS.info` y el catálogo sigue congelado.
+- [x] Reproducir con `pnpm build` y `pnpm --filter @primaxui/playground exec node --test tests/package-exports.test.mjs`. El flujo de CI existente ejecuta este archivo también sobre el paquete instalado.
+- [x] Revisión independiente estática sin hallazgos. [Resultados y limitaciones](../../context/HANDOFF.md).
+- Para revertir el cambio de código y las pruebas asociadas, usar `git revert c12d6d4` y repetir la validación. Siguiente fase de iconos: ICON.028.

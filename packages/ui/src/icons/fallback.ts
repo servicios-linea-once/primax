@@ -15,14 +15,16 @@ function svgIcon(name: string, body: string): PXIconDefinition {
   })
 }
 
-export const FALLBACK_ICONS: Readonly<Record<string, PXIconDefinition>> =
-  Object.freeze({
+export const DEFAULT_FALLBACK_ICON: PXIconDefinition = /* @__PURE__ */ svgIcon(
+  'info',
+  '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="0.8"/>',
+)
+
+function createFallbackIcons() {
+  return Object.freeze({
     check: svgIcon('check', '<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
     close: svgIcon('close', '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>'),
-    info: svgIcon(
-      'info',
-      '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="0.8"/>',
-    ),
+    info: DEFAULT_FALLBACK_ICON,
     warning: svgIcon(
       'warning',
       '<path d="M12 3.5L21 20H3L12 3.5z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r="0.8"/>',
@@ -55,8 +57,10 @@ export const FALLBACK_ICONS: Readonly<Record<string, PXIconDefinition>> =
       '<path d="M4 10.5L12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/>',
     ),
   })
+}
 
-export const DEFAULT_FALLBACK_ICON: PXIconDefinition = FALLBACK_ICONS.info!
+export const FALLBACK_ICONS: Readonly<Record<string, PXIconDefinition>> =
+  /* @__PURE__ */ createFallbackIcons()
 
 export function registerFallbackIcons(
   registry: PXIconRegistry,
